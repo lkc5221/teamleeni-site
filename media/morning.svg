@@ -1,0 +1,60 @@
+<svg viewBox="0 0 540 184" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3254e5" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round">
+<title>Team LeeNi</title>
+<defs>
+ <g id="tree"><path fill="#c6d6ff" d="M0 0C-18 0-12-34 0-39C12-34 18 0 0 0Z"/><path d="M0 9v-32m0 13l-5-5M0-4l6-6"/></g>
+ <g id="pine"><path fill="#3760ec" d="M-10 0L0-34 10 0Z"/><path d="M0 0v9"/></g>
+ <path id="bird" d="M0 0q6 0 9 5q3-7 11-8"/>
+ <path id="cloud" fill="white" d="M0 0Q0-10 12-10Q18-34 39-20Q43-17 43-11Q56-13 59 0Z"/>
+ <path id="star" d="M0-7Q0 0 7 0Q0 0 0 7Q0 0-7 0Q0 0 0-7Z"/>
+ <g id="car"><path d="M0 0v-5q0-3 3-3h3l5-6h13l6 6 7 2v6Z" fill="#456bfe"/><path d="M10-8l3-4h5v4ZM20-12h3l4 4h-7Z" fill="white" stroke="none"/><circle cx="8" r="3.5" fill="white"/><circle cx="29" r="3.5" fill="white"/></g>
+</defs>
+<style>
+@keyframes commute {0%{transform:translate(42px,124px)}100%{transform:translate(295px,124px)}}
+@keyframes breathe {to{transform:translateX(8px)}}
+@media(prefers-reduced-motion:no-preference){.traffic{animation:commute 19s linear infinite;animation-delay:-8s}.clouds{animation:breathe 12s ease-in-out alternate infinite}}
+</style>
+<g stroke="#92a9f6" stroke-width="1.8" class="clouds"><use href="#cloud" x="43" y="64"/><use href="#cloud" transform="translate(404 44) scale(.72)"/><path d="M30 64h8m37 8h30M388 44h9m23 6h10"/></g>
+<g stroke-width="2.7"><use href="#bird" x="219" y="29"/><use href="#bird" transform="translate(248 42) scale(.65)"/><use href="#bird" transform="translate(199 53) scale(.53)"/></g>
+<circle cx="309" cy="62" r="21" stroke="none" fill="#ffc34b"/>
+<path d="M308 33v-7m23 15 5-6m2 27h7m-60-20-4-5" stroke="#ffb21b" stroke-width="2.6"/>
+<path fill="#edf2ff" stroke="#95adfc" d="M52 132Q91 91 148 114Q214 76 287 94Q313 62 380 104T498 111v32H71Z"/>
+<g stroke="#7998fd" stroke-width="1.6" fill="#f7faff">
+ <path d="M111 129V94h29v35m4-8V79h20v42m4 0V66h35v54m1 0V94h24v26m53 0V92h46v32m-30 0V78h21v43"/>
+ <path d="M180 65v-8h11v8m-5-8V47M151 88v20m6-20v20m17-32h22m-22 7h22m-22 7h22m-22 7h22m14 4h12m-12 6h12"/>
+</g>
+<g stroke="#3f63ee">
+ <path fill="#d2deff" d="M335 138V52l22-10v96Zm23-82h24v80h-24"/>
+ <path fill="#fff" d="M310 136V89l13-7 13 7v49m24-2V62h16v72"/>
+ <path d="M341 60v30m6-33v33m5-35v35m12-20h8m-8 7h8m-8 7h8m-47 14v5m10-5v5"/>
+</g>
+<path d="M20 144h505" stroke-width="2.7"/>
+<path d="M80 145h252m-201 8h47m-37 7h25m13 7h14m-87-7h16m-44-9h-9m160 10h47m-18-7h33m-79-1h10m95 1h6m-86 15h18m57-6h-7m61-12h76" stroke="#96affb" stroke-width="2"/>
+<g>
+ <path d="M45 127Q94 99 119 41Q175 140 255 41Q283 103 328 127" stroke-width="3.2"/>
+ <path d="M56 120v7m11-16v16m11-26v26m12-38v38m11-56v56m11-72v72m19-68v68m11-56v56m11-46v46m11-42v42m11-39v39m11-39v39m11-41v41m11-45v45m11-52v52m11-62v62m11-70v70m23-69v69m11-48v48m11-35v35m11-24v24m11-13v13m11-6v6" stroke-width="1.45"/>
+ <path d="M114 144l2-105h7l2 105Zm136 0 2-105h7l2 105Z" fill="#456cfe"/>
+ <path d="M111 144v-7h17v7m119 0v-7h17v7" fill="white"/>
+ <path d="M40 127h307v6H40z" fill="#d6e1ff"/>
+ <path d="M38 125h311" stroke-width="1.5"/>
+ <use href="#car" transform="translate(164 124)" class="traffic"/>
+</g>
+<path d="M12 144q25-11 42-13 29-2 43 13Zm276 0q28-13 46-12l47 12Z" fill="#bfceff"/>
+<use href="#tree" transform="translate(49 123) scale(.85)"/><use href="#pine" transform="translate(67 124) scale(.65)"/>
+<path d="M22 143q-3-13 10-11 2-14 14-6 13 0 13 17Zm271 0q4-15 17-11 12-13 23 0 12-9 24 11" fill="#6283f7"/>
+<use href="#pine" transform="translate(333 131) scale(1.5)"/><use href="#tree" transform="translate(358 130) scale(1.4)"/>
+<g>
+ <path d="M376 144V99l29-28 30 27v46Z" fill="#fff"/>
+ <path d="M435 144V98h47v46Z" fill="#dae6ff"/>
+ <path d="M405 70h50l34 31h-54Z" fill="#4164f4"/>
+ <path d="M447 82v-17h10v26Z" fill="#dae4ff"/>
+ <path d="M369 103l36-35 35 34" stroke-width="4.4"/>
+ <path d="M387 144v-30h16v30m9-30h13v16h-13z" fill="#93adff"/>
+ <path d="M454 113h15v16h-15z" fill="white"/>
+ <path d="M461 113v16m-7-8h14m-50-7v16m-6-8h13"/>
+ <circle r="5" cx="405" cy="93" fill="#fff" stroke-width="2.5"/>
+</g>
+<use href="#tree" transform="translate(490 132) scale(1.25)"/><use href="#pine" transform="translate(510 136) scale(.85)"/>
+<path d="M429 144q0-11 9-10 2-13 13-10 8 2 8 10 11-1 12 10Zm41 0q3-9 9-9 7-12 15-2 13-3 16 11Z" fill="#89a5ff"/>
+<path d="M382 144h117M1 144h5m523 0h8m-69 8h22" />
+<use href="#star" x="134" y="24"/><use href="#star" x="501" y="72"/>
+</svg>
