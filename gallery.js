@@ -1,7 +1,7 @@
 'use strict';
 const strings={
  ko:{
-  title:'Team LeeNi Lab · 공식 앱 전시관',gallery:'앱 전시관',about:'팀 소개',lede:'다리 하나, 식탁 하나가 바꾸는 일상을 직접 실험해 보세요.',
+  title:'Team LeeNi Lab · 공식 앱 전시관',gallery:'앱 전시관',about:'팀 소개',"lede":"도시와 집, 반도체 공장에서 작은 변화가 만드는 차이를 실험해 보세요.","fabType":"스마트 팩토리","fabQuestion":"설비 위치만 바꿔도 생산량이 늘어날까?","fabAlt":"반도체 생산라인과 로봇 팔","waferworks":{"detail":"반도체 설비 여섯 대의 배치를 바꿔 가상 2시간 동안 생산량을 비교했어요.","tabs":["기본 배치","추천 배치"],"labels":["생산량","평균 소요 시간","장당 이동 거리"],"units":["장","분","m"],"notes":["웨이퍼 한 장당 무인 운반차를 세 번 이용해요.","720가지 배치 중 운반차를 한 번만 이용하는 배치에서 23장을 더 만들었어요."]},
   cityType:'교통 시뮬레이션',cityQuestion:'다리를 더 놓으면 출근길이 얼마나 빨라질까?',cityAlt:'리버폴드의 강과 세 개의 다리',
   homeType:'공간 시뮬레이션',homeQuestion:'식탁을 30cm 옮기면 두 사람의 동선은 어떻게 바뀔까?',homeAlt:'식탁을 지나는 두 사람의 아침 동선',
   preview:'미리보기',play:'앱 열기',close:'닫기',copy:'앱 링크 복사',share:'전시관 링크 복사',copied:'링크를 복사했어요.',manual:'링크를 선택해 복사하세요.',note:'가상 실험 결과 · 한국어 앱 · PC 권장',
@@ -17,7 +17,7 @@ const strings={
    notes:['지호가 식탁 위쪽을 지나면서 유진이 지나가기를 기다려요.','지호가 식탁 아래쪽으로 돌아가요. 두 사람이 같은 지점을 다른 시각에 지나가서 대기가 사라졌어요.']}
  },
  ja:{
-  title:'Team LeeNi Lab · 公式アプリギャラリー',gallery:'アプリ一覧',about:'チーム紹介',lede:'橋を架けたり、テーブルを動かしたり。日常の変化を試してみましょう。',
+  title:'Team LeeNi Lab · 公式アプリギャラリー',gallery:'アプリ一覧',about:'チーム紹介',"lede":"都市、住まい、半導体工場で、小さな変更が生む違いを試してみましょう。","fabType":"スマート工場","fabQuestion":"装置の配置だけで生産量は増える？","fabAlt":"半導体工場のロボットアーム","waferworks":{"detail":"装置6台の配置を変え、仮想の2時間で生産量を比べます。","tabs":["初期配置","推奨配置"],"labels":["生産量","平均所要時間","1枚の移動距離"],"units":["枚","分","m"],"notes":["ウエハー1枚につき搬送車を3回使います。","720通りを比較。搬送車の利用が1回に減り、23枚多く生産できました。"]},
   cityType:'交通シミュレーション',cityQuestion:'橋を増やすと、通勤時間はどれだけ短くなる？',cityAlt:'リバーフォールドを流れる川と3本の橋',
   homeType:'動線シミュレーション',homeQuestion:'テーブルを30cm動かすと、2人の動線はどう変わる？',homeAlt:'ダイニングを通る2人の朝の動線',
   preview:'プレビュー',play:'開く',close:'閉じる',copy:'リンクをコピー',share:'展示リンクをコピー',copied:'リンクをコピーしました。',manual:'リンクを選択してコピーしてください。',note:'シミュレーション結果 · 韓国語版 · PC推奨',
@@ -33,7 +33,7 @@ const strings={
    notes:['ジホはテーブルの上側を通り、ユジンに道を譲って待ちます。','ジホがテーブルの下側を回ると、2人が通るタイミングがずれて、待ち時間がなくなります。']}
  },
  en:{
-  title:'Team LeeNi Lab · App Gallery',gallery:'App Gallery',about:'About',lede:'Add a bridge. Move a table. See how one small change reshapes a morning.',
+  title:'Team LeeNi Lab · App Gallery',gallery:'App Gallery',about:'About',"lede":"Experiment with small changes in a city, a home and a semiconductor factory.","fabType":"Smart factory","fabQuestion":"Can moving machines increase output?","fabAlt":"Wafer line and robotic arms","waferworks":{"detail":"Compare two layouts of six machines over two simulated hours.","tabs":["Original","Optimized"],"labels":["Output","Mean cycle time","Travel per wafer"],"units":[" wafers"," min","m"],"notes":["Each wafer needs three shuttle rides.","Of 720 layouts, this one cuts shuttle trips to one and delivers 23 more wafers."]},
   cityType:'Traffic simulation',cityQuestion:'How much time can a new bridge save?',cityAlt:'Three bridges over the river in Riverfold',
   homeType:'Space planning',homeQuestion:'What changes when you move a table 30 cm?',homeAlt:'Two morning routes around a dining table',
   preview:'Preview',play:'Open app',close:'Close',copy:'Copy app link',share:'Copy gallery link',copied:'Link copied.',manual:'Select the link to copy it.',note:'Simulated results · Korean interface · Best on desktop',
@@ -50,6 +50,7 @@ const strings={
  }
 };
 const apps={
+ waferworks:{art:'factory',media:['fab-0.webp','fab-1.webp'],numbers:[['37','37.3','79.2'],['60','23.7','36.4']]},
  riverfold:{art:'river',media:['river-1.webp','river-3.webp'],numbers:[['212','27.0','23'],['240','12.3','4']]},
  roomflow:{art:'home',media:['home-0.svg','home-30.svg'],numbers:[['23.2','1.5','16.7'],['22.8','0.0','16.3']]}
 };
