@@ -1,6 +1,7 @@
 'use strict';
 const strings={
  ko:{
+  "soriName":"소리 정원","soriType":"음악","soriQuestion":"꽃을 심으면 어떤 음악이 피어날까요?","soriAlt":"달빛 아래 연못에서 빛나는 오색 수련","sori":{"detail":"물 위에 꽃을 심어 한 곡을 만들어요. 왼쪽부터 차례로 연주되고, 위로 옮긴 꽃은 더 높은 소리를 내요. 편지와 음악을 담은 카드도 선물할 수 있어요.","tabs":["여름 달빛","봄밤의 연주"],"notes":["이슬을 선택하고 물 위에 세 송이를 심어 하프 소리를 들어 보세요.","봄밤으로 바꾸고 달빛 꽃으로 피아노 선율을 더해 보세요."],"fields":[[["꽃의 음색","5가지"],["풍경","8가지"],["꽃","최대 32송이"]],[["반주","선택"],["음악","WAV"],["카드","HTML"]]]},
   "oneulName":"오늘 하나","oneulType":"집중","oneulQuestion":"지금 내 기운으로 할 수 있는 일은?","oneulAlt":"새벽 호수에 뜬 나룻배와 후지산","oneul":{"detail":"시간과 기운을 고르면 지금 할 일 하나를 추천해요. 자연의 소리와 함께 집중하고, 마친 일과 한 줄 메모를 풍경 엽서로 남겨 보세요.","tabs":["새벽 호수","비 오는 창가"],"notes":["5분과 ‘조금 피곤해’를 고르고 어떤 제안이 나오는지 보세요.","빗소리를 들으며 타이머를 시작해 보세요. 기록은 이 브라우저에만 저장돼요."],"fields":[[["시간 선택","4가지"],["기운","3단계"],["풍경","3곳"]],[["타이머 연장","5분"],["기록","주간"],["엽서","PNG"]]]},
   "auraType":"3D 디자인","auraQuestion":"우산이 빗속을 환하게 비춘다면?","auraAlt":"비 내리는 거리를 밝히는 푸른 우산","auraName":"AURA","aura":{"detail":"투명한 우산을 돌려보고 조명 색과 비의 세기를 바꿔 보세요. 빗소리를 켜고 우산 아래에서 하늘도 올려다보세요.","tabs":["네온 거리","우산 아래"],"notes":["우산을 접었다 펴며 여덟 개의 우산살을 살펴보세요.","저녁 바다에서 오로라 색을 고르고 우산 아래를 눌러 보세요."],"fields":[[["지름","112 cm"],["높이","108 cm"],["우산살","8"]],[["색상","5"],["배경","3"],["사진","PNG"]]]},
   "reefType":"그림 놀이","reefQuestion":"내가 그린 물고기가 헤엄친다면?","reefAlt":"산호초 사이를 헤엄치는 알록달록한 물고기들","reefName":"Doodle Reef","doodlereef":{"detail":"네 가지 물고기에 색을 칠하거나 직접 그려 보세요. 이름을 지어 바다에 풀고 친구에게 선물할 수도 있어요.","tabs":["낮의 바다","밤의 바다"],"notes":["물속을 톡 누르면 먹이를 먹으러 모여요.","달을 눌러 밤으로 바꾸고, 물고기를 눌러 이름을 확인해 보세요."],"fields":[[["모양","4종"],["색상","12색"],["붓 굵기","3종"]],[["저장","16마리"],["그림","PNG"],["선물","링크"]]]},
@@ -25,6 +26,7 @@ const strings={
    notes:['지호가 식탁 위쪽을 지나면서 유진이 지나가기를 기다려요.','지호가 식탁 아래쪽으로 돌아가요. 두 사람이 같은 지점을 다른 시각에 지나가서 대기가 사라졌어요.']}
  },
  ja:{
+  "soriName":"音の庭","soriType":"音楽","soriQuestion":"花を植えると、どんな曲が咲く？","soriAlt":"月夜の池に浮かぶ色とりどりの光るスイレン","sori":{"detail":"水面に花を咲かせて一曲を作りましょう。左から順に音が鳴り、上に動かすと高い音になります。手紙を添えて音楽カードを贈れます。","tabs":["夏の月明かり","春の夜の演奏"],"notes":["しずくを選び、三輪の花を咲かせてハープの音を聴いてみましょう。","春の夜に切り替え、月光の花でピアノの音を重ねてみましょう。"],"fields":[[["音色","5種類"],["風景","8種類"],["花","最大32輪"]],[["伴奏","切替可"],["音楽","WAV"],["カード","HTML"]]]},
   "oneulName":"今日ひとつ","oneulType":"集中","oneulQuestion":"今の自分にちょうどいいことは？","oneulAlt":"夜明けの湖に浮かぶ小舟と富士山","oneul":{"detail":"時間と気分に合うことをひとつ選び、自然の音とともに集中。終わったら、ひとこと添えて風景のポストカードに残せます。","tabs":["夜明けの湖","雨の窓辺"],"notes":["「5分」と「お疲れ気味」を選んで、今できそうなことを探しましょう。","雨音を聞きながらタイマーをスタート。記録はこのブラウザにのみ保存されます。"],"fields":[[["時間の選択肢","4つ"],["調子","3段階"],["風景","3種類"]],[["延長","5分"],["記録","週間"],["ポストカード","PNG"]]]},
   "auraType":"3Dデザイン","auraQuestion":"傘の光で雨を照らしたら？","auraAlt":"雨の街を照らす青い傘","auraName":"AURA","aura":{"detail":"透明な傘を回し、光の色や雨の強さを変えてみましょう。雨音をオンにして傘の下から空を見上げてみてください。","tabs":["夜の街","傘の下"],"notes":["傘を開閉して、8本の骨の動きを見てみましょう。","夕暮れの海で紫の光を選び、傘の下から雨を眺めてみましょう。"],"fields":[[["直径","112 cm"],["全長","108 cm"],["親骨","8"]],[["色","5"],["背景","3"],["写真","PNG"]]]},
   "reefType":"お絵かき","reefQuestion":"描いた魚が泳ぎだしたら？","reefAlt":"サンゴ礁の間を泳ぐ色とりどりの魚たち","reefName":"Doodle Reef","doodlereef":{"detail":"4種類の魚に色を塗ったり、白紙に自由に描いたり。名前をつけて海に放し、友達にも贈れます。","tabs":["昼の海","夜の海"],"notes":["水をタップするとエサを食べに集まります。","月をタップして夜の海へ。魚をタップすると名前が見えます。"],"fields":[[["形","4種類"],["色","12色"],["太さ","3種類"]],[["保存","16匹"],["画像","PNG"],["ギフト","リンク"]]]},
@@ -49,6 +51,7 @@ const strings={
    notes:['ジホはテーブルの上側を通り、ユジンに道を譲って待ちます。','ジホがテーブルの下側を回ると、2人が通るタイミングがずれて、待ち時間がなくなります。']}
  },
  en:{
+  "soriName":"SORI","soriType":"Music","soriQuestion":"What does a garden sound like?","soriAlt":"Luminous water lilies on a moonlit pond","sori":{"detail":"Plant flowers on a pond to compose a melody. They play from left to right. Move a bloom higher for a higher note, then send the music with a personal note.","tabs":["Summer moon","Spring night"],"notes":["Choose Dew and plant three flowers to hear a harp melody.","Switch to a spring night and add Moon flowers to bring in the piano."],"fields":[[["Voices","5"],["Scenes","8"],["Flowers","Up to 32"]],[["Backing","Optional"],["Audio","WAV"],["Card","HTML"]]]},
   "oneulName":"Just One","oneulType":"Focus","oneulQuestion":"What’s one thing you have the energy for?","oneulAlt":"A wooden boat on a quiet lake below Mount Fuji at dawn","oneul":{"detail":"Pick a task that fits your time and energy. Focus to nature sounds, then keep a line about your day on a landscape postcard.","tabs":["Lake at dawn","Rainy window"],"notes":["Try five minutes and low energy to find a small place to start.","Start the timer with rain in the background. Your journal stays in this browser."],"fields":[[["Time options","4"],["Energy levels","3"],["Views","3"]],[["Extension","5 min"],["Journal","Weekly"],["Postcard","PNG"]]]},
   "auraType":"3D design","auraQuestion":"What if your umbrella lit up the rain?","auraAlt":"A glowing blue umbrella on a rainy street","auraName":"AURA","aura":{"detail":"Turn a translucent umbrella in the rain. Change the light, adjust the downpour and listen to drops tapping the canopy.","tabs":["Neon city","Underneath"],"notes":["Fold and open the umbrella to watch all eight ribs move.","Choose Aurora at Dusk bay and look up from beneath the canopy."],"fields":[[["Diameter","112 cm"],["Height","108 cm"],["Ribs","8"]],[["Colors","5"],["Scenes","3"],["Photo","PNG"]]]},
   "reefType":"Drawing","reefQuestion":"What if your drawing could swim?","reefAlt":"Colorful little fish swimming above a coral reef","reefName":"Doodle Reef","doodlereef":{"detail":"Color one of four fish or draw your own creature. Give it a name, let it swim and send it to a friend.","tabs":["Day reef","Night reef"],"notes":["Tap the water and watch the fish dart over for a snack.","Tap the moon for a night swim. Tap any fish to see its name."],"fields":[[["Shapes","4"],["Colors","12"],["Brush sizes","3"]],[["Save up to","16 fish"],["Picture","PNG"],["Gift","Link"]]]},
@@ -74,6 +77,7 @@ const strings={
  }
 };
 const apps={
+ sori:{art:'sori',media:['sori-0.webp','sori-1.webp']},
  oneul:{art:'oneul',media:['oneul-0.webp','oneul-1.webp']},
  aura:{art:'aura',media:['aura-0.webp','aura-1.webp']},
  doodlereef:{art:'reef',media:['reef-0.webp','reef-1.webp']},
@@ -94,6 +98,7 @@ const copy=()=>strings[lang.value]
 let active
 function translate(){
  const text=copy()
+ $('#sori .launch').href='https://sori-garden.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#oneul .launch').href='https://oneul-hana-gyuchang.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#doodlereef .launch').href='https://doodle-reef.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#melorail .launch').href='https://melorail.lee-kyuchang.chatgpt.site/?lang='+lang.value
@@ -136,7 +141,7 @@ function preview(id){
  $('#openApp').href=card.querySelector('.launch').href
  $('#visual').className=app.art
  const game=id==='starwhale',ui=copy()
- $('.darkline p').textContent=(id==='melorail'||id==='doodlereef'||id==='aura'||id==='oneul')?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
+ $('.darkline p').textContent=(id==='melorail'||id==='doodlereef'||id==='aura'||id==='oneul'||id==='sori')?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
  $('#openApp span').textContent=game?ui.postPlay:ui.play
  $('#appLink span').textContent=game?ui.postCopy:ui.copy
  $('.switch').setAttribute('aria-label',name+' · '+copy().preview)
@@ -250,8 +255,8 @@ music.onclick=async()=>{
  }
 }
 // Avoid overlapping the gallery soundtrack with the game's own score.
-for(const a of all('#starwhale .launch,#openApp')){
- a.addEventListener('click',()=>{if(requested&&a.href===$('#starwhale .launch').href)stop()})
+for(const a of all('#starwhale .launch,#sori .launch,#openApp')){
+ a.addEventListener('click',()=>{if(requested&&(a.href===$('#starwhale .launch').href||a.href===$('#sori .launch').href))stop()})
 }
 window.addEventListener('pagehide',stop)
 translate()
