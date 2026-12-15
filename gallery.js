@@ -1,6 +1,7 @@
 'use strict';
 const strings={
  ko:{
+  "reefType":"그림 놀이","reefQuestion":"내가 그린 물고기가 헤엄친다면?","reefAlt":"산호초 사이를 헤엄치는 알록달록한 물고기들","reefName":"Doodle Reef","doodlereef":{"detail":"네 가지 물고기에 색을 칠하거나 직접 그려 보세요. 이름을 지어 바다에 풀고 친구에게 선물할 수도 있어요.","tabs":["낮의 바다","밤의 바다"],"notes":["물속을 톡 누르면 먹이를 먹으러 모여요.","달을 눌러 밤으로 바꾸고, 물고기를 눌러 이름을 확인해 보세요."],"fields":[[["모양","4종"],["색상","12색"],["붓 굵기","3종"]],[["저장","16마리"],["그림","PNG"],["선물","링크"]]]},
   "railType":"음악 만들기","railQuestion":"기차가 내 멜로디를 연주한다면?","railAlt":"벚꽃과 바다 사이를 달리는 기차","railName":"MeloRail","melorail":{"detail":"선로 한 바퀴에 네 악기를 담아 보세요. 열기구를 누르면 한 문장이 음악이 돼요.","tabs":["섬 전체","야간 열차"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["칸을 눌러 음을 바꾸고 재생해 보세요.","밤을 선택하고 기차를 따라가 보세요."]},
   phoneScan:'폰으로 열기',
   "fitType":"투자 계산기","fitQuestion":"엔화 예산으로 미국 주식을 몇 주 살 수 있을까?","fitNote":"한국어 · 일본어 · 영어","fitAlt":"ShareFit · $120 × 5 · ¥166 / USD","sharefit":{"detail":"10만 엔으로 120달러짜리 미국 주식을 산다면? 수수료 없이 환율만 1엔 바꿔 보세요.","tabs":["¥166 / USD","¥167 / USD"],"fields":[[["예상 수량","5주"],["매수 금액","¥99,600"],["잔액","¥400"]],[["예상 수량","4주"],["매수 금액","¥80,160"],["잔액","¥19,840"]]],"notes":["5주를 사고 400엔이 남아요.","5주에 100,200엔이 필요해 200엔이 모자라요."]},
@@ -22,6 +23,7 @@ const strings={
    notes:['지호가 식탁 위쪽을 지나면서 유진이 지나가기를 기다려요.','지호가 식탁 아래쪽으로 돌아가요. 두 사람이 같은 지점을 다른 시각에 지나가서 대기가 사라졌어요.']}
  },
  ja:{
+  "reefType":"お絵かき","reefQuestion":"描いた魚が泳ぎだしたら？","reefAlt":"サンゴ礁の間を泳ぐ色とりどりの魚たち","reefName":"Doodle Reef","doodlereef":{"detail":"4種類の魚に色を塗ったり、白紙に自由に描いたり。名前をつけて海に放し、友達にも贈れます。","tabs":["昼の海","夜の海"],"notes":["水をタップするとエサを食べに集まります。","月をタップして夜の海へ。魚をタップすると名前が見えます。"],"fields":[[["形","4種類"],["色","12色"],["太さ","3種類"]],[["保存","16匹"],["画像","PNG"],["ギフト","リンク"]]]},
   "railType":"音楽づくり","railQuestion":"汽車があなたのメロディーを奏でたら？","railAlt":"桜と海の間を走る汽車","railName":"MeloRail","melorail":{"detail":"島を一周する線路に4つの楽器の音を並べよう。気球を押すと言葉が音楽に変わります。","tabs":["島全体","夜の汽車"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["マスを押して音を変え、再生してみよう。","夜に切り替えて汽車を追いかけよう。"]},
   phoneScan:'スマホで開く',
   "fitType":"投資ツール","fitQuestion":"円の予算で米国株は何株買える？","fitNote":"日本語 · 韓国語 · 英語","fitAlt":"ShareFit · $120 × 5 · ¥166 / USD","sharefit":{"detail":"予算10万円で1株120ドルの米国株を買う例です。手数料はゼロとしてレートを1円変えてみましょう。","tabs":["¥166 / USD","¥167 / USD"],"fields":[[["株数","5株"],["買付額","¥99,600"],["残金","¥400"]],[["株数","4株"],["買付額","¥80,160"],["残金","¥19,840"]]],"notes":["5株買うと400円残ります。","5株には100,200円が必要で、200円足りません。"]},
@@ -43,6 +45,7 @@ const strings={
    notes:['ジホはテーブルの上側を通り、ユジンに道を譲って待ちます。','ジホがテーブルの下側を回ると、2人が通るタイミングがずれて、待ち時間がなくなります。']}
  },
  en:{
+  "reefType":"Drawing","reefQuestion":"What if your drawing could swim?","reefAlt":"Colorful little fish swimming above a coral reef","reefName":"Doodle Reef","doodlereef":{"detail":"Color one of four fish or draw your own creature. Give it a name, let it swim and send it to a friend.","tabs":["Day reef","Night reef"],"notes":["Tap the water and watch the fish dart over for a snack.","Tap the moon for a night swim. Tap any fish to see its name."],"fields":[[["Shapes","4"],["Colors","12"],["Brush sizes","3"]],[["Save up to","16 fish"],["Picture","PNG"],["Gift","Link"]]]},
   "railType":"Music studio","railQuestion":"What if a train could play your tune?","railAlt":"A miniature train by the sea beneath a snowy peak","railName":"MeloRail","melorail":{"detail":"Write a loop for four instruments on an island railway. Tap the hot air balloon to turn a phrase into music.","tabs":["Island","Night train"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["Tap a square to change a note, then press Play.","Choose Night and switch to Follow to ride alongside the train."]},
   phoneScan:'Scan to open',
   "fitType":"Calculator","fitQuestion":"How many US shares can you buy with yen?","fitNote":"English · 日本語 · 한국어","fitAlt":"ShareFit · $120 × 5 · ¥166 / USD","sharefit":{"detail":"Try a ¥100,000 budget at $120 per share, with no fees. What changes when the exchange rate shifts by one yen?","tabs":["¥166 / USD","¥167 / USD"],"fields":[[["Shares","5"],["Cost","¥99,600"],["Cash left","¥400"]],[["Shares","4"],["Cost","¥80,160"],["Cash left","¥19,840"]]],"notes":["Five shares leave ¥400.","Five shares cost ¥100,200. You are ¥200 short."]},
@@ -65,6 +68,7 @@ const strings={
  }
 };
 const apps={
+ doodlereef:{art:'reef',media:['reef-0.webp','reef-1.webp']},
  melorail:{art:'rail',media:['rail-0.webp','rail-1.webp']},
  sharefit:{art:'fit',media:['fit-0.webp','fit-1.webp']},
  undergrid:{art:'under',media:['under-0.webp','under-1.webp']},
@@ -82,6 +86,7 @@ const copy=()=>strings[lang.value]
 let active
 function translate(){
  const text=copy()
+ $('#doodlereef .launch').href='https://doodle-reef.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#melorail .launch').href='https://melorail.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#sharefit .launch').href='shares/?lang='+lang.value
  document.documentElement.lang=lang.value; document.title=text.title
@@ -122,7 +127,7 @@ function preview(id){
  $('#openApp').href=card.querySelector('.launch').href
  $('#visual').className=app.art
  const game=id==='starwhale',ui=copy()
- $('.darkline p').textContent=id==='melorail'?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
+ $('.darkline p').textContent=(id==='melorail'||id==='doodlereef')?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
  $('#openApp span').textContent=game?ui.postPlay:ui.play
  $('#appLink span').textContent=game?ui.postCopy:ui.copy
  $('.switch').setAttribute('aria-label',name+' · '+copy().preview)
