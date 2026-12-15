@@ -14,7 +14,7 @@ const rateText=n=>'¥'+decimal(n);
 const defaults={cash:'100,000',qty:'5',ticker:'',price:'120.00',rate:'150.00',fee:'0',reserve:'0',ticker1:'',ticker2:'',price1:'',price2:''};
 const amounts=[10000,50000,100000,500000],counts=[1,5,10,50];
 const query=new URL(location.href);
-let locale=query.searchParams.get('lang')||navigator.language.slice(0,2);
+let locale=query.searchParams.get('lang')||'ja';
 if(!Object.hasOwn(words,locale))locale='ja';
 let t=words[locale],reverse=false,range=[120,180],saveError=false;
 function translate(){

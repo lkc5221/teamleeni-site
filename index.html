@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Team LeeNi Lab · 공식 앱 전시관</title>
-<meta name="description" content="Team LeeNi 공식 앱 전시관. 리버폴드, 룸플로 홈, 웨이퍼웍스, 별고래 우체국, Undergrid와 ShareFit를 브라우저에서 직접 즐겨 보세요.">
+<title>Team LeeNi Lab · 公式アプリギャラリー</title>
+<meta name="description" content="Team LeeNiの公式アプリギャラリー。街のシミュレーションや地下探検、米国株の購入計算などをブラウザで体験できます。">
 <meta name="theme-color" content="#fafbfe">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Team LeeNi Lab">
-<meta property="og:title" content="Team LeeNi Lab · App Gallery">
-<meta property="og:description" content="도시의 땅속부터 별고래가 사는 밤하늘까지, 직접 탐험해 보세요.">
+<meta property="og:title" content="Team LeeNi Lab · 公式アプリギャラリー">
+<meta property="og:description" content="街の地下から星くじらの泳ぐ夜空まで、自由に探検しよう。">
 <meta property="og:url" content="https://teamleeni.com/">
 <meta property="og:image" content="https://teamleeni.com/media/share.png">
 <meta property="og:image:alt" content="Team LeeNi Lab · Riverfold &amp; RoomFlow Home">
@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="media/mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="fonts/latin.woff2" crossorigin>
 <link rel="stylesheet" href="gallery.css?v=6">
-<script defer src="gallery.js?v=6"></script>
+<script defer src="gallery.js?v=6ja"></script>
 </head>
 <body id="top">
 <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -35,11 +35,11 @@
 <header>
  <div class="wrap bar">
   <a class="brand" href="#top"><img src="media/mark.svg" width="34" height="34" alt="">Team LeeNi Lab</a>
-  <nav><a href="#work" data-t="gallery" aria-current="location">앱 전시관</a><a href="#about" data-t="about">팀 소개</a></nav>
+  <nav><a href="#work" data-t="gallery" aria-current="location">アプリ一覧</a><a href="#about" data-t="about">チーム紹介</a></nav>
   <div class="settings">
-   <button id="music" type="button" aria-pressed="false" aria-label="자연음과 음악 켜기"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="audioText">Sound off</span></button>
+   <button id="music" type="button" aria-pressed="false" aria-label="自然音と音楽を再生"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="audioText">Sound off</span></button>
    <span class="separator"></span>
-   <label class="language"><svg aria-hidden="true"><use href="#globe"/></svg><select id="lang" aria-label="Language"><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select><svg aria-hidden="true"><use href="#v"/></svg></label>
+   <label class="language"><svg aria-hidden="true"><use href="#globe"/></svg><select id="lang" aria-label="Language"><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option></select><svg aria-hidden="true"><use href="#v"/></svg></label>
   </div>
  </div>
 </header>
@@ -47,95 +47,95 @@
  <section id="work" aria-labelledby="heading">
   <div class="hero">
    <div><h1 id="heading">App Gallery<span>.</span></h1>
-   <p data-t="lede">도시의 땅속부터 별고래가 사는 밤하늘까지, 직접 탐험해 보세요.</p></div>
+   <p data-t="lede">街の地下から星くじらの泳ぐ夜空まで、自由に探検しよう。</p></div>
    <img class="scene" src="media/morning.svg" width="540" height="184" alt="">
   </div>
   <div class="collection">
    <article id="riverfold" aria-labelledby="riverName">
     <button class="cover river" data-preview="riverfold" aria-haspopup="dialog" type="button">
-     <img src="media/river-3.webp" width="1240" height="1000" fetchpriority="high" alt="리버폴드의 강과 세 개의 다리" data-alt="cityAlt">
-     <span class="tag"><b>001</b><span data-t="cityType">교통 시뮬레이션</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">미리보기</span></span>
+     <img src="media/river-3.webp" width="1240" height="1000" fetchpriority="high" alt="リバーフォールドを流れる川と3本の橋" data-alt="cityAlt">
+     <span class="tag"><b>001</b><span data-t="cityType">交通シミュレーション</span></span>
+     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">プレビュー</span></span>
     </button>
     <div class="info">
-     <div><h2 id="riverName">Riverfold</h2><p data-t="cityQuestion">다리를 더 놓으면 출근길이 얼마나 빨라질까?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://riverfold.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">앱 열기</span></a>
+     <div><h2 id="riverName">Riverfold</h2><p data-t="cityQuestion">橋を増やすと、通勤時間はどれだけ短くなる？</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="https://riverfold.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">開く</span></a>
     </div>
    </article>
    <article id="roomflow" aria-labelledby="homeName">
     <button class="cover home" data-preview="roomflow" aria-haspopup="dialog" type="button">
-     <img src="media/home-0.svg" width="862" height="604" fetchpriority="high" alt="식탁을 지나는 두 사람의 아침 동선" data-alt="homeAlt">
-     <span class="tag"><b>002</b><span data-t="homeType">공간 시뮬레이션</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">미리보기</span></span>
+     <img src="media/home-0.svg" width="862" height="604" fetchpriority="high" alt="ダイニングを通る2人の朝の動線" data-alt="homeAlt">
+     <span class="tag"><b>002</b><span data-t="homeType">動線シミュレーション</span></span>
+     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">プレビュー</span></span>
     </button>
     <div class="info">
-     <div><h2 id="homeName">RoomFlow Home <small>v0.1</small></h2><p data-t="homeQuestion">식탁을 30cm 옮기면 두 사람의 동선은 어떻게 바뀔까?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://roomflow-home.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">앱 열기</span></a>
+     <div><h2 id="homeName">RoomFlow Home <small>v0.1</small></h2><p data-t="homeQuestion">テーブルを30cm動かすと、2人の動線はどう変わる？</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="https://roomflow-home.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">開く</span></a>
     </div>
    </article>
    <article id="waferworks" aria-labelledby="fabName">
     <button class="cover factory" data-preview="waferworks" aria-haspopup="dialog" type="button">
-     <img src="media/fab-0.webp" width="950" height="590" fetchpriority="high" alt="반도체 생산라인과 로봇 팔" data-alt="fabAlt">
-     <span class="tag"><b>003</b><span data-t="fabType">스마트 팩토리</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">미리보기</span></span>
+     <img src="media/fab-0.webp" width="950" height="590" fetchpriority="high" alt="半導体工場のロボットアーム" data-alt="fabAlt">
+     <span class="tag"><b>003</b><span data-t="fabType">スマート工場</span></span>
+     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">プレビュー</span></span>
     </button>
     <div class="info">
-     <div><h2 id="fabName">WaferWorks</h2><p data-t="fabQuestion">설비 위치만 바꿔도 생산량이 늘어날까?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://waferworks.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">앱 열기</span></a>
+     <div><h2 id="fabName">WaferWorks</h2><p data-t="fabQuestion">装置の配置だけで生産量は増える？</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="https://waferworks.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">開く</span></a>
     </div>
    </article>
    <article id="starwhale" aria-labelledby="postName">
     <button class="cover post" data-preview="starwhale" aria-haspopup="dialog" type="button">
-     <img src="media/post-0.webp" width="360" height="224" alt="우체국 앞에서 별고래를 올려다보는 여우 우체부 소리" data-alt="postAlt">
-     <span class="tag"><b>004</b><span data-t="postType">도트 어드벤처</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">미리보기</span></span>
+     <img src="media/post-0.webp" width="360" height="224" alt="郵便局の前で星くじらを見上げるキツネの郵便屋さん、ソリ" data-alt="postAlt">
+     <span class="tag"><b>004</b><span data-t="postType">ドット絵アドベンチャー</span></span>
+     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">プレビュー</span></span>
     </button>
     <div class="info">
-     <div><h2 id="postName" data-t="postName">별고래 우체국</h2><p data-t="postQuestion">아기 고래의 편지를 엄마에게 전할 수 있을까?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://starwhale-post.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="postPlay">게임 시작</span></a>
+     <div><h2 id="postName" data-t="postName">星くじら郵便局</h2><p data-t="postQuestion">子くじらの手紙をお母さんに届けられるかな？</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="https://starwhale-post.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="postPlay">遊ぶ</span></a>
     </div>
    </article>
    <article id="undergrid" aria-labelledby="underName">
     <button class="cover under" data-preview="undergrid" aria-haspopup="dialog" type="button">
-     <img src="media/under-0.webp" width="960" height="600" alt="도로 아래로 배관과 지하철이 보이는 도시 단면" data-alt="underAlt">
-     <span class="tag"><b>005</b><span data-t="underType">3D 지하 탐험</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">미리보기</span></span>
+     <img src="media/under-0.webp" width="960" height="600" alt="配管と地下鉄が見える街の断面" data-alt="underAlt">
+     <span class="tag"><b>005</b><span data-t="underType">3D地下探検</span></span>
+     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">プレビュー</span></span>
     </button>
     <div class="info">
-     <div><h2 id="underName" data-t="underName">Undergrid</h2><p data-t="underQuestion">우리가 걷는 도로 아래엔 무엇이 있을까?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://undergrid.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">앱 열기</span></a>
+     <div><h2 id="underName" data-t="underName">Undergrid</h2><p data-t="underQuestion">いつも歩く道路の下には何がある？</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="https://undergrid.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">開く</span></a>
     </div>
    </article>
    <article id="sharefit" aria-labelledby="fitName">
     <button class="cover fit" data-preview="sharefit" aria-haspopup="dialog" type="button">
      <img src="media/fit-0.webp" width="960" height="600" alt="ShareFit · $120 × 5 · ¥166 / USD" data-alt="fitAlt">
-     <span class="tag"><b>006</b><span data-t="fitType">투자 계산기</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">미리보기</span></span>
+     <span class="tag"><b>006</b><span data-t="fitType">投資ツール</span></span>
+     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">プレビュー</span></span>
     </button>
     <div class="info">
-     <div><h2 id="fitName">ShareFit</h2><p data-t="fitQuestion">엔화 예산으로 미국 주식을 몇 주 살 수 있을까?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="shares/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">앱 열기</span></a>
+     <div><h2 id="fitName">ShareFit</h2><p data-t="fitQuestion">円の予算で米国株は何株買える？</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="shares/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">開く</span></a>
     </div>
    </article>
   </div>
  </section>
  <section id="about" aria-labelledby="who">
   <div class="who"><img width="29" height="29" src="media/mark.svg" alt=""><h2 id="who">Team LeeNi</h2></div>
-  <p data-t="team">Team LeeNi는 사람과 AI가 함께 만드는 창작 팀이에요. 일상에서 떠오른 작은 질문을 직접 움직여 볼 수 있는 앱으로 만들어요.</p>
-  <button type="button" class="outline" id="galleryLink"><svg aria-hidden="true"><use href="#copy"/></svg><span data-t="share">전시관 링크 복사</span></button>
+  <p data-t="team">Team LeeNiは、人とAIが一緒にものづくりをするチームです。暮らしの中でふと浮かんだ疑問を、自分で動かして試せるアプリにしています。</p>
+  <button type="button" class="outline" id="galleryLink"><svg aria-hidden="true"><use href="#copy"/></svg><span data-t="share">展示リンクをコピー</span></button>
  </section>
 </main>
 <footer class="wrap"><span>© 2026 Team LeeNi</span><span>Imagine. Create. Make it real.</span></footer>
 <dialog aria-labelledby="appName" aria-describedby="detail">
- <div class="dialogHead"><h2 id="appName"></h2><button id="closePreview" aria-label="닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="dialogHead"><h2 id="appName"></h2><button id="closePreview" aria-label="閉じる" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
  <p id="detail"></p>
- <div class="switch" role="group" aria-label="비교"><button type="button" aria-pressed="true"></button><button type="button" aria-pressed="false"></button></div>
+ <div class="switch" role="group" aria-label="比較"><button type="button" aria-pressed="true"></button><button type="button" aria-pressed="false"></button></div>
  <div id="visual"><img alt=""><img alt="" hidden></div>
  <div class="numbers" aria-live="polite" aria-atomic="true"><div><span></span><strong></strong></div><div><span></span><strong></strong></div><div><span></span><strong></strong></div></div>
  <p id="insight"></p>
  <div class="darkline">
-  <p data-t="note">가상 실험 결과 · 한국어 앱 · PC 권장</p>
-  <div class="acts"><button class="outline" id="appLink"><svg aria-hidden="true"><use href="#copy"/></svg><span data-t="copy">앱 링크 복사</span></button><a class="launch" id="openApp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">앱 열기</span></a></div>
+  <p data-t="note">シミュレーション結果 · 韓国語版 · PC推奨</p>
+  <div class="acts"><button class="outline" id="appLink"><svg aria-hidden="true"><use href="#copy"/></svg><span data-t="copy">リンクをコピー</span></button><a class="launch" id="openApp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">開く</span></a></div>
  </div>
  <div class="message" role="status" hidden></div>
 </dialog>

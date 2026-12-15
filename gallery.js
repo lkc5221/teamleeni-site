@@ -69,8 +69,8 @@ const apps={
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const lang=$('#lang'),dialog=$('dialog'),choices=all('.switch button'),media=all('#visual img')
 const query=new URL(location.href)
-const pref=query.searchParams.get('lang')||navigator.language.slice(0,2)
-lang.value=Object.hasOwn(strings,pref)?pref:'ko'
+const pref=query.searchParams.get('lang')||'ja'
+lang.value=Object.hasOwn(strings,pref)?pref:'ja'
 const copy=()=>strings[lang.value]
 let active
 function translate(){
