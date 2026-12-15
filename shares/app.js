@@ -11,12 +11,120 @@ function decimal(n,places=4,min=2){
  return fmt(n/factor)+(part?'.'+part:'');
 }
 const rateText=n=>'¥'+decimal(n);
-const defaults={cash:'100,000',qty:'5',ticker:'',price:'120.00',rate:'150.00',fee:'0',reserve:'0',ticker1:'',ticker2:'',price1:'',price2:''};
+const defaults={cash:'100,000',qty:'5',ticker:'NVDA',price:'',rate:'150.00',fee:'0',reserve:'0',ticker1:'',ticker2:'',price1:'',price2:''};
 const amounts=[10000,50000,100000,500000],counts=[1,5,10,50];
 const query=new URL(location.href);
 let locale=query.searchParams.get('lang')||'ja';
 if(!Object.hasOwn(words,locale))locale='ja';
 let t=words[locale],reverse=false,range=[120,180],saveError=false;
+
+// Each row owns its request version. Typing a price invalidates any in-flight
+// lookup, including a request started from the other view of the first row.
+const quoteRows=Array.from({length:3},()=>({revision:0,auto:false,state:'idle',quote:null,symbol:'',timer:0}));
+const tickerField=i=>$('ticker'+(i||''));
+const priceField=i=>$('price'+(i||''));
+const symbolOf=i=>ShareQuotes.normalize(tickerField(i).value);
+function mountQuotes(){
+ for(const suffix of ['','Main','1','2']){
+  const i=Number(suffix)||0;
+  const block=document.createElement('div');
+  block.className='quote';
+  block.innerHTML='<span role="status" id="feed'+suffix+'"></span><button type="button" id="get'+suffix+'"><svg aria-hidden="true"><use href="#reset"/></svg><span></span></button>';
+  $('ticker'+suffix).closest('.pair').after(block);
+  $('ticker'+suffix).placeholder='—';
+  $('ticker'+suffix).addEventListener('focus',e=>e.target.select());
+  $('ticker'+suffix).autocapitalize='characters';
+  $('ticker'+suffix).spellcheck=false;
+  $('price'+suffix).setAttribute('aria-describedby','feed'+suffix);
+  $('get'+suffix).onclick=()=>beginQuote(i,0,true);
+  for(const name of ['ticker','price']){
+   const field=$(name+suffix);
+   field.addEventListener('input',()=>{
+    if(suffix==='Main')$(name).value=field.value;
+    if(name==='ticker'){
+     if(symbolOf(i)!==quoteRows[i].symbol)beginQuote(i,430);
+    }else{
+     const row=quoteRows[i];
+     cancelQuote(row);row.auto=false;row.state=priceField(i).value?'manual':'idle';
+    }
+    render();
+   });
+  }
+  $('ticker'+suffix).addEventListener('blur',()=>{
+   const sym=symbolOf(i);
+   if(ShareQuotes.valid(sym))$('ticker'+suffix).value=tickerField(i).value=sym;
+  });
+  $('ticker'+suffix).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+ }
+}
+function cancelQuote(row){
+ clearTimeout(row.timer);row.revision++;
+}
+function beginQuote(i,delay=0,force=false){
+ const row=quoteRows[i],sym=symbolOf(i);
+ cancelQuote(row);
+ const rev=row.revision;
+ const keepManual=force&&!row.auto&&sym===row.symbol&&!!parse('price',priceField(i).value);
+ row.symbol=sym;row.auto=!!sym&&!keepManual;row.quote=null;
+ row.state=!sym?'idle':ShareQuotes.valid(sym)?'loading':'missing';
+ if(!keepManual){priceField(i).value='';if(i===0)$('priceMain').value=''}
+ if(force)render();
+ if(row.state!=='loading')return;
+ row.timer=setTimeout(async()=>{
+  try{
+   const q=await ShareQuotes.lookup(sym,force);
+   if(row.revision!==rev||symbolOf(i)!==sym)return;
+   row.auto=true;row.state='ready';row.quote=q;
+   priceField(i).value=q.price;
+   if(i===0)$('priceMain').value=q.price;
+  }catch(e){
+   if(row.revision!==rev)return;
+   row.state=keepManual?'kept':['missing','stale'].includes(e.message)?e.message:'failed';
+  }
+  render();
+ },delay);
+}
+function restoreQuotes(saved){
+ quoteRows.forEach((row,i)=>{
+  cancelQuote(row);row.symbol=symbolOf(i);row.quote=null;
+  const manual=saved.autoClose?.[i]===false||(!saved.autoClose&&!!saved['price'+(i||'')]);
+  if(row.symbol&&!manual)beginQuote(i);
+  else{row.auto=false;row.state=priceField(i).value?'manual':'idle'}
+ });
+}
+function showQuotes(){
+ for(const suffix of ['','Main','1','2']){
+  const i=Number(suffix)||0,row=quoteRows[i],sym=row.symbol;
+  const box=$('feed'+suffix),button=$('get'+suffix),state=row.state,q=row.quote;
+  const msg=t.quote;
+  box.parentElement.hidden=suffix!==''&&!sym&&!priceField(i).value;
+  box.parentElement.dataset.state=state==='ready'&&q?.delayed?'delayed':state;
+  const automatic=state==='ready';
+  const active=automatic||state==='loading';
+  button.hidden=!sym||!ShareQuotes.valid(sym);
+  button.disabled=state==='loading';
+  button.lastElementChild.textContent=active?msg.update:state==='manual'?msg.apply:msg.retry;
+  button.setAttribute('aria-label',sym+' · '+button.lastElementChild.textContent);
+  if(automatic){
+   box.textContent=q.date+' '+msg.close+(q.delayed?' · '+msg.older:'');
+  }else box.textContent=msg[state];
+  const field=$('price'+suffix);
+  field.placeholder=state==='loading'?'…':t.newPrice;
+  field.setAttribute('aria-busy',String(state==='loading'));
+ }
+}
+function refreshDue(){
+ if(document.hidden)return;
+ const latest=ShareQuotes.sessions(Date.now())[0];
+ let changed=false;
+ quoteRows.forEach((row,i)=>{
+  if(!row.auto||row.state==='loading'||row.quote?.date===latest)return;
+  if(row.state==='missing')return;
+  beginQuote(i);changed=true;
+ });
+ if(changed)render();
+}
+
 function translate(){
  document.documentElement.lang=locale;
  document.title=t.title+' | ShareFit · Team LeeNi Lab';
@@ -49,8 +157,10 @@ function data(){
   values[id]=parse(id,$(id).value);
   const active=(id!=='qty'||reverse)&&(id!=='cash'||!reverse);
   const allowedZero=['fee','reserve','cash'].includes(id);
-  const bad=active&&(values[id]===null||(!allowedZero&&values[id]===0n));
+  const waiting=id==='price'&&!$(id).value&&quoteRows[0].auto;
+  const bad=active&&!waiting&&(values[id]===null||(!allowedZero&&values[id]===0n));
   $(id).setAttribute('aria-invalid',String(bad));
+  if(waiting)values.pending=true;
   if(bad)values.error=t.invalid;
  }
  if(!values.error&&!reverse&&values.reserve>values.cash){
@@ -62,8 +172,9 @@ function data(){
 function persist(){
  try{
   if($('remember').checked){
-   const state={reverse};
+   const state={reverse,autoClose:quoteRows.map(row=>row.auto)};
    for(const id in defaults)state[id]=$(id).value;
+   quoteRows.forEach((row,i)=>{if(row.auto)state['price'+(i||'')]=''});
    localStorage.setItem(key,JSON.stringify(state));
   }else if(localStorage.getItem(key)!==null)localStorage.removeItem(key);
   saveError=false;
@@ -73,9 +184,10 @@ function restore(state={}){
  for(const id in defaults)$(id).value=typeof state[id]==='string'?state[id]:defaults[id];
  $('fees').open=$('reserve').value!=='0'||$('fee').value!=='0';
  reverse=state.reverse===true;
+ restoreQuotes(state);
 }
 function render(){
- const d=data(),r=d.error?null:compute(d);
+ const d=data(),r=d.error||d.pending?null:compute(d);
  $('byCash').setAttribute('aria-pressed',String(!reverse));
  $('byShares').setAttribute('aria-pressed',String(reverse));
  $('countBox').hidden=!reverse;$('budgetBox').hidden=reverse;
@@ -86,13 +198,14 @@ function render(){
  set('resultLabel',reverse?t.needed:t.count);
  const main=r?(reverse?yen(r.budget):fmt(r.n)):'—';
  set('answer',main);
- set('compactLabel',!r?t.input:reverse?t.needed:t.count);
+ const missingText=d.pending&&quoteRows[0].state==='loading'?t.quote.loading:t.input;
+ set('compactLabel',!r?missingText:reverse?t.needed:t.count);
  set('compactNumber',!r?'—':reverse?main:shares(r.n));
  set('unit',!r||reverse?'':locale==='en'&&r.n===1n?'share':t.shares);
  const big=$('answer').parentElement;
  big.classList.toggle('long',main.length>4);
  big.classList.toggle('wide',main.length>10);
- set('equiv',!r?t.input:reverse?t.target+'  '+shares(r.n):t.power+'  $'+decimal(r.dollarCents,2));
+ set('equiv',!r?missingText:reverse?t.target+'  '+shares(r.n):t.power+'  $'+decimal(r.dollarCents,2));
  set('costLabel',d.fee?t.total:t.cost);
  set('cost',r?yen(r.cost):'—');
  set('leftLabel',reverse?t.reserve:t.left);
@@ -102,7 +215,7 @@ function render(){
  set('next',r?'+'+yen(r.next):'—');
  set('chartTitle',t.chart);
  draw(d,r);
- persist();
+ showQuotes();persist();
  set('error',d.error||(saveError?t.saveFail:''));
  $('error').hidden=!d.error&&!saveError;
  if($('compareBox').open)compareRows(d);
@@ -191,11 +304,7 @@ function makeRows(){
   el.innerHTML='<div class="pair"><div class="field"><label for="ticker'+suffix+'" data-t="ticker"></label><div class="input"><input id="ticker'+suffix+'" class="symbol" autocomplete="off" maxlength="12" placeholder="'+(i?'—':'DEMO')+'"></div></div>'+
     '<div class="field"><label for="price'+suffix+'" data-t="price"></label><div class="input"><span>$</span><input id="price'+suffix+'" inputmode="decimal" autocomplete="off" maxlength="14"><small>USD</small></div></div></div><output id="out'+i+'"></output>';
   $('lines').append(el);
-  for(const id of ['ticker','price']){
-   const field=$(id+suffix);
-   if(!i)field.addEventListener('input',()=>{$(id).value=field.value;render()});
-   else field.addEventListener('input',render);
-  }
+
  }
 }
 function compareRows(d){
@@ -205,21 +314,21 @@ function compareRows(d){
  for(let i=0;i<3;i++){
   const el=$(i?'price'+i:'priceMain'),p=parse('price',el.value);
   el.setAttribute('aria-invalid',String(!!el.value&&!p));
-  if(!el.value){set('out'+i,t.blank);continue}
-  if(!p||d.error){set('out'+i,d.error||t.invalid);continue}
+  if(!el.value){set('out'+i,quoteRows[i].auto?'':t.blank);continue}
+  if(!p||d.error&&['cash','qty','rate','fee','reserve'].some(key=>$(key).getAttribute('aria-invalid')==='true')){set('out'+i,d.error||t.invalid);continue}
   const a=compute({...d,price:p});
   set('out'+i,reverse?t.needed+' '+yen(a.budget)+'  ·  '+t.cost+' '+yen(a.cost):
    shares(a.n)+'  ·  '+t.left+' '+yen(a.left)+'  ·  '+t.next+' +'+yen(a.next));
  }
 }
-makeRows();translate();
+makeRows();mountQuotes();translate();
 try{
  const saved=JSON.parse(localStorage.getItem(key));
  if(saved&&typeof saved==='object'){$('remember').checked=true;restore(saved)}else restore();
 }catch{restore()}
 for(const id of Object.keys(defaults)){
  const field=$(id);
- if(!id.endsWith('1')&&!id.endsWith('2')){
+ if(!id.startsWith('ticker')&&!id.startsWith('price')){
   field.addEventListener('input',()=>{if(id==='rate'&&parse('rate',field.value))recenter();render()});
  }
  if(!id.startsWith('ticker')){
@@ -251,8 +360,10 @@ $('more').onclick=()=>{$('qty').value=fmt(Math.min(999999999,Number(parse('qty',
 $('minusRate').onclick=()=>adjust(Number(parse('rate',$('rate').value))/10000-1);
 $('plusRate').onclick=()=>adjust(Number(parse('rate',$('rate').value))/10000+1);
 $('slide').oninput=e=>adjust(e.target.valueAsNumber);
-window.addEventListener('resize',()=>{const d=data();draw(d,d.error?null:compute(d))});
+window.addEventListener('resize',()=>{const d=data();draw(d,d.error||d.pending?null:compute(d))});
 recenter();render();
+document.addEventListener('visibilitychange',refreshDue);
+setInterval(refreshDue,15*60*1000);
 const output=document.querySelector('.output');
 function mobileSummary(){
  $('jump').hidden=output.getBoundingClientRect().top+135<=window.innerHeight;

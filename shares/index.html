@@ -13,10 +13,11 @@
 <link rel="canonical" href="https://teamleeni.com/shares/">
 <link rel="icon" href="../media/mark.svg">
 <link rel="preload" href="../fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="lang.js"></script>
+<link rel="stylesheet" href="style.css?v=close1">
+<script defer src="lang.js?v=close1"></script>
 <script defer src="calc.js"></script>
-<script defer src="app.js?v=ja1"></script>
+<script defer src="quotes.js?v=close1"></script>
+<script defer src="app.js?v=close1"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -62,7 +63,7 @@
    <div class="shortcuts" id="counts"></div>
   </div>
   <div class="pair">
-   <div class="field"><label for="ticker" data-t="ticker"></label><div class="input"><input id="ticker" maxlength="12" placeholder="DEMO" autocapitalize="characters" spellcheck="false" autocomplete="off"></div></div>
+   <div class="field"><label for="ticker" data-t="ticker"></label><div class="input"><input id="ticker" maxlength="12" placeholder="NVDA" autocapitalize="characters" spellcheck="false" autocomplete="off"></div></div>
    <div class="field"><label for="price" data-t="price"></label><div class="input"><span>$</span><input id="price" maxlength="14" inputmode="decimal" autocomplete="off"><small>USD</small></div></div>
   </div>
   <div class="field"><label for="rate" data-t="rate"></label>
@@ -106,7 +107,7 @@
  <p class="fine" data-t="disclaimer"></p>
  <footer><a href="../">Team LeeNi Lab</a> <span>×</span> <a href="https://sectoron.net/">SECTORON</a></footer>
 </main>
-<dialog id="helpBox" aria-labelledby="guideTitle"><div class="bar"><h2 id="guideTitle" data-t="guide"></h2><button data-label="close" data-close><svg><use href="#close"/></svg></button></div><div id="instructions"></div></dialog>
+<dialog id="helpBox" aria-labelledby="guideTitle"><div class="bar"><h2 id="guideTitle" data-t="guide"></h2><button data-label="close" data-close><svg><use href="#close"/></svg></button></div><div id="instructions"></div><p class="credit">Yahoo Finance · <a href="https://github.com/daggerok/Stocks" target="_blank" rel="noopener noreferrer">daggerok/Stocks</a> · <a href="https://github.com/daggerok/ETFs" target="_blank" rel="noopener noreferrer">ETFs</a></p></dialog>
 <dialog id="compareBox" aria-labelledby="compareTitle">
  <div class="bar"><h2 id="compareTitle" data-t="compare"></h2><button data-label="close" data-close><svg><use href="#close"/></svg></button></div>
  <p id="compareInfo"></p>

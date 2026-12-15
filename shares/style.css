@@ -185,3 +185,19 @@ button:disabled{opacity:.55;cursor:default}
  #ticks span:nth-child(2),#ticks span:nth-child(4){display:none}
  .next strong{flex-shrink:0}
 }
+.quote{display:flex;align-items:center;justify-content:space-between;margin-top:7px;gap:8px;min-height:31px;font-size:.875rem;color:var(--soft);font-weight:600}
+.quote[data-state="ready"]>span{color:#175b59;display:inline-flex;gap:7px;align-items:center}
+.quote[data-state="ready"]>span:before{content:"";height:7px;width:7px;border-radius:50%;background:#199278;flex:none}
+.quote[data-state=delayed],.quote[data-state=stale],.quote[data-state=missing],.quote[data-state=failed]{color:#8a4e0e}
+.quote button{font-size:.85rem;gap:5px;color:var(--blue);background:#f0f4ff;border-radius:8px;min-height:32px;padding:3px 10px;flex:none}
+.quote button:hover{background:#e1ebff}
+.quote button svg{width:15px;height:15px;stroke-width:2}
+.quote+.field{margin-top:12px}
+.quote[data-state=loading] svg{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.quote[data-state=loading] svg{animation:none}}
+.line .quote{margin-top:5px}
+.line output:empty{display:none}
+.credit{font-size:.89rem}
+.credit a{color:var(--blue);display:inline;text-decoration:underline}
+@media(max-width:530px){.quote{font-size:.83rem}.quote button{font-size:.82rem;padding:3px 8px}.quote+.field{margin-top:9px}}
