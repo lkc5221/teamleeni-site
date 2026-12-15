@@ -1,7 +1,7 @@
 @font-face{font-family:Manrope;src:url(fonts/latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
-@font-face{font-family:Korean;src:url(fonts/ko.woff?v=12) format('woff');font-weight:100 550;font-display:swap}
-@font-face{font-family:Korean;src:url(fonts/kb.woff?v=12) format('woff');font-weight:551 950;font-display:swap}
-@font-face{font-family:Japanese;src:url(fonts/ja.woff?v=12) format('woff');font-weight:100 900;font-display:swap}
+@font-face{font-family:Korean;src:url(fonts/ko.woff?v=13) format('woff');font-weight:100 550;font-display:swap}
+@font-face{font-family:Korean;src:url(fonts/kb.woff?v=13) format('woff');font-weight:551 950;font-display:swap}
+@font-face{font-family:Japanese;src:url(fonts/ja.woff?v=13) format('woff');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 :root{--blue:#3055ed;--ink:#152036;--muted:#586479;--line:#dfe4ef;--page:#fbfcfe;--ui:Manrope,Korean,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 :root[lang=ja]{--ui:Manrope,"Hiragino Kaku Gothic ProN","Yu Gothic",Japanese,sans-serif}
@@ -201,9 +201,11 @@ dialog p{font-size:1rem;line-height:1.6;color:#505d73}
 }
 .rail{background:#89def0}#visual.rail{height:auto;aspect-ratio:16/9}
 .reef{background:#14a3e6}#visual.reef{height:auto;aspect-ratio:16/9}
-@media(min-width:1180px){.collection #oneul{grid-column:2/span 2}}
+@media(min-width:1180px){}
 .aura{background:#061523}#visual.aura{height:auto;aspect-ratio:8/5}
 
 .oneul{background:#d3d8dd}#visual.oneul{height:auto;aspect-ratio:8/5}
 
 .sori{background:#092a3e}#visual.sori{height:auto;aspect-ratio:8/5}
+
+#visual.pawdash{height:auto;aspect-ratio:8/5}.opens{display:block;margin-top:7px;font-size:.84rem;font-weight:550;color:var(--muted);font-variant-numeric:tabular-nums}

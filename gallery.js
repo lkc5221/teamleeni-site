@@ -1,6 +1,7 @@
 'use strict';
 const strings={
  ko:{
+  "pawdashName":"Paw Dash","pawdashType":"동물 경주","pawdashQuestion":"치타는 장거리에서도 이길 수 있을까?","pawdashAlt":"출발선에 선 치타와 토끼, 허스키, 레서판다","pawdash":{"detail":"달릴 동물과 거리를 고르고 체력이 떨어지면 물을 건네 보세요. 릴레이에서는 같은 네 마리로도 순서에 따라 기록이 달라져요.","tabs":["개인전","릴레이"],"notes":["같은 선수로 100m와 400m를 달려 보세요.","팀을 누르고 추천 순서로 기록을 비교해 보세요."],"fields":[[["동물","12종"],["선수","2~6"],["최장","5 km"]],[["팀","2~4"],["주자","4"],["순서","24가지"]]]},"openNote":"전시관에서 앱 열기 버튼을 누른 횟수입니다. 같은 사람의 재방문도 포함해요.",
   "soriName":"소리 정원","soriType":"음악","soriQuestion":"꽃을 심으면 어떤 음악이 피어날까요?","soriAlt":"달빛 아래 연못에서 빛나는 오색 수련","sori":{"detail":"물 위에 꽃을 심어 한 곡을 만들어요. 왼쪽부터 차례로 연주되고, 위로 옮긴 꽃은 더 높은 소리를 내요. 편지와 음악을 담은 카드도 선물할 수 있어요.","tabs":["여름 달빛","봄밤의 연주"],"notes":["이슬을 선택하고 물 위에 세 송이를 심어 하프 소리를 들어 보세요.","봄밤으로 바꾸고 달빛 꽃으로 피아노 선율을 더해 보세요."],"fields":[[["꽃의 음색","5가지"],["풍경","8가지"],["꽃","최대 32송이"]],[["반주","선택"],["음악","WAV"],["카드","HTML"]]]},
   "oneulName":"오늘 하나","oneulType":"집중","oneulQuestion":"지금 내 기운으로 할 수 있는 일은?","oneulAlt":"새벽 호수에 뜬 나룻배와 후지산","oneul":{"detail":"시간과 기운을 고르면 지금 할 일 하나를 추천해요. 자연의 소리와 함께 집중하고, 마친 일과 한 줄 메모를 풍경 엽서로 남겨 보세요.","tabs":["새벽 호수","비 오는 창가"],"notes":["5분과 ‘조금 피곤해’를 고르고 어떤 제안이 나오는지 보세요.","빗소리를 들으며 타이머를 시작해 보세요. 기록은 이 브라우저에만 저장돼요."],"fields":[[["시간 선택","4가지"],["기운","3단계"],["풍경","3곳"]],[["타이머 연장","5분"],["기록","주간"],["엽서","PNG"]]]},
   "auraType":"3D 디자인","auraQuestion":"우산이 빗속을 환하게 비춘다면?","auraAlt":"비 내리는 거리를 밝히는 푸른 우산","auraName":"AURA","aura":{"detail":"투명한 우산을 돌려보고 조명 색과 비의 세기를 바꿔 보세요. 빗소리를 켜고 우산 아래에서 하늘도 올려다보세요.","tabs":["네온 거리","우산 아래"],"notes":["우산을 접었다 펴며 여덟 개의 우산살을 살펴보세요.","저녁 바다에서 오로라 색을 고르고 우산 아래를 눌러 보세요."],"fields":[[["지름","112 cm"],["높이","108 cm"],["우산살","8"]],[["색상","5"],["배경","3"],["사진","PNG"]]]},
@@ -26,6 +27,7 @@ const strings={
    notes:['지호가 식탁 위쪽을 지나면서 유진이 지나가기를 기다려요.','지호가 식탁 아래쪽으로 돌아가요. 두 사람이 같은 지점을 다른 시각에 지나가서 대기가 사라졌어요.']}
  },
  ja:{
+  "pawdashName":"Paw Dash","pawdashType":"動物レース","pawdashQuestion":"長距離でもチーターが勝つ？","pawdashAlt":"スタートに並ぶチーター、ウサギ、ハスキーとレッサーパンダ","pawdash":{"detail":"動物と距離を選んでスタート。疲れたら水を渡して応援しましょう。リレーは同じ4匹でも走順でタイムが変わります。","tabs":["個人戦","リレー"],"notes":["同じ選手で100mと400mを走ってみよう。","チームを選んで、おすすめの走順と比較しよう。"],"fields":[[["動物","12種類"],["選手","2〜6"],["最長","5 km"]],[["チーム","2〜4"],["走者","4"],["走順","24通り"]]]},"openNote":"展示室でアプリを開くボタンが押された回数です。再訪を含みます。",
   "soriName":"音の庭","soriType":"音楽","soriQuestion":"花を植えると、どんな曲が咲く？","soriAlt":"月夜の池に浮かぶ色とりどりの光るスイレン","sori":{"detail":"水面に花を咲かせて一曲を作りましょう。左から順に音が鳴り、上に動かすと高い音になります。手紙を添えて音楽カードを贈れます。","tabs":["夏の月明かり","春の夜の演奏"],"notes":["しずくを選び、三輪の花を咲かせてハープの音を聴いてみましょう。","春の夜に切り替え、月光の花でピアノの音を重ねてみましょう。"],"fields":[[["音色","5種類"],["風景","8種類"],["花","最大32輪"]],[["伴奏","切替可"],["音楽","WAV"],["カード","HTML"]]]},
   "oneulName":"今日ひとつ","oneulType":"集中","oneulQuestion":"今の自分にちょうどいいことは？","oneulAlt":"夜明けの湖に浮かぶ小舟と富士山","oneul":{"detail":"時間と気分に合うことをひとつ選び、自然の音とともに集中。終わったら、ひとこと添えて風景のポストカードに残せます。","tabs":["夜明けの湖","雨の窓辺"],"notes":["「5分」と「お疲れ気味」を選んで、今できそうなことを探しましょう。","雨音を聞きながらタイマーをスタート。記録はこのブラウザにのみ保存されます。"],"fields":[[["時間の選択肢","4つ"],["調子","3段階"],["風景","3種類"]],[["延長","5分"],["記録","週間"],["ポストカード","PNG"]]]},
   "auraType":"3Dデザイン","auraQuestion":"傘の光で雨を照らしたら？","auraAlt":"雨の街を照らす青い傘","auraName":"AURA","aura":{"detail":"透明な傘を回し、光の色や雨の強さを変えてみましょう。雨音をオンにして傘の下から空を見上げてみてください。","tabs":["夜の街","傘の下"],"notes":["傘を開閉して、8本の骨の動きを見てみましょう。","夕暮れの海で紫の光を選び、傘の下から雨を眺めてみましょう。"],"fields":[[["直径","112 cm"],["全長","108 cm"],["親骨","8"]],[["色","5"],["背景","3"],["写真","PNG"]]]},
@@ -51,6 +53,7 @@ const strings={
    notes:['ジホはテーブルの上側を通り、ユジンに道を譲って待ちます。','ジホがテーブルの下側を回ると、2人が通るタイミングがずれて、待ち時間がなくなります。']}
  },
  en:{
+  "pawdashName":"Paw Dash","pawdashType":"Animal racing","pawdashQuestion":"Can a cheetah win a distance race?","pawdashAlt":"Cheetah, bunny, husky and red panda on the track","pawdash":{"detail":"Choose your runners and distance. Give a tired racer water, or swap the order of your relay team to beat your best time.","tabs":["Solo","Relay"],"notes":["Try 100 m and 400 m with the same lineup.","Pick a team and compare all 24 running orders."],"fields":[[["Animals","12"],["Racers","2–6"],["Longest","5 km"]],[["Teams","2–4"],["Runners","4"],["Orders","24"]]]},"openNote":"Open button clicks in this gallery, including repeat visits.",
   "soriName":"SORI","soriType":"Music","soriQuestion":"What does a garden sound like?","soriAlt":"Luminous water lilies on a moonlit pond","sori":{"detail":"Plant flowers on a pond to compose a melody. They play from left to right. Move a bloom higher for a higher note, then send the music with a personal note.","tabs":["Summer moon","Spring night"],"notes":["Choose Dew and plant three flowers to hear a harp melody.","Switch to a spring night and add Moon flowers to bring in the piano."],"fields":[[["Voices","5"],["Scenes","8"],["Flowers","Up to 32"]],[["Backing","Optional"],["Audio","WAV"],["Card","HTML"]]]},
   "oneulName":"Just One","oneulType":"Focus","oneulQuestion":"What’s one thing you have the energy for?","oneulAlt":"A wooden boat on a quiet lake below Mount Fuji at dawn","oneul":{"detail":"Pick a task that fits your time and energy. Focus to nature sounds, then keep a line about your day on a landscape postcard.","tabs":["Lake at dawn","Rainy window"],"notes":["Try five minutes and low energy to find a small place to start.","Start the timer with rain in the background. Your journal stays in this browser."],"fields":[[["Time options","4"],["Energy levels","3"],["Views","3"]],[["Extension","5 min"],["Journal","Weekly"],["Postcard","PNG"]]]},
   "auraType":"3D design","auraQuestion":"What if your umbrella lit up the rain?","auraAlt":"A glowing blue umbrella on a rainy street","auraName":"AURA","aura":{"detail":"Turn a translucent umbrella in the rain. Change the light, adjust the downpour and listen to drops tapping the canopy.","tabs":["Neon city","Underneath"],"notes":["Fold and open the umbrella to watch all eight ribs move.","Choose Aurora at Dusk bay and look up from beneath the canopy."],"fields":[[["Diameter","112 cm"],["Height","108 cm"],["Ribs","8"]],[["Colors","5"],["Scenes","3"],["Photo","PNG"]]]},
@@ -77,6 +80,7 @@ const strings={
  }
 };
 const apps={
+ pawdash:{art:'pawdash',media:['pawdash-0.webp','pawdash-1.webp']},
  sori:{art:'sori',media:['sori-0.webp','sori-1.webp']},
  oneul:{art:'oneul',media:['oneul-0.webp','oneul-1.webp']},
  aura:{art:'aura',media:['aura-0.webp','aura-1.webp']},
@@ -98,6 +102,7 @@ const copy=()=>strings[lang.value]
 let active
 function translate(){
  const text=copy()
+ $('#pawdash .launch').href='https://paw-dash.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#sori .launch').href='https://sori-garden.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#oneul .launch').href='https://oneul-hana-gyuchang.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#doodlereef .launch').href='https://doodle-reef.lee-kyuchang.chatgpt.site/?lang='+lang.value
@@ -110,7 +115,7 @@ function translate(){
  all('article').forEach(el=>{
   const name=el.querySelector('h2').textContent.trim()
   el.querySelector('.cover').setAttribute('aria-label',name+' · '+text.preview)
-  el.querySelector('.launch').setAttribute('aria-label',name+' · '+(el.id==='starwhale'?text.postPlay:text.play))
+  el.querySelector('.launch').setAttribute('aria-label',name+' · '+(['starwhale','pawdash'].includes(el.id)?text.postPlay:text.play))
  })
  soundLabel()
 }
@@ -140,8 +145,8 @@ function preview(id){
  $('#detail').textContent=info.detail
  $('#openApp').href=card.querySelector('.launch').href
  $('#visual').className=app.art
- const game=id==='starwhale',ui=copy()
- $('.darkline p').textContent=(id==='melorail'||id==='doodlereef'||id==='aura'||id==='oneul'||id==='sori')?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
+ const game=id==='starwhale'||id==='pawdash',ui=copy()
+ $('.darkline p').textContent=(id==='melorail'||id==='doodlereef'||id==='aura'||id==='oneul'||id==='sori'||id==='pawdash')?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
  $('#openApp span').textContent=game?ui.postPlay:ui.play
  $('#appLink span').textContent=game?ui.postCopy:ui.copy
  $('.switch').setAttribute('aria-label',name+' · '+copy().preview)
@@ -255,8 +260,45 @@ music.onclick=async()=>{
  }
 }
 // Avoid overlapping the gallery soundtrack with the game's own score.
-for(const a of all('#starwhale .launch,#sori .launch,#openApp')){
- a.addEventListener('click',()=>{if(requested&&(a.href===$('#starwhale .launch').href||a.href===$('#sori .launch').href))stop()})
+for(const a of all('#starwhale .launch,#sori .launch,#pawdash .launch,#openApp')){
+ a.addEventListener('click',()=>{if(requested&&(a.href===$('#starwhale .launch').href||a.href===$('#pawdash .launch').href||a.href===$('#sori .launch').href))stop()})
 }
 window.addEventListener('pagehide',stop)
 translate()
+
+const api='https://teamleeni-gallery-counts.onlyjesus5221.workers.dev/'
+const totals={},recent={}
+function counters(){
+ for(const card of all('article')){
+  const n=totals[card.id]
+  if(n==null)continue
+  let tag=card.querySelector('.opens')
+  if(!tag){tag=document.createElement('span');tag.className='opens';card.querySelector('.info div').append(tag)}
+  const x=n.toLocaleString(lang.value)
+  tag.textContent=lang.value==='ko'?'앱 열기 '+x+'회':lang.value==='ja'?'起動 '+x+' 回':x+(n===1?' open':' opens')
+  tag.title=copy().openNote
+ }
+}
+async function count(id){
+ try{
+ const r=await fetch(api+(id||'counts'),{method:id?'POST':'GET',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true})
+ if(!r.ok)return
+ const values=await r.json()
+ for(const el of all('article')){
+  const key=el.id
+  if(!id||key===id)totals[key]=Math.max(totals[key]||0,values[key]||0)
+ }
+ counters()
+ }catch{}
+}
+function record(e){
+ const link=e.target.closest('article .launch,#openApp')
+ if(!link||e.defaultPrevented||e.type==='auxclick'&&e.button!==1)return
+ const id=link.closest('article')?.id||active
+ if(!id||Date.now()-recent[id]<2000)return
+ recent[id]=Date.now();count(id)
+}
+document.addEventListener('click',record)
+document.addEventListener('auxclick',record)
+lang.addEventListener('change',counters)
+count()
