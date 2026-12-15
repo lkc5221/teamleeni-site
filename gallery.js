@@ -1,6 +1,7 @@
 'use strict';
 const strings={
  ko:{
+  "auraType":"3D 디자인","auraQuestion":"우산이 빗속을 환하게 비춘다면?","auraAlt":"비 내리는 거리를 밝히는 푸른 우산","auraName":"AURA","aura":{"detail":"투명한 우산을 돌려보고 조명 색과 비의 세기를 바꿔 보세요. 빗소리를 켜고 우산 아래에서 하늘도 올려다보세요.","tabs":["네온 거리","우산 아래"],"notes":["우산을 접었다 펴며 여덟 개의 우산살을 살펴보세요.","저녁 바다에서 오로라 색을 고르고 우산 아래를 눌러 보세요."],"fields":[[["지름","112 cm"],["높이","108 cm"],["우산살","8"]],[["색상","5"],["배경","3"],["사진","PNG"]]]},
   "reefType":"그림 놀이","reefQuestion":"내가 그린 물고기가 헤엄친다면?","reefAlt":"산호초 사이를 헤엄치는 알록달록한 물고기들","reefName":"Doodle Reef","doodlereef":{"detail":"네 가지 물고기에 색을 칠하거나 직접 그려 보세요. 이름을 지어 바다에 풀고 친구에게 선물할 수도 있어요.","tabs":["낮의 바다","밤의 바다"],"notes":["물속을 톡 누르면 먹이를 먹으러 모여요.","달을 눌러 밤으로 바꾸고, 물고기를 눌러 이름을 확인해 보세요."],"fields":[[["모양","4종"],["색상","12색"],["붓 굵기","3종"]],[["저장","16마리"],["그림","PNG"],["선물","링크"]]]},
   "railType":"음악 만들기","railQuestion":"기차가 내 멜로디를 연주한다면?","railAlt":"벚꽃과 바다 사이를 달리는 기차","railName":"MeloRail","melorail":{"detail":"선로 한 바퀴에 네 악기를 담아 보세요. 열기구를 누르면 한 문장이 음악이 돼요.","tabs":["섬 전체","야간 열차"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["칸을 눌러 음을 바꾸고 재생해 보세요.","밤을 선택하고 기차를 따라가 보세요."]},
   phoneScan:'폰으로 열기',
@@ -23,6 +24,7 @@ const strings={
    notes:['지호가 식탁 위쪽을 지나면서 유진이 지나가기를 기다려요.','지호가 식탁 아래쪽으로 돌아가요. 두 사람이 같은 지점을 다른 시각에 지나가서 대기가 사라졌어요.']}
  },
  ja:{
+  "auraType":"3Dデザイン","auraQuestion":"傘の光で雨を照らしたら？","auraAlt":"雨の街を照らす青い傘","auraName":"AURA","aura":{"detail":"透明な傘を回し、光の色や雨の強さを変えてみましょう。雨音をオンにして傘の下から空を見上げてみてください。","tabs":["夜の街","傘の下"],"notes":["傘を開閉して、8本の骨の動きを見てみましょう。","夕暮れの海で紫の光を選び、傘の下から雨を眺めてみましょう。"],"fields":[[["直径","112 cm"],["全長","108 cm"],["親骨","8"]],[["色","5"],["背景","3"],["写真","PNG"]]]},
   "reefType":"お絵かき","reefQuestion":"描いた魚が泳ぎだしたら？","reefAlt":"サンゴ礁の間を泳ぐ色とりどりの魚たち","reefName":"Doodle Reef","doodlereef":{"detail":"4種類の魚に色を塗ったり、白紙に自由に描いたり。名前をつけて海に放し、友達にも贈れます。","tabs":["昼の海","夜の海"],"notes":["水をタップするとエサを食べに集まります。","月をタップして夜の海へ。魚をタップすると名前が見えます。"],"fields":[[["形","4種類"],["色","12色"],["太さ","3種類"]],[["保存","16匹"],["画像","PNG"],["ギフト","リンク"]]]},
   "railType":"音楽づくり","railQuestion":"汽車があなたのメロディーを奏でたら？","railAlt":"桜と海の間を走る汽車","railName":"MeloRail","melorail":{"detail":"島を一周する線路に4つの楽器の音を並べよう。気球を押すと言葉が音楽に変わります。","tabs":["島全体","夜の汽車"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["マスを押して音を変え、再生してみよう。","夜に切り替えて汽車を追いかけよう。"]},
   phoneScan:'スマホで開く',
@@ -45,6 +47,7 @@ const strings={
    notes:['ジホはテーブルの上側を通り、ユジンに道を譲って待ちます。','ジホがテーブルの下側を回ると、2人が通るタイミングがずれて、待ち時間がなくなります。']}
  },
  en:{
+  "auraType":"3D design","auraQuestion":"What if your umbrella lit up the rain?","auraAlt":"A glowing blue umbrella on a rainy street","auraName":"AURA","aura":{"detail":"Turn a translucent umbrella in the rain. Change the light, adjust the downpour and listen to drops tapping the canopy.","tabs":["Neon city","Underneath"],"notes":["Fold and open the umbrella to watch all eight ribs move.","Choose Aurora at Dusk bay and look up from beneath the canopy."],"fields":[[["Diameter","112 cm"],["Height","108 cm"],["Ribs","8"]],[["Colors","5"],["Scenes","3"],["Photo","PNG"]]]},
   "reefType":"Drawing","reefQuestion":"What if your drawing could swim?","reefAlt":"Colorful little fish swimming above a coral reef","reefName":"Doodle Reef","doodlereef":{"detail":"Color one of four fish or draw your own creature. Give it a name, let it swim and send it to a friend.","tabs":["Day reef","Night reef"],"notes":["Tap the water and watch the fish dart over for a snack.","Tap the moon for a night swim. Tap any fish to see its name."],"fields":[[["Shapes","4"],["Colors","12"],["Brush sizes","3"]],[["Save up to","16 fish"],["Picture","PNG"],["Gift","Link"]]]},
   "railType":"Music studio","railQuestion":"What if a train could play your tune?","railAlt":"A miniature train by the sea beneath a snowy peak","railName":"MeloRail","melorail":{"detail":"Write a loop for four instruments on an island railway. Tap the hot air balloon to turn a phrase into music.","tabs":["Island","Night train"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["Tap a square to change a note, then press Play.","Choose Night and switch to Follow to ride alongside the train."]},
   phoneScan:'Scan to open',
@@ -68,6 +71,7 @@ const strings={
  }
 };
 const apps={
+ aura:{art:'aura',media:['aura-0.webp','aura-1.webp']},
  doodlereef:{art:'reef',media:['reef-0.webp','reef-1.webp']},
  melorail:{art:'rail',media:['rail-0.webp','rail-1.webp']},
  sharefit:{art:'fit',media:['fit-0.webp','fit-1.webp']},
@@ -127,7 +131,7 @@ function preview(id){
  $('#openApp').href=card.querySelector('.launch').href
  $('#visual').className=app.art
  const game=id==='starwhale',ui=copy()
- $('.darkline p').textContent=(id==='melorail'||id==='doodlereef')?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
+ $('.darkline p').textContent=(id==='melorail'||id==='doodlereef'||id==='aura')?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
  $('#openApp span').textContent=game?ui.postPlay:ui.play
  $('#appLink span').textContent=game?ui.postCopy:ui.copy
  $('.switch').setAttribute('aria-label',name+' · '+copy().preview)
