@@ -1,6 +1,7 @@
 'use strict';
 const strings={
  ko:{
+  "railType":"음악 만들기","railQuestion":"기차가 내 멜로디를 연주한다면?","railAlt":"벚꽃과 바다 사이를 달리는 기차","railName":"MeloRail","melorail":{"detail":"선로 한 바퀴에 네 악기를 담아 보세요. 열기구를 누르면 한 문장이 음악이 돼요.","tabs":["섬 전체","야간 열차"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["칸을 눌러 음을 바꾸고 재생해 보세요.","밤을 선택하고 기차를 따라가 보세요."]},
   phoneScan:'폰으로 열기',
   "fitType":"투자 계산기","fitQuestion":"엔화 예산으로 미국 주식을 몇 주 살 수 있을까?","fitNote":"한국어 · 일본어 · 영어","fitAlt":"ShareFit · $120 × 5 · ¥166 / USD","sharefit":{"detail":"10만 엔으로 120달러짜리 미국 주식을 산다면? 수수료 없이 환율만 1엔 바꿔 보세요.","tabs":["¥166 / USD","¥167 / USD"],"fields":[[["예상 수량","5주"],["매수 금액","¥99,600"],["잔액","¥400"]],[["예상 수량","4주"],["매수 금액","¥80,160"],["잔액","¥19,840"]]],"notes":["5주를 사고 400엔이 남아요.","5주에 100,200엔이 필요해 200엔이 모자라요."]},
   title:'Team LeeNi Lab · 공식 앱 전시관',gallery:'앱 전시관',about:'팀 소개',
@@ -21,6 +22,7 @@ const strings={
    notes:['지호가 식탁 위쪽을 지나면서 유진이 지나가기를 기다려요.','지호가 식탁 아래쪽으로 돌아가요. 두 사람이 같은 지점을 다른 시각에 지나가서 대기가 사라졌어요.']}
  },
  ja:{
+  "railType":"音楽づくり","railQuestion":"汽車があなたのメロディーを奏でたら？","railAlt":"桜と海の間を走る汽車","railName":"MeloRail","melorail":{"detail":"島を一周する線路に4つの楽器の音を並べよう。気球を押すと言葉が音楽に変わります。","tabs":["島全体","夜の汽車"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["マスを押して音を変え、再生してみよう。","夜に切り替えて汽車を追いかけよう。"]},
   phoneScan:'スマホで開く',
   "fitType":"投資ツール","fitQuestion":"円の予算で米国株は何株買える？","fitNote":"日本語 · 韓国語 · 英語","fitAlt":"ShareFit · $120 × 5 · ¥166 / USD","sharefit":{"detail":"予算10万円で1株120ドルの米国株を買う例です。手数料はゼロとしてレートを1円変えてみましょう。","tabs":["¥166 / USD","¥167 / USD"],"fields":[[["株数","5株"],["買付額","¥99,600"],["残金","¥400"]],[["株数","4株"],["買付額","¥80,160"],["残金","¥19,840"]]],"notes":["5株買うと400円残ります。","5株には100,200円が必要で、200円足りません。"]},
   title:'Team LeeNi Lab · 公式アプリギャラリー',gallery:'アプリ一覧',about:'チーム紹介',
@@ -41,6 +43,7 @@ const strings={
    notes:['ジホはテーブルの上側を通り、ユジンに道を譲って待ちます。','ジホがテーブルの下側を回ると、2人が通るタイミングがずれて、待ち時間がなくなります。']}
  },
  en:{
+  "railType":"Music studio","railQuestion":"What if a train could play your tune?","railAlt":"A miniature train by the sea beneath a snowy peak","railName":"MeloRail","melorail":{"detail":"Write a loop for four instruments on an island railway. Tap the hot air balloon to turn a phrase into music.","tabs":["Island","Night train"],"fields":[[["Steps","32"],["BPM","98"],["Tracks","4"]],[["Audio","WAV"],["Score","MIDI"],["Video","720p"]]],"notes":["Tap a square to change a note, then press Play.","Choose Night and switch to Follow to ride alongside the train."]},
   phoneScan:'Scan to open',
   "fitType":"Calculator","fitQuestion":"How many US shares can you buy with yen?","fitNote":"English · 日本語 · 한국어","fitAlt":"ShareFit · $120 × 5 · ¥166 / USD","sharefit":{"detail":"Try a ¥100,000 budget at $120 per share, with no fees. What changes when the exchange rate shifts by one yen?","tabs":["¥166 / USD","¥167 / USD"],"fields":[[["Shares","5"],["Cost","¥99,600"],["Cash left","¥400"]],[["Shares","4"],["Cost","¥80,160"],["Cash left","¥19,840"]]],"notes":["Five shares leave ¥400.","Five shares cost ¥100,200. You are ¥200 short."]},
   title:'Team LeeNi Lab · App Gallery',gallery:'App Gallery',about:'About',
@@ -62,6 +65,7 @@ const strings={
  }
 };
 const apps={
+ melorail:{art:'rail',media:['rail-0.webp','rail-1.webp']},
  sharefit:{art:'fit',media:['fit-0.webp','fit-1.webp']},
  undergrid:{art:'under',media:['under-0.webp','under-1.webp']},
  starwhale:{art:'post',media:['post-0.webp','post-1.webp']},
@@ -72,12 +76,13 @@ const apps={
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const lang=$('#lang'),dialog=$('dialog'),choices=all('.switch button'),media=all('#visual img')
 const query=new URL(location.href)
-const pref=query.searchParams.get('lang')||'ja'
-lang.value=Object.hasOwn(strings,pref)?pref:'ja'
+const pref=query.searchParams.get('lang')||'en'
+lang.value=Object.hasOwn(strings,pref)?pref:'en'
 const copy=()=>strings[lang.value]
 let active
 function translate(){
  const text=copy()
+ $('#melorail .launch').href='https://melorail.lee-kyuchang.chatgpt.site/?lang='+lang.value
  $('#sharefit .launch').href='shares/?lang='+lang.value
  document.documentElement.lang=lang.value; document.title=text.title
  all('[data-t]').forEach(el=>el.textContent=text[el.dataset.t])
@@ -117,7 +122,7 @@ function preview(id){
  $('#openApp').href=card.querySelector('.launch').href
  $('#visual').className=app.art
  const game=id==='starwhale',ui=copy()
- $('.darkline p').textContent=game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
+ $('.darkline p').textContent=id==='melorail'?'English · 日本語 · 한국어':game?ui.postNote:id==='undergrid'?ui.underNote:id==='sharefit'?ui.fitNote:ui.note
  $('#openApp span').textContent=game?ui.postPlay:ui.play
  $('#appLink span').textContent=game?ui.postCopy:ui.copy
  $('.switch').setAttribute('aria-label',name+' · '+copy().preview)
