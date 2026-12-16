@@ -83,7 +83,7 @@ const strings={
  }
 };
 const apps={
- nightshift:{art:'nightshift',media:['https://beyond-tokyo.lee-kyuchang.chatgpt.site/cover.webp','https://beyond-tokyo.lee-kyuchang.chatgpt.site/bay.webp']},
+ nightshift:{art:'nightshift',media:['nightshift-0.svg','nightshift-1.svg']},
  skyfall:{art:'skyfall',media:['skyfall-0.webp','skyfall-1.webp']},
  pawdash:{art:'pawdash',media:['pawdash-0.webp','pawdash-1.webp']},
  sori:{art:'sori',media:['sori-0.webp','sori-1.webp']},
