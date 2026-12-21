@@ -12,13 +12,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060917">
 <link rel="icon" href="star.svg">
-<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="live/studio.css">
 </head>
 <body>
 <header>
 <button id="home" aria-label="SECTORON UNIVERSE ホーム"><img src="star.svg" alt=""><span>SECTORON<small>UNIVERSE</small></span></button>
 <nav></nav>
 <div id="actions">
+<button id="tune" aria-label="SECTORON LIVE リニの音声解説を開く" title="リニの音声解説"><span class="tuneIcon"></span>LIVE</button>
 <button data-ico="search" id="search" title="検索 ( / )" aria-label="検索"></button>
 <button data-ico="volume" id="sound" aria-label="BGMを再生" title="BGMを再生"></button>
 <button data-ico="help" id="help" title="使い方" aria-label="使い方"></button>
@@ -45,5 +46,7 @@
 <div id="msg" role="status"></div>
 <audio loop id="bgm" preload="none" src="orbit.mp3"></audio>
 <noscript>マップの表示にはJavaScriptが必要です。<a href="https://sectoron.net/learn/">SECTORONで学ぶ</a></noscript>
-<script src="map.js"></script><script src="app.js"></script>
+<script src="map.js"></script>
+<script src="live/content.js"></script><script src="live/rini-feed.js"></script>
+<script src="live/rini-commands.js"></script><script src="live/reader.js"></script><script src="live/studio.js"></script><script src="app.js?v=live1"></script>
 </body></html>

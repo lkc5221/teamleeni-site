@@ -1,5 +1,11 @@
 'use strict';
 const paths={
+signal:'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
+mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0Zm-4 6v1a7 7 0 0 0 14 0v-1m-7 8v3M8 22h8',
+rewind:'M8 1 5 5l4 2M5 5A9.5 9.5 0 1 1 2.7 14',advance:'m16 1 3 4-4 2m4-2a9.5 9.5 0 1 0 2.3 9',
+pause:'M7 5h3v14H7zM14 5h3v14h-3z',restart:'M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7',
+lines:'M4 5h16M4 10h16M4 15h16M4 20h10',broadcast:'M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M12 11a1 1 0 0 1 0 2 1 1 0 0 1 0-2',
+
 map:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5.4-3.6-2.2 5-5 2.2 2.2-5Z',
 library:'M4 4v16M8 4v16m4-16v16m4-15 4 14',
 academy:'m2 9 10-5 10 5-10 5L2 9Zm4 3v5q6 5 12 0v-5m4-3v7',
@@ -21,7 +27,7 @@ link:'M14 4h6v6m0-6-9 9m8 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5',
 spark:'M10 4Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 4ZM18 2v6m-3-3h6',
 sort:'M7 4v16m-4-4 4 4 4-4M17 20V4m-4 4 4-4 4 4'
 };
-function svg(s,size=20){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(s==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[s]+'"/></svg>'}
+function svg(s,size=20){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+((s==='play'||s==='pause')?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[s]+'"/></svg>'}
 const safe=s=>String(s??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
 const nav={map:'宇宙マップ',library:'ライブラリ',academy:'アカデミー',timeline:'タイムライン',space:'マイスペース'};
 const types={lesson:'教育・入門',video:'動画',news:'ニュース',brief:'朝のブリーフィング',earnings:'決算分析',company:'企業分析',tech:'技術分析',sector:'セクター分析',economy:'経済指標',column:'コラム',report:'レポート',podcast:'ポッドキャスト'};
@@ -33,6 +39,7 @@ const courses=[
  ['ウエハーからパッケージまで','製造、検査、組み立てを短い3D動画で追います。',2,'wp-3809 media-10 media-11 media-5 media-6 media-7 media-8 media-9 media-12 media-13 media-14 media-15'],
  ['量子入門','量子の基礎と、量子コンピューターに冷却が必要な理由。',5,'media-34 media-35']
 ].map(([title,desc,image,list])=>({title,desc,image,ids:list.split(' ')}));
+const originalCourses=courses.map(c=>c.ids.slice());
 const atlas={hbm:'hbm',gpu:'chip',memory:'storage',fab:'fab',packaging:'chip',network:'net',datacenter:'dc',energy:'power',cooling:'cooling',cloud:'cloud',software:'software',security:'security',quantum:'quantum',robot:'auto'};
 const atlasURL=key=>'https://teamleeni.com/atlas/'+(atlas[key]?'?theme='+atlas[key]:'?view=universe');
 const ext=(url,text,cls='tag')=>'<a class="'+cls+'" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(text)+svg('link',15)+'</a>';
@@ -58,7 +65,7 @@ function readState(){
  if(!sectors.some(x=>x.id===s.sector))s.sector='';
  if(s.topic&&s.page==='map')s.sector=sectorFor(s.topic).id;
  if(!/^[0-5]$/.test(s.course))s.course='';
- if(!Object.hasOwn(ids,s.id))s.id='';
+ if(!Object.hasOwn(ids,s.id)&&!/^wp-[1-9]\d{0,9}$/.test(s.id))s.id='';
  return s
 }
 function go(change,replace=false){
@@ -122,7 +129,18 @@ function render(before={}){
  if(state.page==='timeline'||state.page==='library'){libraryPage=24;library()}
  if(state.page==='space')mySpace()
  }
- if(state.id)detail(state.id);
+ if(state.id){
+   const route=state;
+   if(ids[route.id])detail(route.id);
+   else {
+     notify('記事を読み込んでいます…');
+     RiniFeed.resolve(route.id).then(ok=>{
+       if(state!==route||dialog.open)return;
+       if(!ok||!ids[route.id])throw Error();
+       $('#msg').classList.remove('show');detail(route.id)
+     }).catch(()=>{if(state===route&&!dialog.open){notify('記事を開けません。公開状態または接続をご確認ください。');state.id='';history.replaceState(null,'',linkState(state))}})
+   }
+ }
 }
 function setDrawerSize(big){
  drawer.classList.toggle('big',big);
@@ -147,7 +165,7 @@ function library(){
  pages.innerHTML='<section class="wrap">'+pageHeader(tl?'TIMELINE':'LIBRARY',title,tl?'発表や解説を、公開日の順にたどる。':'テーマ、形式、キーワードを組み合わせて探せます。')+
  '<div class="filters"><label class="input">'+svg('search',18)+'<input id="filterQ" type="search" placeholder="記事、企業名、キーワード" aria-label="キーワード" value="'+safe(state.q)+'"></label>'+
  select('topic',topics,'全テーマ',state.topic)+select('type',types,'全形式',state.type)+'<button class="tag" data-action="sort">'+svg('sort',16)+(reverse?'古い順':'新しい順')+'</button></div>'+
- '<div id="listing"></div></section>';
+ '<div class="rn-feed"><span data-sync>'+safe(Studio.sync)+'</span><button data-action="update">新着を確認</button></div><div id="listing"></div></section>';
  setSelect(pages);$('#filterQ').oninput=e=>{state.q=e.target.value;libraryPage=24;history.replaceState(null,'',linkState(state));listPosts()};listPosts()
 }
 function listPosts(){
@@ -170,13 +188,14 @@ function academy(){
  return '<button class="course" data-course="'+i+'" style="--tone:'+sectors[c.image-1].color+';--planet:url(img/'+c.image+'.webp)"><span class="cnum">COURSE　0'+(i+1)+'</span><strong>'+c.title+'</strong><span class="desc">'+c.desc+'</span><span class="pct">'+n+' / '+c.ids.length+' 完了</span><progress max="'+c.ids.length+'" value="'+n+'"></progress></button>'
  }).join('')+'</div><div class="tags">'+ext('https://sectoron.net/learn/','SECTORONで学ぶ')+'</div></section>';return
  }
+ if(!c.ids.length){pages.innerHTML='<section class="wrap">'+empty('現在、公開中のレッスンはありません。')+'</section>';return}
  let next=c.ids.find(id=>!user.done.includes(id));
  pages.innerHTML='<section class="wrap thin"><button class="quiet" data-nav="academy">'+svg('prev',16)+'コース一覧</button>'+pageHeader('COURSE　0'+(+state.course+1),c.title,c.desc)+
  '<div class="summary"><span>'+c.ids.filter(id=>user.done.includes(id)).length+' / '+c.ids.length+' 完了</span><button class="primary" data-item="'+(next||c.ids[0])+'">'+(next?(next===c.ids[0]?'学習を始める':'続きから学ぶ'):'復習する')+'</button></div><div class="list">'+c.ids.map((id,i)=>card(ids[id],true,i+1)).join('')+'</div></section>'
 }
 function mySpace(){
  let a=user[personal].filter(k=>ids[k]),sectorsSeen=sectors.filter(s=>matching(s.id).some(v=>user.done.includes(v.id)));
- pages.innerHTML='<section class="wrap">'+pageHeader('MY SPACE','マイスペース','このブラウザだけに保存された記録です。')+'<div class="progressMap">'+sectors.map(s=>{
+ pages.innerHTML='<section class="wrap">'+pageHeader('MY SPACE','マイスペース','このブラウザだけに保存された記録です。') +Studio.controls()+'<div class="progressMap">'+sectors.map(s=>{
  let count=matching(s.id).filter(v=>user.done.includes(v.id)).length;
  return '<button data-planet="'+s.id+'" class="'+(count?'lit':'')+'"><img src="img/'+s.image+'.webp" alt=""><span>'+s.name+'</span><small>'+count+' 件完了</small></button>'}).join('')+'</div><h3>'+sectorsSeen.length+' / 8 分野を学習</h3>'+
  '<div class="tags">'+Object.entries({saved:'保存済み',done:'完了',recent:'最近開いた項目'}).map(([k,t])=>'<button class="tag" data-tab="'+k+'" aria-pressed="'+(personal===k)+'">'+t+'　'+user[k].filter(x=>ids[x]).length+'</button>').join('')+'</div>'+
@@ -190,8 +209,11 @@ function toggleSave(k){
 }
 function bar(title,extra=''){return '<div class="bar">'+(modalStack.length?btn('prev','previous','詳細に戻る'):'')+'<h3>'+title+'</h3>'+extra+btn('close','dismiss','閉じる')+'</div>'}
 function show(html){
- sheet.innerHTML=html;
- if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+ Studio.reset();
+ const oldPlayer=sheet.querySelector('audio,video');
+ if(oldPlayer){oldPlayer.onpause=oldPlayer.onerror=null;oldPlayer.pause()}
+ sheet.innerHTML=html;dialog.classList.toggle('broadcast',!!$('#rn-studio'));
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0;dialog.setAttribute('aria-label',sheet.querySelector('h2')?.textContent||'SECTORON UNIVERSE');
  audioState();
 }
 function quiz(v){
@@ -208,19 +230,21 @@ function mediaBlock(url,id){
 }
 function detail(k,back=false){
  let v=ids[k];if(!v)return;
- if(!back&&activeDetail&&activeDetail!==k)modalStack.push(activeDetail);
+ if(state.id&&k!==state.id){state.id=k;history.replaceState(null,'',linkState(state))}
+ if(!back&&activeDetail&&activeDetail!==k){modalStack.push(activeDetail);if(modalStack.length>40)modalStack.shift()}
  activeDetail=k;
  user.recent=[k,...user.recent.filter(x=>x!==k)].slice(0,60);save();
  let raw=/\.(mp4|mp3)$/.test(v.url),done=user.done.includes(k),links=v.links||[],next=null;
  let c=state.page==='academy'?courses[state.course]:null;
  if(c&&c.ids.includes(k))next=c.ids[c.ids.indexOf(k)+1];
  let key=state.topic&&v.topics.includes(state.topic)?state.topic:v.topics[0];
- let related=[...(v.videos||[]),v.lesson,...matching('',key).filter(x=>x.type!==v.type).map(x=>x.id)].filter(id=>id&&id!==k);
+ let related=[...(v.videos||[]),v.lesson,...matching('',key).filter(x=>x.type!==v.type).map(x=>x.id)].filter(id=>id&&ids[id]&&id!==k);
  related=[...new Set(related)].slice(0,4);
  const heading=v.type==='lesson'?'レッスンを読む':v.type==='video'?'YouTubeで見る':'記事を読む';
  let mainLink=raw?links.find(x=>x.name==='SECTORON')?.url:v.url;
- show(bar(badge(v),saveBtn(v)+btn('copy','share','リンクをコピー'))+
- '<div class="pad"><small id="saveText" aria-live="polite"></small><p class="eyedate">'+displayDate(v.date)+'</p><h2>'+safe(v.title)+'</h2><p>'+safe(v.desc)+'</p>'+
+ const studio=Studio.html(v);
+ show(bar(badge(v)+(studio?'<time class="rn-date">'+displayDate(v.date)+'</time>':''),saveBtn(v)+btn('copy','share','リンクをコピー'))+
+ studio+'<div class="pad"><small id="saveText" aria-live="polite"></small>'+(studio?'':'<p class="eyedate">'+displayDate(v.date)+'</p><h2>'+safe(v.title)+'</h2><p>'+safe(v.desc)+'</p>')+
  mediaBlock(raw?v.url:v.clip||v.audio,k)+
  '<div class="tags mainLinks">'+(mainLink?ext(mainLink,heading,'primary'):'')+'<button class="tag '+(done?'done':'')+'" id="done" data-action="done">'+svg('check',17)+(done?'完了済み':'完了にする')+'</button></div>'+
  (next?'<button class="nextLesson" data-item="'+next+'">次のレッスン　'+safe(ids[next].title.split('｜')[0])+svg('next',16)+'</button>':'')+
@@ -229,9 +253,10 @@ function detail(k,back=false){
  '<h3>このテーマを探る</h3><div class="tags">'+v.topics.map(t=>'<button class="tag" data-explore="'+t+'">'+svg('map',16)+topics[t]+'</button>').join('')+
  '<button class="tag" data-time="'+key+'">'+svg('timeline',16)+'時系列</button>'+ext(atlasURL(key),'ATLASで企業を探す')+'</div>'+
  (related.length?'<h3>関連コンテンツ</h3><div class="list">'+related.map(x=>card(ids[x],true)).join('')+'</div>':'')+'</div>');
+ Studio.open(v);
  let media=sheet.querySelector('audio,video');
  if(media){
- media.onplay=()=>{music.pause();sheet.querySelector('.startVideo')?.remove();reflectAudio()};
+ media.onplay=()=>{Studio.pauseMedia();music.pause();sheet.querySelector('.startVideo')?.remove();reflectAudio()};
  media.onpause=audioState;media.onended=audioState;media.onerror=()=>{$('.error').hidden=false;$('.startVideo')?.remove();audioState()}
  }
 }
@@ -245,7 +270,7 @@ function search(){
  q.oninput();q.focus()
 }
 function help(){
- show(bar('UNIVERSE の歩き方')+'<div class="pad"><h2>気になる惑星から始めよう</h2><p>惑星を選ぶと、テーマと関連コンテンツが開きます。中央の太陽は全件のライブラリです。ドラッグで回転、ピンチまたはホイールでズーム。2Dではドラッグで移動できます。</p><h3>初めての方へ</h3><p>「半導体」から「HBM」を選び、動画や図解を開いてみましょう。しおりと完了の記録はこのブラウザに残ります。</p><div class="tags"><button class="primary" data-explore="hbm">HBMを探す</button><button class="tag" data-nav="academy">アカデミー</button></div><h3>SECTORON 公式チャンネル</h3><div class="tags">'+social.map(x=>ext(x.url,x.name)).join('')+'</div><div class="tags">'+ext('https://sectoron.net/','SECTORON')+ext('https://teamleeni.com/atlas/','ATLAS')+ext('https://pocket.sectoron.net/','Pocket')+'</div><hr><p class="foot">2026年12月21日時点の公開コンテンツから選定。掲載日は記事・メディアの公開日を基準とし、SNSの投稿日と異なる場合があります。動画・音声は再生時に読み込みます。<br>音楽　Orbit in Amber · SECTORON UNIVERSE</p></div>')
+ show(bar('UNIVERSE の歩き方')+'<div class="pad"><h2>気になる惑星から始めよう</h2><p>惑星を選ぶと、テーマと関連コンテンツが開きます。中央の太陽は全件のライブラリです。ドラッグで回転、ピンチまたはホイールでズーム。2Dではドラッグで移動できます。</p><h3>初めての方へ</h3><p>「半導体」から「HBM」を選び、動画や図解を開いてみましょう。しおりと完了の記録はこのブラウザに残ります。</p><div class="tags"><button class="primary" data-explore="hbm">HBMを探す</button><button class="tag" data-nav="academy">アカデミー</button></div><h3>リニと聞く</h3><p>上部の LIVE から収録版へ。記事を開いたら「要約」か「全文」を選んで再生します。標準の長さはマイスペースから変更できます。音声操作を使うと、再生前と読み終えた時に声で答えられます。質問は記事中の言葉で探せます。</p><h3>SECTORON 公式チャンネル</h3><div class="tags">'+social.map(x=>ext(x.url,x.name)).join('')+'</div><div class="tags">'+ext('https://sectoron.net/','SECTORON')+ext('https://teamleeni.com/atlas/','ATLAS')+ext('https://pocket.sectoron.net/','Pocket')+'</div><hr><p class="foot">公開記事を起動時と表示中約5分ごとに確認します。教育コースは編集部が選定します。掲載日は記事・メディアの公開日を基準とし、SNSの投稿日と異なる場合があります。動画・音声は再生時に読み込みます。<br>音楽　Orbit in Amber · SECTORON UNIVERSE</p></div>')
 }
 function reflectAudio(){
  const b=$('#sound');let on=!music.paused;
@@ -254,13 +279,13 @@ function reflectAudio(){
 music.volume=.34;
 function audioState(){
  const playing=sheet.querySelector('audio,video');
- if(!user.music||document.hidden||playing&&!playing.paused||navigator.connection?.saveData&&!unlocked)music.pause();
+ if(Studio.busy||!user.music||document.hidden||playing&&!playing.paused||navigator.connection?.saveData&&!unlocked)music.pause();
  else if(unlocked||music.readyState)music.play().then(reflectAudio).catch(reflectAudio);
  reflectAudio()
 }
 let unlocked=false;
 function firstAction(e){
- if(unlocked||e.target.closest('#sound,.player')||navigator.connection?.saveData)return;
+ if(unlocked||e.target.closest('#sound,.player,#tune,#rn-studio,#modal')||navigator.connection?.saveData)return;
  unlocked=true;audioState()
 }
 document.addEventListener('pointerup',firstAction);
@@ -271,7 +296,7 @@ $('#sound').onclick=()=>{
  if(user.music&&playing&&!playing.paused)playing.pause();
  save();audioState()
 };
-dialog.addEventListener('close',()=>{if(dialog.open)return;if(activeDetail&&state.page==='space'){let y=pages.scrollTop;mySpace();pages.scrollTop=y}activeDetail='';modalStack=[];sheet.replaceChildren();if(state.id){state.id='';history.replaceState(null,'',linkState(state))}audioState();orbit.paint()});
+dialog.addEventListener('close',()=>{if(dialog.open)return;Studio.reset();if(activeDetail&&state.page==='space'){let y=pages.scrollTop;mySpace();pages.scrollTop=y}activeDetail='';modalStack=[];sheet.replaceChildren();if(state.id){state.id='';history.replaceState(null,'',linkState(state))}audioState();orbit.paint()});
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 function refreshProgress(){
  if(state.page==='space')mySpace();
@@ -280,6 +305,7 @@ function refreshProgress(){
  if(['library','timeline'].includes(state.page))listPosts()
 }
 const actions={
+ update:async()=>{const ok=await RiniFeed.refresh();notify(ok?'新着を確認しました':'保存中の一覧を表示しています')},
  overview:()=>page('map'),hide:()=>{drawer.hidden=true;drawer.classList.remove('big');orbit.resize()},
  grow:()=>setDrawerSize(!drawer.classList.contains('big')),dismiss:()=>dialog.close(),
  timeline:()=>go({page:'timeline'}),library:()=>go({page:'library'}),resetList:()=>page('library'),
@@ -294,7 +320,8 @@ const actions={
  },
  share:async()=>{
  const url=linkState({...initial,id:activeDetail}).href;
- try{await navigator.clipboard.writeText(url);$('#saveText').textContent='リンクをコピーしました'}catch{$('#saveText').innerHTML='<input readonly value="'+safe(url)+'">';$('#saveText input').select()}
+ const status=$('#saveText');if(!status)return;
+ try{await navigator.clipboard.writeText(url);status.textContent='リンクをコピーしました'}catch{if(!status.isConnected)return;status.innerHTML='<input readonly value="'+safe(url)+'">';$('#saveText input').select()}
  }
 };
 document.addEventListener('click',e=>{
@@ -318,12 +345,37 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'){e.preventDefault();search()}
  if(e.key==='Escape'&&state.page==='map'&&state.sector)page('map')
 });
+function mergeLive(feed,label){
+ const changed=items.length!==feed.length||feed.some((v,i)=>items[i]?.id!==v.id||items[i]?.modified!==v.modified);
+ items=feed;ids=Object.fromEntries(items.map(v=>[v.id,v]));
+ courses.forEach((c,i)=>c.ids=originalCourses[i].filter(id=>ids[id]));
+ modalStack=modalStack.filter(id=>ids[id]);
+ Studio.update(label);
+ if(!ready||!changed)return;
+ if(state.page==='map'){
+   if(!state.sector){const caption=$('#mapTitle .caption');if(caption)caption.innerHTML='8 分野 <em></em> '+items.length+' コンテンツ'}
+   if(!drawer.hidden){let y=drawer.scrollTop;openDrawer(drawer.classList.contains('big'));drawer.scrollTop=y}
+   orbit.build(false)
+ }else{
+   const y=pages.scrollTop;
+   if(state.page==='library'||state.page==='timeline')listPosts();
+   else if(state.page==='academy')academy();
+   else if(state.page==='space')mySpace();
+   pages.scrollTop=y
+ }
+ if($('#q'))$('#q').oninput()
+}
 async function init(){
  $('nav').innerHTML=Object.entries(nav).map(([k,t])=>'<button data-nav="'+k+'">'+svg(k,20)+'<span>'+t+'</span></button>').join('');
  $$('[data-ico]').forEach(b=>b.innerHTML=svg(b.dataset.ico,21));reflectAudio();
  let r=await fetch('library.json');if(!r.ok)throw Error('library');({items,social}=await r.json());ids=Object.fromEntries(items.map(v=>[v.id,v]));
- state=readState();ready=true;
+ state=readState();
  $('#search').onclick=search;$('#help').onclick=help;$('#home').onclick=()=>page('map');
- daily();orbit.mode(false);render()
+ $('#tune .tuneIcon').innerHTML=svg('signal',18);
+ $('#tune').onclick=()=>detail(ids['wp-6825']?'wp-6825':Studio.latest()?.id);
+ RiniFeed.seed(RiniLibrary);
+ daily();orbit.mode(false);
+ RiniFeed.start(items,mergeLive).catch(()=>Studio.update('更新待ち · 収録版'));
+ ready=true;render()
 }
 init().catch(err=>{console.error(err);$('#mapTitle').innerHTML='<p>読み込みに失敗しました。</p><button class="primary" onclick="location.reload()">再読み込み</button>'});
