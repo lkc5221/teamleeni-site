@@ -3,6 +3,8 @@ window.Studio=(()=>{
  const a=RiniAudio, Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  const by=id=>document.getElementById('rn-'+id);
  const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+ // Remove hidden on the LIVE button to restore the narration panel and its shortcuts.
+ const enabled=document.getElementById('tune')?.hidden===false;
  const isPost=v=>v&&/^wp-\d+$/.test(v.id);
  let story=null,mode='summary',script=null,src=null,phase='idle',pos=0,rate=1,next=null,clip=null,closed=0,extras=false;
  let mic=null,hands=false,hearing=false,micTimer,listenUntil=0,lang='ja-JP',offer=false,serial=0,defer=null,prevCaption=-1,oldSec=-1,stale=false;
@@ -10,8 +12,9 @@ window.Studio=(()=>{
  const button=(act,title,ico,cls='')=>'<button type="button" class="'+cls+'" data-rn="'+act+'" title="'+title+'" aria-label="'+title+'">'+svg(ico)+'</button>';
  const nice=k=>k==='full'?'全文':'要約';
  function controls(){
+   if(!enabled)return '';
    const defaultMode=['summary','full'].includes(user.readMode)?user.readMode:'';
-   return '<div class="rn-pref"><span>リニの読み上げ</span>'+[['','毎回選ぶ'],['summary','要約'],['full','全文']].map(([k,t])=>'<button class="tag" data-rn-pref="'+k+'" aria-pressed="'+(k===defaultMode)+'">'+t+'</button>').join('')+'</div>'
+   return '<div class="rn-pref"><span>Leenieの読み上げ</span>'+[['','毎回選ぶ'],['summary','要約'],['full','全文']].map(([k,t])=>'<button class="tag" data-rn-pref="'+k+'" aria-pressed="'+(k===defaultMode)+'">'+t+'</button>').join('')+'</div>'
  }
  function reset(){
    closed++;serial++;hands=false;defer=null;clearTimeout(micTimer);endListen();a.halt();script=src=story=null;phase='idle';extras=false;offer=false;stale=false;
@@ -20,16 +23,26 @@ window.Studio=(()=>{
  function note(t){if(by('notice'))by('notice').textContent=t}
  function recommend(v){
    const list=items.filter(it=>it.id!==v.id&&it.topics.some(t=>v.topics.includes(t)));
-   const ranked=(it)=>10*it.topics.filter(t=>v.topics.includes(t)).length+Number(it.topics.includes(v.topics[0]))*13+(RiniLibrary[it.id]?.tracks?.summary?30:0)+(it.type==='lesson'?3:0)-Number(seen.has(it.id))*200;
-   const pool=list.filter(isPost).sort((x,y)=>ranked(y)-ranked(x));
+   const pool=KCore.confirmed(v).map(r=>r.v);
    next=pool.find(p=>!seen.has(p.id))||pool[0]||null;
    clip=(v.videos||[]).map(id=>ids[id]).find(Boolean)||list.find(it=>it.type==='video'&&it.topics.includes(v.topics[0]))||list.find(it=>it.type==='video')||null
  }
+ function related(v){
+   if(!story||v.id!==story.id||stale||!by('choices'))return;
+   const before=next;
+   recommend(story);
+   if(offer&&before?.id!==next?.id){
+     // Never reinterpret a spoken approval as consent for a replacement article.
+     offer=false;stopSpeaking();endListen();by('caption').textContent='関連コンテンツを更新しました。';paint()
+   }
+   showChoices()
+ }
  function html(v){
-   if(!isPost(v))return '';
+   if(!enabled||!isPost(v))return '';
    return '<section id="rn-studio" aria-label="SECTORON LIVE">'+
-   '<div class="rn-scene"><div class="rn-screen"><div class="rn-scope"></div><div class="rn-halo"></div><img class="rn-orb" src="img/'+sectorFor(v.topics[0]).image+'.webp" alt="">'+RiniHost+
-   '<div class="rn-name"><span id="rn-led"></span>RINI <i></i> リニ</div></div>'+
+   '<div class="rn-scene"><div class="rn-screen">'+
+   '<img class="rn-portrait" src="live/rini-anchor.webp" width="720" height="720" alt="" decoding="sync">'+
+   '<div class="rn-name"><span id="rn-led"></span>Leenie<span class="rn-meter" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span></div></div>'+
    '<div class="rn-deck"><div class="rn-station"><b>'+svg('signal',19)+' SECTORON LIVE</b><span>AI音声 · 日本語</span></div>'+
    '<h2>'+safe(v.title)+'</h2><div class="rn-modes"><div role="group" aria-label="読み上げの長さ"><button data-rn="summary">要約</button><button data-rn="full">全文</button></div>'+
    '<label><input id="rn-default" type="checkbox"><span>標準に設定</span></label></div>'+
@@ -45,7 +58,7 @@ window.Studio=(()=>{
    '<form id="rn-ask"><input type="text" maxlength="150" aria-label="本文の質問・操作" placeholder="本文のキーワード、または「次の記事」"><button type="submit">送信</button></form>'+
    '<p id="rn-answer" role="status"></p></div>'+
    '<div id="rn-text" hidden></div><div id="rn-choices"></div>'+
-   '<div class="rn-feed"><span id="rn-synced">'+safe(syncText)+'</span><button data-rn="latest">'+svg('broadcast',15)+' 新着記事を開く</button></div><details id="rn-reel"><summary>リニの収録ライブラリ</summary><div id="rn-records"></div></details></section>'
+   '<div class="rn-feed"><span id="rn-synced">'+safe(syncText)+'</span><button data-rn="latest">'+svg('broadcast',15)+' 新着記事を開く</button></div><details id="rn-reel"><summary>Leenieの収録ライブラリ</summary><div id="rn-records"></div></details></section>'
  }
  function showChoices(){
    if(!by('choices'))return;
@@ -59,7 +72,7 @@ window.Studio=(()=>{
    src=a.track(parts,script.tracks?.[mode]);
    by('text').innerHTML=src.parts.map((p,i)=>'<button type="button" data-line="'+i+'"><time>'+clock(src.times[i])+'</time><span>'+safe(p)+'</span></button>').join('');
    oldSec=prevCaption=-1;by('position').max=src.duration;by('duration').textContent=(src.file?'':'約 ')+clock(src.duration);
-   by('format').textContent=(script.offline?'収録版 · ':'')+(src.file?'Kokoro · jf_alpha':'端末の音声');
+   by('format').textContent=(script.offline?'保存版 · ':'')+(src.file?'Leenie · 収録音声':'端末の音声');
    by('studio').querySelector('[data-rn=full]').disabled=!script.paragraphs.length;
    tick(pos,0);paint()
  }
@@ -70,7 +83,7 @@ window.Studio=(()=>{
    b.title=b.ariaLabel=on?'一時停止':phase==='ended'?'もう一度聞く':pos>0?'再生を再開':nice(mode)+'を再生';
    by('studio').classList.toggle('rn-on',phase==='playing'||extras);
    by('studio').classList.toggle('rn-hearing',hearing);
-   if(phase!=='playing'&&!extras)face(0);
+   if(phase!=='playing'&&!extras)meter(0);
    by('studio').querySelectorAll('.rn-modes button').forEach(btn=>btn.ariaPressed=String(btn.dataset.rn===mode));
    by('default').checked=mode===user.readMode;
    by('default').parentNode.lastElementChild.textContent=by('default').checked?'標準に設定済み':'標準に設定';
@@ -78,18 +91,17 @@ window.Studio=(()=>{
    by('settings').ariaPressed=String(hands);by('settings').lastElementChild.textContent=hearing?'聞き取り中':hands?'音声オン':'音声操作';
    by('mic').lastElementChild.textContent=hands?'マイクをオフ':'マイクをオン';
    by('mic').ariaPressed=String(hands);
-   by('info').textContent=stale?'更新が必要です':hearing?(lang==='ko-KR'?'듣고 있어요':'聞き取り中…'):extras?'リニがお話し中':phase==='loading'?'音声を準備中…':phase==='playing'?nice(mode)+'を読み上げ中':phase==='paused'?'一時停止中':phase==='ended'?'読み上げ終了':!script?'原文を確認中…':!script.paragraphs.length?'見出しと紹介文のみ':(mode==='full'?'全文':src?.file?'要約':'要約（本文抜粋）')+'を聞く';
+   by('info').textContent=stale?'更新が必要です':hearing?(lang==='ko-KR'?'듣고 있어요':'聞き取り中…'):extras?'Leenieがお話し中':phase==='loading'?'音声を準備中…':phase==='playing'?nice(mode)+'を読み上げ中':phase==='paused'?'一時停止中':phase==='ended'?'読み上げ終了':!script?'原文を確認中…':!script.paragraphs.length?'見出しと紹介文のみ':(mode==='full'?'全文':src?.file?'要約':'要約（本文抜粋）')+'を聞く';
    by('studio').querySelectorAll('.rn-center button,#rn-position,.rn-scriptBtn').forEach(el=>el.disabled=stale||!script&&el.className!=='rn-play');
    audioState()
  }
- function face(x){
-   const root=by('studio');if(!root)return;
-   root.style.setProperty('--talk',Math.min(1,x*1.12));
-   root.style.setProperty('--smile',x<.13?1:0)
+ function meter(x){
+   const root=by('studio')?.querySelector('.rn-meter');if(!root)return;
+   root.style.setProperty('--talk',Math.min(1,Math.max(0,x*1.12)||0).toFixed(2))
  }
  function tick(t,amp){
    if(!story||!src||!by('position'))return;
-   pos=t;face(amp);
+   pos=t;meter(amp);
    if(Math.floor(t*5)!==oldSec){
      oldSec=Math.floor(t*5);by('position').value=t;by('position').style.setProperty('--p',Math.min(100,100*t/src.duration)+'%');by('start').textContent=clock(t)
    }
@@ -105,7 +117,7 @@ window.Studio=(()=>{
  function stopSpeaking(){
    serial++;if(a.active&&!extras)pos=a.time();a.halt();extras=false;defer=null;
    if(phase==='playing'||phase==='loading')phase='paused';
-   face(0)
+   meter(0)
  }
  function endListen(){
    clearTimeout(micTimer);const m=mic;mic=null;hearing=false;
@@ -119,7 +131,7 @@ window.Studio=(()=>{
    stopSpeaking();endListen();
    const id=++serial;extras=true;paint();
    const done=()=>{if(id!==serial)return;extras=false;paint();after()};
-   a.play(a.track([t],file),0,rate,{tick:(_,amp)=>face(amp),playing:()=>{},fail:done,end:done,paused:done})
+   a.play(a.track([t],file),0,rate,{tick:(_,amp)=>meter(amp),playing:()=>{},fail:done,end:done,paused:done})
  }
  function fail(err){
    phase='paused';paint();
@@ -129,11 +141,12 @@ window.Studio=(()=>{
    if(err==='voice'){micOff();by('text').hidden=false;by('studio').querySelector('[data-rn=script]').ariaExpanded='true'}
  }
  function finish(){
+   recommend(story);
    phase='ended';oldSec=-1;tick(src.duration,0);offer=!!(next||clip);showChoices();paint();
    if(!offer)return;
    const question=next?'次は、'+next.title+'。お読みしましょうか。'+(clip?'動画なら、'+clip.title.split('｜')[0]+'もあります。':''):'関連動画、'+clip.title+'を見ますか。';
    const demo=story.id==='wp-6825'&&next?.id==='wp-5566'&&clip?.id==='media-2';
-   const fallback=demo?{file:'live/rini-continue.mp3',duration:19.12,times:[0]}:next&&clip&&!a.canSpeak()?{file:'live/rini-next.mp3',duration:8.86,times:[0]}:null;
+   const fallback=demo?LeenieCues.continue:next&&clip&&!a.canSpeak()?LeenieCues.next:null;
    by('caption').textContent=question;
    announce(question,fallback,()=>{if(hands)listen()})
  }
@@ -201,6 +214,7 @@ window.Studio=(()=>{
    user.readMode=m;save();paint();note(m?'このブラウザで次回から「'+nice(m)+'」を選択します。':'標準設定を解除しました。')
  }
  function move(v,auto){
+   if(v&&v===next&&!KCore.adopt(v.id)){note('関連記事を確認しています。');KCore.retry();return}
    if(!v||!ids[v.id]){note('対象のコンテンツがありません。');return}
    if(v.type==='video'&&user.voiceOnly){
      if(!user.saved.includes(v.id))toggleSave(v.id);
@@ -232,7 +246,7 @@ window.Studio=(()=>{
          const tr=script.tracks.full,at=tr.times[index],until=tr.times[index+1]??tr.duration;
          stopSpeaking();endListen();const id=++serial;extras=true;paint();
          const done=()=>{if(serial!==id)return;extras=false;paint();listen()};
-         a.play(a.track(script.paragraphs,tr),at,rate,{tick:(t,amp)=>{face(amp);if(t>=until-.05){a.halt();done()}},playing:()=>{},paused:done,end:done,fail:done})
+         a.play(a.track(script.paragraphs,tr),at,rate,{tick:(t,amp)=>{meter(amp);if(t>=until-.05){a.halt();done()}},playing:()=>{},paused:done,end:done,fail:done})
        }else listen()
      }else listen();
      return
@@ -322,5 +336,5 @@ window.Studio=(()=>{
  window.addEventListener('pagehide',()=>{if(story){pause();micOff()}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&hands)micOff('画面が非表示になったためマイクをオフにしました。')});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-rn-pref]');if(!b)return;user.readMode=b.dataset.rnPref;save();$$('[data-rn-pref]').forEach(el=>el.ariaPressed=String(el===b))});
- return {html,open,reset,update,controls,latest:()=>items.find(isPost),get sync(){return syncText},get busy(){return !!story&&(hands||extras||phase==='playing'||phase==='loading')},pauseMedia(){if(story){pause();micOff()}}}
+ return {enabled,isPost,html,open,reset,update,related,controls,latest:()=>items.find(isPost),get sync(){return syncText},get busy(){return !!story&&(hands||extras||phase==='playing'||phase==='loading')},pauseMedia(){if(story){pause();micOff()}}}
 })();

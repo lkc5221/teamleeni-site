@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const paths={
+video:'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM10 9l5 3-5 3Z',play:'M8 4v16l12-8Z',
 route:'M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 6a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0ZM15 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM7 8l4 7m3 0 3-6M9 5l6.5 1',
 globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z',
 search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
@@ -31,7 +32,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','"':'&quot;','<':
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const groups={chip:'半導体',infra:'インフラ',software:'ソフトウェア',energy:'電力・冷却',future:'先端技術'},kinds={company:'企業',sector:'セクター',tech:'技術'};
 const palette={chip:'50,208,255',dc:'96,144,255',software:'177,124,255',energy:'253,196,76',power:'252,199,87',security:'255,114,165',auto:'255,159,81',net:'44,229,193',infra:'92,157,255',quantum:'220,139,255',future:'247,153,100',NVDA:'161,234,67',SOUN:'255,196,91',cooling:'90,215,248',cloud:'128,169,255',fab:'69,211,226'};
-let captions=[],graph,base,articles,tags,by=new Map(),adj=new Map(),state,stack=[],items=[],edges=[],hover='',W=0,H=0,dpr=1,zoom=1,rx=0,ry=0,ox=0,oy=0,flat=false,trans=0,last=0,raf=0,tipTimer,loaded=false,active='',sceneDirty=true;
+let captions=[],graph,base,tags,by=new Map(),adj=new Map(),state,stack=[],items=[],edges=[],hover='',W=0,H=0,dpr=1,zoom=1,rx=0,ry=0,ox=0,oy=0,flat=false,trans=0,last=0,raf=0,tipTimer,loaded=false,active='',sceneDirty=true;
 const storageKey='sectoron.atlas.edits.v1';
 const params=new URLSearchParams(location.search);
 const mobile=()=>W<570, name=id=>by.get(id).kind==='company'?id:by.get(id).name;
@@ -75,8 +76,15 @@ function visit(id,restart=false,via=''){
  showPanel(id);resetCam();render()
 }
 function back(){if(!stack.length)return;state=stack.pop();hidePanel();resetCam();render()}
-function hidePanel(){active='';panel.hidden=true;panel.classList.remove('big')}
+function hidePanel(){Coverage.stop();active='';panel.hidden=true;panel.classList.remove('big');reflectPanel()}
 function toggleWorld(on){if(!loaded||on===state.world)return;remember();state.world=on;hidePanel();resetCam();render()}
+function reflectPanel(){
+ try{
+  const u=new URL(location.href);
+  if(active&&!state.world)u.searchParams.set('detail','1');else u.searchParams.delete('detail');
+  history.replaceState(null,'',u)
+ }catch{}
+}
 function render(){
  const world=state.world,cur=center();
  $('#explore').ariaPressed=String(!world);$('#universe').ariaPressed=String(world);$('#back').disabled=!stack.length;
@@ -84,7 +92,7 @@ function render(){
  if(world)$('#filter').onclick=filters;
  all('[data-step]').forEach(b=>b.onclick=()=>{let k=+b.dataset.step;if(k===state.path.length-1)return visit(cur);remember();state.path=state.path.slice(0,k+1);state.open=[...new Set(state.path)];hidePanel();resetCam();render()});
  $('#crumb').scrollLeft=$('#crumb').scrollWidth;
- $('#tips').textContent=(flat?'ドラッグで移動':'ドラッグで回転')+'　·　スクロールでズーム　·　クリックで展開';
+ $('#tips').textContent=(flat?'ドラッグで移動':'ドラッグで回転')+'　·　スクロールでズーム　·　項目を選んで記事や動画を見る';
  try{const u=new URL(location.href);u.searchParams.delete('ticker');u.searchParams.delete('theme');u.searchParams.set(by.get(cur).kind==='company'?'ticker':'theme',cur);if(world)u.searchParams.set('view','universe');else u.searchParams.delete('view');history.replaceState(null,'',u)}catch{}
  resize(true)
 }
@@ -348,10 +356,11 @@ $('#back').onclick=back;$('#explore').onclick=()=>toggleWorld(false);$('#univers
 function goHome(){remember();state=initial(by.has('NVDA')?'NVDA':graph.nodes[0].id);hidePanel();resetCam();render()}
 function external(url,label,cls='entry'){return validurl(url)?'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+icon('link',17)+'</a>':''}
 function infoLinks(n){
- const key=({NOW:'AIソフトウェア',SOUN:'音声AI',power:'電力',cooling:'冷却'})[n.id]||n.id;
- let arr=articles[key]||articles[n.name]||[];
- if(n.articleUrl&&!arr.some(a=>a.url===n.articleUrl))arr=[{url:n.articleUrl,title:n.name+'の企業分析'},...arr];
- return '<h3>SECTORON で読む</h3>'+(['SOUN','NOW'].includes(n.id)?'<small>関連テーマ · '+esc(key)+'</small>':'')+arr.map(a=>external(a.url,a.title)).join('')+external(tags[n.id]||'https://sectoron.net/?s='+encodeURIComponent(name(n.id)),tags[n.id]?'この銘柄の記事一覧':'関連記事を検索')
+ const tag=Object.hasOwn(tags,n.id)&&validurl(tags[n.id],true)?tags[n.id]:'';
+ const query='https://sectoron.net/?s='+encodeURIComponent(name(n.id));
+ return '<section id="coverage" aria-label="関連記事と動画"></section>'+
+  (n.articleUrl?external(n.articleUrl,'保存したリンクを開く','entry'):'')+
+  external(tag||query,tag?'この銘柄の記事一覧':'SECTORONで検索','entry cov-search')
 }
 // Later a licensed market data provider can implement this interface server-side.
 let marketProvider=null;
@@ -362,7 +371,7 @@ async function quotes(n){
 }
 function showPanel(id){
  const n=by.get(id),before=state.path.at(-2),rel=adj.get(id).get(before),company=n.kind==='company';
- active=id;panel.hidden=false;panel.classList.remove('big');
+ active=id;panel.hidden=false;panel.classList.remove('big');reflectPanel();
  panel.innerHTML='<div class="panelhead"><span>'+esc(kinds[n.kind])+(company?'　'+esc(id):'')+'</span><div class="line"><button class="ic" id="grow" aria-label="詳細の高さを切り替え">'+icon('grow')+'</button><button class="ic" id="close" aria-label="詳細を閉じる">'+icon('close')+'</button></div></div>'+
  '<h2>'+esc(n.name)+'</h2><p>'+esc(n.desc)+'</p><div id="quote"></div>'+
  (company&&!n.listed?'<div class="note"><span class="pill">関連銘柄</span>銘柄リスト外の企業です。</div>':'')+
@@ -373,9 +382,10 @@ function showPanel(id){
  panel.scrollTop=0;$('#close').onclick=hidePanel;$('#grow').onclick=()=>{panel.classList.toggle('big');$('#grow').innerHTML=icon(panel.classList.contains('big')?'shrink':'grow')};
  all('[data-jump]').forEach(b=>b.onclick=()=>visit(b.dataset.jump));
  $('#branch').onclick=()=>{remember();if(state.open.includes(id)){state.open=state.open.filter(k=>k!==id);if(before&&state.open.includes(before)){state.path.pop();hidePanel()}else showPanel(id)}else{state.open.push(id);showPanel(id)}resetCam();render()};
- $('#addEdge').onclick=editor;quotes(n)
+ $('#addEdge').onclick=editor;quotes(n);Coverage.bind(n,before)
 }
 function dialog(title,html){
+ Coverage.hideTip();
  $('#inner').innerHTML='<div class="panelhead"><h2>'+esc(title)+'</h2><button id="dismiss" class="ic" aria-label="閉じる">'+icon('close')+'</button></div>'+html;
  $('#dismiss').onclick=()=>modal.close();if(!modal.open)modal.showModal();modal.scrollTop=0
 }
@@ -454,7 +464,7 @@ function download(){
 }
 function menu(){
  const row=(id,i,t)=>'<button id="'+id+'" class="row">'+icon(i)+'<span>'+t+'</span></button>';
- dialog('SECTORON ATLAS','<div class="note">'+graph.nodes.filter(n=>n.kind==='company').length+' 企業　'+graph.nodes.filter(n=>n.kind==='sector').length+' セクター　'+graph.nodes.filter(n=>n.kind==='tech').length+' 技術　'+graph.edges.length+' 接続</div>'+row('home','home','最初のマップに戻る')+row('route','route','2つの項目をつなぐ')+row('share','copy','現在の項目のリンクをコピー')+row('custom','plus',name(center()).slice(0,24).replace(/[&<>]/g,esc)+' に接続を追加')+row('download','download','マップデータを保存')+row('upload','upload','マップデータを読み込む')+'<input type="file" hidden id="file" accept=".json,application/json">'+row('restore','fit','標準データに戻す')+'<p class="note">編集内容はこのブラウザだけに保存されます。端末を移すときはJSONファイルを保存してください。</p>'+external('https://sectoron.net/ai-infrastructure-stocks-2/','AIインフラ関連銘柄')+external('https://pocket.sectoron.net/',params.get('from')==='pocket'?'Pocketに戻る':'SECTORON Pocket')+external('https://sectoron.net/','SECTORON'));
+ dialog('SECTORON ATLAS','<div class="note">'+graph.nodes.filter(n=>n.kind==='company').length+' 企業　'+graph.nodes.filter(n=>n.kind==='sector').length+' セクター　'+graph.nodes.filter(n=>n.kind==='tech').length+' 技術　'+graph.edges.length+' 接続</div>'+row('home','home','最初のマップに戻る')+row('route','route','2つの項目をつなぐ')+row('share','copy','現在の項目のリンクをコピー')+row('custom','plus',name(center()).slice(0,24).replace(/[&<>]/g,esc)+' に接続を追加')+row('download','download','マップデータを保存')+row('upload','upload','マップデータを読み込む')+'<input type="file" hidden id="file" accept=".json,application/json">'+row('restore','fit','標準データに戻す')+'<p class="note">編集内容はこのブラウザだけに保存されます。端末を移すときはJSONファイルを保存してください。</p>'+external('https://sectoron.net/ai-infrastructure-stocks-2/','AIインフラ関連銘柄')+external('https://universe.sectoron.net/','SECTORON UNIVERSE')+external('https://pocket.sectoron.net/',params.get('from')==='pocket'?'Pocketに戻る':'SECTORON Pocket')+external('https://sectoron.net/','SECTORON'));
  $('#route').onclick=findRoute;$('#home').onclick=()=>{modal.close();goHome()};
  $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);modal.close();toast('リンクをコピーしました。端末内の変更は含みません。')}catch{dialog('現在の項目のリンク','<input readonly value="'+esc(location.href)+'"><p class="note">端末内の変更は含みません。</p>');$('#inner input').select()}};
  $('#custom').onclick=editor;$('#download').onclick=download;$('#upload').onclick=()=>$('#file').click();
@@ -470,7 +480,7 @@ function replaceData(g,restore){
  $('#backup').onclick=download;$('#yes').onclick=()=>{try{if(restore){localStorage.removeItem(storageKey);index(base)}else saveLocal(g);modal.close();goHome();stack=[];$('#back').disabled=true;toast('データを更新しました')}catch(e){$('#msg').textContent=e.message}}
 }
 $('#more').onclick=()=>{if(loaded)menu()};
-$('#help').onclick=()=>dialog('マップの歩き方','<h3>気になる企業から、次の接点へ</h3><p>「AIデータセンター」を選び、ALAB、CXL、MUとたどってみましょう。選んだ項目が中央に移り、周囲に次の候補が広がります。</p><h3>移動と表示</h3><p>3Dではドラッグで回転、2Dでは移動。ピンチかホイールで拡大縮小します。左上の履歴で前の分岐に戻れます。</p><h3>線の意味を確かめる</h3><p>線を直接選ぶか、続けて選んだ2項目の関係を詳細欄で確認できます。点線の企業は銘柄リスト外です。同じ産業への参加だけで取引や投資効果は判断できません。</p><h3>全体マップ</h3><p>左上の「表示範囲」で分野を絞れます。小さな点も選択でき、拡大すると名前が見えます。</p><div class="note">初期データは2026年12月21日時点の抜粋です。記事と企業の公開資料へのリンクを収録しています。</div>'+external('https://sectoron.net/ai-infrastructure-stocks-2/','SECTORON 銘柄リスト'));
+$('#help').onclick=()=>dialog('マップの歩き方','<h3>気になる企業から、次の接点へ</h3><p>「AIデータセンター」を選び、ALAB、CXL、MUとたどってみましょう。選んだ項目が中央に移り、周囲に次の候補が広がります。</p><h3>記事と動画</h3><p>項目を選ぶと、銘柄タグやテーマに合う記事が表示されます。タイトルにカーソルを合わせると要約を確認できます。クリックまたはタップで記事を開くか、UNIVERSEで続きを楽しめます。「関連テーマ」は業界の背景を知るための資料です。動画があるときは「動画」も選べます。</p><h3>移動と表示</h3><p>3Dではドラッグで回転、2Dでは移動。ピンチかホイールで拡大縮小します。左上の履歴で前の分岐に戻れます。</p><h3>線の意味を確かめる</h3><p>線を直接選ぶか、続けて選んだ2項目の関係を詳細欄で確認できます。点線の企業は銘柄リスト外です。同じ産業への参加だけで取引や投資効果は判断できません。</p><h3>全体マップ</h3><p>左上の「表示範囲」で分野を絞れます。小さな点も選択でき、拡大すると名前が見えます。</p><div class="note">初期データは2026年12月21日時点の抜粋です。記事と企業の公開資料へのリンクを収録しています。</div>'+external('https://sectoron.net/ai-infrastructure-stocks-2/','SECTORON 銘柄リスト'));
 window.onkeydown=e=>{
  if(modal.open||!loaded||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='/'){e.preventDefault();search()}
@@ -480,12 +490,14 @@ window.onkeydown=e=>{
 };
 async function init(){
  const get=async url=>{let r=await fetch(url);if(!r.ok)throw Error(url);return r.json()};
- [base,articles,tags]=await Promise.all(['atlas-data.json','atlas-articles.json','atlas-tags.json'].map(get));
+ [base,tags]=await Promise.all(['atlas-data.json','atlas-tags.json'].map(get));
  index(base);try{let txt=localStorage.getItem(storageKey);if(txt)index(JSON.parse(txt))}catch{toast('標準データで開きました')}
  const start=params.get('ticker')?.toUpperCase()||params.get('theme');
  state=initial(by.has(start)?start:by.has('NVDA')?'NVDA':graph.nodes[0].id);
  state.world=params.get('view')==='universe';
- loaded=true;render();new ResizeObserver(()=>resize()).observe(scene);
+ loaded=true;
+ if(!state.world&&by.has(start)&&params.get('detail')==='1')showPanel(start);
+ render();new ResizeObserver(()=>resize()).observe(scene);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestDraw()})
 }
 init().catch(e=>{console.error(e);$('#error').hidden=false});

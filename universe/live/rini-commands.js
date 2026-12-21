@@ -24,7 +24,7 @@
   function parse(raw){
     if(typeof raw!=='string'||raw.length>150)return '';
     const s=normalize(raw).replace(/[\s、。，,.。!?！？「」"'~〜・]/gu,'')
-      .replace(/^(?:ねえ)?(?:リニー?|リーニ|リンちゃん|リン|리니야|리니|rini)/u,'')
+      .replace(/^(?:ねえ)?(?:リニー?|リーニ|リンちゃん|リン|리니야|리니|leenie|rini)/u,'')
       .replace(/(?:ください|下さい|いただけますか|주시겠어요|주세요|줘요?|줄래요?)$/u,'');
     if(!s)return '';
     if(/^(?:いいえ|今はいい|今はいらない|안할래|아니요?|아뇨|싫어|됐어|no)$/.test(s))return 'no';
@@ -46,7 +46,7 @@
   const compact=t=>normalize(t).replace(/[\s,、]/gu,'');
   function answer(query,paragraphs){
     if(typeof query!=='string'||!Array.isArray(paragraphs)||query.length>180||parse(query))return '';
-    let text=compact(query).replace(/^(?:リニー?|リーニ|リンちゃん|リン|리니야|리니|rini)/,'')
+    let text=compact(query).replace(/^(?:リニー?|リーニ|リンちゃん|リン|리니야|리니|leenie|rini)/,'')
       .replace(/何(?:パーセント|%|倍|枚|段|年|個|億|ドル|ミリ|ですか|が|を)|どれくらい|について|教えて|説明して|知りたい|왜|얼마|몇퍼센트|무엇|알려줘|설명해줘|뭐야|[?！!。]/gu,' ');
     const terms=[];
     for(const names of concepts){

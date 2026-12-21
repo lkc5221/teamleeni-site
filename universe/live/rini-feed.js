@@ -5,6 +5,7 @@ const baseURL = 'https://sectoron.net/wp-json/wp/v2/posts';
 const cacheKey = 'sectoron.rini.catalogue.3';
 const fields = 'id,status,link,title,excerpt,date,modified,class_list,tags,categories,yoast_head_json.og_image';
 const known = new Map(), withdrawn = new Set(), supplied = new Map(), texts = new Map(), inflight = new Map();
+let preview=null, lastWarm=-Infinity;
 let catalogue = [], fn = null, nextTimer, syncing, synced = 0, running = false;
 const clean = s=>String(s||'').replace(/[\u200b\uFEFF]/g,'').replace(/\s+/g,' ').trim();
 const version = s=>String(s||'').replace(' ','T').slice(0,19);
@@ -184,12 +185,14 @@ function emit(ok=true){
   fn?.(merged(),label);
 }
 function forget(id){
+  if(preview?.id===id)preview=null;
   texts.delete(id);known.delete(id);withdrawn.add(id);
 }
 function apply(p){
   const row=article(p);
   if(!row){if(Number.isSafeInteger(p?.id)&&(p.excerpt?.protected||p.content?.protected||p.status&&p.status!=='publish'))forget('wp-'+p.id);return}
   if(texts.get(row.id)?.value.modified!==row.modified)texts.delete(row.id);
+  if(preview?.id===row.id&&preview.modified!==row.modified)preview=null;
   known.set(row.id,row);withdrawn.delete(row.id);
   return row.id;
 }
@@ -198,7 +201,7 @@ async function request(id,params){
   for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000);
   try{
-    const r=await fetch(url.href,{credentials:'omit',cache:'no-cache',signal:controller.signal});
+    const r=await fetch(url.href,{credentials:'omit',cache:'no-cache',signal:controller.signal,priority:id&&params._fields?.endsWith(',content')?'high':'auto'});
     const data=await r.json();
     if(!r.ok){
       if([401,403,404,410].includes(r.status)&&/^rest_(?:post_invalid_id|forbidden|cannot_read|cannot_view|post_invalid_page_number)/.test(data?.code||''))throw error('gone');
@@ -282,12 +285,39 @@ function seed(rows){
     if(/^wp-\d+$/.test(id)&&r&&Array.isArray(r.paragraphs)&&Array.isArray(r.summary)&&r.modified)supplied.set(id,{...r,modified:version(r.modified)});
   }
 }
+function revision(v){return [v.modified,known.get(v.id)?.modified].filter(Boolean).map(version).sort().at(-1)}
+function fresh(v){
+  const c=texts.get(v.id),rev=revision(v);
+  return c&&Date.now()-c.time<interval&&(!rev||rev===c.value.modified)?c.value:null
+}
+// A single intent-based request. Hover alone cannot publish, import or update a catalogue entry.
+function warm(v){
+  if(!/^wp-[1-9]\d{0,9}$/.test(v?.id)||withdrawn.has(v.id)||inflight.has(v.id)||fresh(v))return;
+  if(!known.has(v.id)&&!catalogue.some(row=>row.id===v.id))return;
+  const now=Date.now();
+  if(now-lastWarm<6000||preview&&(preview.pending||preview.id===v.id&&preview.until>now))return;
+  const rec={id:v.id,until:now+18000,modified:revision(v),pending:true};
+  preview=rec;lastWarm=now;
+  rec.result=request(v.id.slice(3),{_fields:fields+',content'}).then(post=>({post}),error=>{
+    if(preview===rec)preview=null;
+    return {error}
+  }).finally(()=>{rec.pending=false})
+}
 async function fetchText(v){
   const id=v.id.slice(3), params={_fields:fields+',content'};
   const slug=permitted(v.url)?new URL(v.url).pathname.split('/').filter(Boolean).pop():'';
   let post;
   try{
-    try{post=await request(id,params)}
+    try{
+      const pre=preview?.id===v.id?preview:null;
+      if(pre)preview=null;
+      if(pre&&pre.until>Date.now()&&pre.modified===revision(v)){
+        const result=await pre.result;
+        if(result.error?.code==='gone')throw result.error;
+        post=result.post
+      }
+      if(!post)post=await request(id,params)
+    }
     catch(e){
       if(!slug||e.code==='gone')throw e;
       const arr=await request('',{slug,...params});
@@ -298,6 +328,7 @@ async function fetchText(v){
     if(String(post?.id)!==id)throw error('network');
     if(!publicPost(post))throw error('gone');
     if(withdrawn.has(v.id))throw error('gone');
+    if(revision(v)>version(post.modified))throw error('network');
     const saved=supplied.get(v.id);
     let script=saved&&saved.modified===version(post.modified)?saved:null;
     if(!script)try{script=extract(post)}catch(e){
@@ -317,15 +348,15 @@ async function fetchText(v){
       forget(v.id);persist();emit(true);throw e;
     }
     const cached=texts.get(v.id)?.value||supplied.get(v.id);
-    const latest=known.get(v.id)?.modified||v.modified;
+    const latest=revision(v);
     if(!withdrawn.has(v.id)&&cached&&(!latest||version(latest)===cached.modified))return {...cached,offline:true};
     throw error('network');
   }
 }
 function read(v){
   if(!/^wp-\d+$/.test(v?.id)||withdrawn.has(v.id))return Promise.reject(error('gone'));
-  const cached=texts.get(v.id);
-  if(cached&&Date.now()-cached.time<interval)return Promise.resolve({...cached.value,offline:false});
+  const cached=fresh(v);
+  if(cached)return Promise.resolve({...cached,offline:false});
   if(!inflight.has(v.id))inflight.set(v.id,fetchText(v).finally(()=>inflight.delete(v.id)));
   return inflight.get(v.id);
 }
@@ -336,19 +367,15 @@ async function resolve(id){
  if('wp-'+post?.id!==id||apply(post)!==id)return false;
  persist();emit(!!synced);return true
 }
-// Search public posts only. Hydrate extra cards in batches without duplicating catalogue entries.
-async function related(params,content=false){
-  const found=await request('',{per_page:8,...params,status:'publish',_fields:fields+(content?',content':'')});
-  return Array.isArray(found)?found.filter(publicPost):[]
+// Promote only a selected and freshly verified recommendation. No background imports.
+function accept(p){
+ const key='wp-'+p.id,old=known.get(key);
+ if(withdrawn.has(key)||old?.modified>version(p.modified))return false;
+ if(old?.modified!==version(p.modified)){
+  if(apply(p)!==key)return false;
+  persist();
+ }
+ emit(!!synced);return true
 }
-function include(rows){
-  let changed=false;
-  for(const p of rows){
-    const key='wp-'+p.id,old=known.get(key);
-    if(old&&old.modified>=version(p.modified))continue;
-    if(apply(p))changed=true;
-  }
-  if(changed){persist();emit(!!synced)}
-}
-w.RiniFeed={start,refresh,read,extract,seed,resolve,related,include,article,isGone:id=>withdrawn.has(id)};
+w.RiniFeed={start,refresh,read,warm,extract,seed,resolve,accept,article,isGone:id=>withdrawn.has(id)};
 })(window);

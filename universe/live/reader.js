@@ -2,9 +2,22 @@
 // One audio element throughout the listening session. TTS and media never speak over each other.
 window.RiniAudio=(()=>{
  const el=new Audio(), synth=window.speechSynthesis;
- const ja=()=> (synth?.getVoices()||[]).filter(v=>/^ja[-_]?/i.test(v.lang)).sort((a,b)=>Number(/Kyoko|Nanami|七海|O-Ren|Haruka|Google 日本語/i.test(b.name))-Number(/Kyoko|Nanami|七海|O-Ren|Haruka|Google 日本語/i.test(a.name)))[0];
- const readAs=s=>s.replace(/SK hynix/gi,'エスケーハイニックス').replace(/HBM3E/gi,'エイチビーエムスリーイー').replace(/NVIDIA/gi,'エヌビディア').replace(/SECTORON/gi,'セクターオン').replace(/DRAM/g,'ディーラム').replace(/HBM/g,'エイチビーエム').replace(/GPU/g,'ジーピーユー').replace(/TSMC/g,'ティーエスエムシー').replace(/([0-9])GB/g,'$1ギガバイト').replace(/([0-9])兆/g,'$1兆').replace(/[｜│]/g,'。').replace(/https?:\/\/[^\s]+/gi,'');
- const sum=(s)=>Math.max(.9,Array.from(s).length/5.6);
+ const calmRate=.92;
+ function rank(v){
+   const s=v.name||'';
+   let n=v.default?2:0;
+   if(/Nanami|七海|ななみ|Mizuki|O-Ren|Kyoko|きょうこ|京子|女性|female/i.test(s))n+=25;
+   if(/natural|neural|premium|enhanced|高品質|自然|拡張|プレミアム|siri/i.test(s))n+=45;
+   if(/Google 日本語|Google Japanese/i.test(s))n+=34;
+   if(/compact|standard|Haruka|デスクトップ|desktop|コンパクト/i.test(s))n-=20;
+   if(/Keita|Ichiro|Otoya|Takumi|Naoki|Hattori|男性|\bmale\b/i.test(s))n-=32;
+   return n
+ }
+ const ja=()=> (synth?.getVoices()||[]).filter(v=>/^ja(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a))[0];
+ // Start loading the device catalogue before a reader requests narration.
+ synth?.getVoices?.();
+ const readAs=s=>s.replace(/Leenie/gi,'リニ').replace(/\bNVDA\b/g,'エヌブイディーエー').replace(/\bOpenAI\b/gi,'オープンエーアイ').replace(/\bCXL\b/g,'シーエックスエル').replace(/\bEPS\b/g,'イーピーエス').replace(/SK hynix/gi,'エスケーハイニックス').replace(/HBM3E/gi,'エイチビーエムスリーイー').replace(/NVIDIA/gi,'エヌビディア').replace(/SECTORON/gi,'セクターオン').replace(/DRAM/g,'ディーラム').replace(/HBM/g,'エイチビーエム').replace(/GPU/g,'ジーピーユー').replace(/TSMC/g,'ティーエスエムシー').replace(/([0-9])GB/g,'$1ギガバイト').replace(/[｜│]/g,'。').replace(/https?:\/\/[^\s]+/gi,'');
+ const sum=(s)=>Math.max(.9,Array.from(s).length/(5.6*calmRate));
  function track(parts,mp3){
    const phrases=[];
    for(const txt of parts){
@@ -20,14 +33,14 @@ window.RiniAudio=(()=>{
    const times=list.map(s=>{const start=duration;duration+=sum(s);return start});
    return {parts:list,times,duration,...mp3};
  }
- let serial=0,raf=0,offset=0,began=0,speed=1,idx=0,active=false,utter=null,source,cb,bound=0,watchdog;
+ let serial=0,raf=0,offset=0,began=0,speed=1,idx=0,active=false,utter=null,source,cb,bound=0,watchdog,gap;
  function time(){
    if(!active)return offset;
    if(source.file)return Math.min(source.duration,el.currentTime);
    return Math.min((source.times[idx+1]??source.duration)-.01,offset+(began?(performance.now()-began)*speed*.001:0))
  }
  function halt(){
-   const pos=time();serial++;active=false;cancelAnimationFrame(raf);clearTimeout(watchdog);
+   const pos=time();serial++;active=false;cancelAnimationFrame(raf);clearTimeout(watchdog);clearTimeout(gap);
    el.onended=el.onerror=el.onloadedmetadata=el.onplaying=el.onpause=null;
    el.pause();if(utter){utter=null;synth.cancel()}
    offset=pos;return pos
@@ -53,10 +66,15 @@ window.RiniAudio=(()=>{
    const u=new SpeechSynthesisUtterance(line);utter=u;
    const voice=ja();if(voice)u.voice=voice;
    if(!voice&&synth.getVoices().length){finish(id,'voice');return}
-   u.lang='ja-JP';u.rate=speed;began=0;
+   u.lang='ja-JP';u.rate=speed*calmRate;u.pitch=.97;u.volume=.95;began=0;
    u.onstart=()=>{if(serial!==id)return;began=performance.now();clearTimeout(watchdog);cb.playing()};
    u.onboundary=()=>{if(serial===id)bound=performance.now()};
-   u.onend=()=>{if(serial!==id)return;clearTimeout(watchdog);idx++;offset=source.times[idx]??source.duration;say(id)};
+   u.onend=()=>{
+     if(serial!==id||utter!==u)return;
+     clearTimeout(watchdog);utter=null;began=0;idx++;offset=source.times[idx]??source.duration;
+     if(idx>=source.parts.length){finish(id);return}
+     gap=setTimeout(()=>say(id),(/[。！？]$/.test(line)?160:85)/speed)
+   };
    u.onerror=e=>finish(id,e.error==='not-allowed'?'gesture':'voice');
    watchdog=setTimeout(()=>{if(serial===id&&!began)finish(id,'voice')},6500);
    try{synth.speak(u)}catch{finish(id,'voice')}

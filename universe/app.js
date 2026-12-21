@@ -42,7 +42,16 @@ const courses=[
 ].map(([title,desc,image,list])=>({title,desc,image,ids:list.split(' ')}));
 const originalCourses=courses.map(c=>c.ids.slice());
 const atlas={hbm:'hbm',gpu:'chip',memory:'storage',fab:'fab',packaging:'chip',network:'net',datacenter:'dc',energy:'power',cooling:'cooling',cloud:'cloud',software:'software',security:'security',quantum:'quantum',robot:'auto'};
-const atlasURL=key=>'https://teamleeni.com/atlas/'+(atlas[key]?'?theme='+atlas[key]:'?view=universe');
+const atlasHome='https://atlas.sectoron.net/';
+const atlasURL=key=>atlasHome+(Object.hasOwn(atlas,key)?'?theme='+atlas[key]:'?view=universe');
+// Never interpret the origin as a URL. Only public, case-sensitive IDs are accepted.
+const atlasOrigin=(()=>{
+ const nodes={"chip":"半導体","fab":"半導体製造","hbm":"HBM","cxl":"CXL","pci":"PCIe","dc":"AIデータセンター","server":"AIサーバー","net":"ネットワーク","optics":"光通信","storage":"ストレージ","cloud":"クラウド","power":"電力インフラ","cooling":"冷却設備","software":"AIソフトウェア","security":"サイバーセキュリティ","voice":"音声AI","auto":"自動運転","drive":"NVIDIA DRIVE","quantum":"量子コンピューティング","NVDA":"","AMD":"","AVGO":"","MU":"","ALAB":"","MRVL":"","ARM":"","INTC":"","TSM":"","ASML":"","AMAT":"","LRCX":"","KLAC":"","SNPS":"","CRWV":"","SMCI":"","DELL":"","HPE":"","IREN":"","EQIX":"","ANET":"","CRDO":"","COHR":"","LITE":"","GLW":"","SNDK":"","WDC":"","NTAP":"","BE":"","VRT":"","CEG":"","VST":"","GEV":"","ETN":"","PWR":"","MOD":"","CARR":"","MSFT":"","AMZN":"","GOOGL":"","META":"","ORCL":"","NET":"","CRWD":"","PANW":"","OKTA":"","PLTR":"","NOW":"","SOUN":"","QCOM":"","IONQ":""};
+ const q=new URLSearchParams(location.search),id=q.get('atlas');
+ if(!q.get('id')||!Object.hasOwn(nodes,id))return '';
+ const address=atlasHome+(nodes[id]?'?theme=':'?ticker=')+encodeURIComponent(id)+'&detail=1';
+ return '<a class="km-atlas" href="'+safe(address)+'">'+svg('nodes',18)+'<span>ATLAS</span>'+safe(nodes[id]||id)+' のマップに戻る</a>'
+})();
 const ext=(url,text,cls='tag')=>'<a class="'+cls+'" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(text)+svg('link',15)+'</a>';
 const btn=(ic,act,label)=>'<button class="icon" title="'+label+'" aria-label="'+label+'" data-action="'+act+'">'+svg(ic)+'</button>';
 const localKey='sectoron.uni.1';
@@ -203,7 +212,7 @@ function mySpace(){
  (a.length?'<div class="grid">'+a.map(k=>card(ids[k])).join('')+'</div>':empty(personal==='saved'?'気になる記事や動画に、しおりを付けてみましょう。':'記録はまだありません。'))+'</section>'
 }
 function toggleSave(k){
- if(!ids[k])return;
+ if(!ids[k]&&!KCore.adopt(k))return;
  let on=user.saved.includes(k);user.saved=on?user.saved.filter(x=>x!==k):[k,...user.saved];save();
  $$('[data-save="'+k+'"]').forEach(b=>b.outerHTML=saveBtn(ids[k]));
  if(state.page==='space')mySpace();
@@ -242,12 +251,10 @@ function detail(k,back=false){
  let c=state.page==='academy'?courses[state.course]:null;
  if(c&&c.ids.includes(k))next=c.ids[c.ids.indexOf(k)+1];
  let key=state.topic&&v.topics.includes(state.topic)?state.topic:v.topics[0];
- let related=[...(v.videos||[]),v.lesson,...matching('',key).filter(x=>x.type!==v.type).map(x=>x.id)].filter(id=>id&&ids[id]&&id!==k);
- related=[...new Set(related)].slice(0,4);
  const heading=v.type==='lesson'?'レッスンを読む':v.type==='video'?'YouTubeで見る':'記事を読む';
  let mainLink=raw?links.find(x=>x.name==='SECTORON')?.url:v.url;
  const studio=Studio.html(v);
- const foot='<div class="pad">'+(studio?'':'<p>'+safe(v.desc)+'</p>')+
+ const foot='<div class="pad">'+(Studio.isPost(v)?'':'<p>'+safe(v.desc)+'</p>')+
  (KExtract.yt(v.url)?KReader.player(v.url,v.title):'')+
  mediaBlock(raw?v.url:v.clip||v.audio,k)+
  '<div class="tags mainLinks">'+(mainLink?ext(mainLink,heading,'primary'):'')+'<button class="tag '+(done?'done':'')+'" id="done" data-action="done">'+svg('check',17)+(done?'完了済み':'完了にする')+'</button></div>'+
@@ -256,9 +263,10 @@ function detail(k,back=false){
  '<div id="quiz">'+quiz(v)+'</div>'+
  '<h3>このテーマを探る</h3><div class="tags">'+v.topics.map(t=>'<button class="tag" data-explore="'+t+'">'+svg('map',16)+topics[t]+'</button>').join('')+
  '<button class="tag" data-time="'+key+'">'+svg('timeline',16)+'時系列</button>'+ext(atlasURL(key),'ATLASで企業を探す')+'</div>'+
- (related.length?'<h3>関連コンテンツ</h3><div class="list">'+related.map(x=>card(ids[x],true)).join('')+'</div>':'')+'</div>';
+ '<div id="km-recommendations"></div></div>';
  show(KReader.wrap(v,studio,foot),true);
- Studio.open(v);KReader.mount(v,back);
+ if(studio)Studio.open(v);
+ KReader.mount(v,back);
  let media=sheet.querySelector('.player audio,.player video');
  if(media){
  media.onplay=()=>{Studio.pauseMedia();music.pause();sheet.querySelector('.startVideo')?.remove();reflectAudio()};
@@ -275,13 +283,13 @@ function search(){
  q.oninput();q.focus()
 }
 function help(){
- show(bar('UNIVERSE の歩き方')+'<div class="pad"><h2>気になる惑星から始めよう</h2><p>記事を開くと関連マップに切り替わります。点にカーソルを重ねるかタップして、関係と内容を確認できます。左右の境界線をドラッグして幅を変更、ダブルクリックで元に戻せます。スマートフォンは「関連マップ」と「本文」を切り替えます。</p><p>惑星を選ぶと、テーマと関連コンテンツが開きます。中央の太陽は全件のライブラリです。ドラッグで回転、ピンチまたはホイールでズーム。2Dではドラッグで移動できます。</p><h3>初めての方へ</h3><p>「半導体」から「HBM」を選び、動画や図解を開いてみましょう。しおりと完了の記録はこのブラウザに残ります。</p><div class="tags"><button class="primary" data-explore="hbm">HBMを探す</button><button class="tag" data-nav="academy">アカデミー</button></div><h3>リニと聞く</h3><p>上部の LIVE から収録版へ。記事を開いたら「要約」か「全文」を選んで再生します。標準の長さはマイスペースから変更できます。音声操作を使うと、再生前と読み終えた時に声で答えられます。質問は記事中の言葉で探せます。</p><h3>SECTORON 公式チャンネル</h3><div class="tags">'+social.map(x=>ext(x.url,x.name)).join('')+'</div><div class="tags">'+ext('https://sectoron.net/','SECTORON')+ext('https://teamleeni.com/atlas/','ATLAS')+ext('https://pocket.sectoron.net/','Pocket')+'</div><hr><p class="foot">公開記事を起動時と表示中約5分ごとに確認します。教育コースは編集部が選定します。掲載日は記事・メディアの公開日を基準とし、SNSの投稿日と異なる場合があります。動画・音声は再生時に読み込みます。<br>音楽　Orbit in Amber · SECTORON UNIVERSE</p></div>')
+ show(bar('UNIVERSE の歩き方')+'<div class="pad"><h2>気になる惑星から始めよう</h2><p>記事を開くと関連マップに切り替わります。点にカーソルを重ねるかタップして、関係と内容を確認できます。左右の境界線をドラッグして幅を変更、ダブルクリックで元に戻せます。スマートフォンは「関連マップ」と「本文」を切り替えます。</p><p>惑星を選ぶと、テーマと関連コンテンツが開きます。中央の太陽は全件のライブラリです。ドラッグで回転、ピンチまたはホイールでズーム。2Dではドラッグで移動できます。</p><h3>初めての方へ</h3><p>「半導体」から「HBM」を選び、動画や図解を開いてみましょう。しおりと完了の記録はこのブラウザに残ります。</p><div class="tags"><button class="primary" data-explore="hbm">HBMを探す</button><button class="tag" data-nav="academy">アカデミー</button></div>'+(Studio.enabled?'<h3>Leenieと聞く</h3><p>上部の LIVE から収録版へ。記事を開いたら「要約」か「全文」を選んで再生します。標準の長さはマイスペースから変更できます。音声操作を使うと、再生前と読み終えた時に声で答えられます。質問は記事中の言葉で探せます。</p>':'')+'<h3>SECTORON 公式チャンネル</h3><div class="tags">'+social.map(x=>ext(x.url,x.name)).join('')+'</div><div class="tags">'+ext('https://sectoron.net/','SECTORON')+ext(atlasHome,'ATLAS')+ext('https://pocket.sectoron.net/','Pocket')+'</div><hr><p class="foot">公開記事を起動時と表示中約5分ごとに確認します。教育コースは編集部が選定します。掲載日は記事・メディアの公開日を基準とし、SNSの投稿日と異なる場合があります。動画・音声は再生時に読み込みます。<br>音楽　Orbit in Amber · SECTORON UNIVERSE</p></div>')
 }
 function reflectAudio(){
  const b=$('#sound');let on=!music.paused;
  b.innerHTML=svg(on?'volume':'mute');b.title=b.ariaLabel=on?'BGMを停止':user.music?'BGMを再生':'BGMをオン';b.ariaPressed=String(on)
 }
-music.volume=.34;
+// The background track is mastered at its playback level by tools/score.py.
 function audioState(){
  const playing=$$('#sheet audio,#sheet video').find(m=>!m.paused);
  if(Studio.busy||sheet.querySelector('.km-movie iframe')||!user.music||document.hidden||playing&&!playing.paused||navigator.connection?.saveData&&!unlocked)music.pause();
@@ -370,6 +378,31 @@ function mergeLive(feed,label){
  }
  if($('#q'))$('#q').oninput()
 }
+function prepareReading(){
+ const target='button[data-item],#tune';
+ let timer;
+ const cancel=()=>clearTimeout(timer);
+ function queue(e){
+   const b=e.target.closest?.(target);
+   if(!b||b.disabled||document.hidden||e.type==='pointerover'&&e.pointerType==='touch')return;
+   if(b.contains(e.relatedTarget))return;
+   cancel();
+   const net=navigator.connection;
+   if(net?.saveData||/2g/.test(net?.effectiveType||''))return;
+   const prepare=()=>{
+     const v=b.id==='tune'?(ids['wp-6825']||Studio.latest()):ids[b.dataset.item];
+     if(!b.isConnected||!/^wp-\d+$/.test(v?.id)||RiniFeed.isGone(v.id))return;
+     KLinks.backup(v);RiniFeed.warm?.(v)
+   };
+   if(e.type==='pointerdown'){if(e.button===0)prepare()}
+   else timer=setTimeout(prepare,240)
+ }
+ for(const type of ['pointerover','focusin','pointerdown'])document.addEventListener(type,queue,{passive:true});
+ for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{
+   const b=e.target.closest?.(target);if(b&&!b.contains(e.relatedTarget))cancel()
+ },{passive:true});
+ document.addEventListener('visibilitychange',cancel)
+}
 async function init(){
  $('nav').innerHTML=Object.entries(nav).map(([k,t])=>'<button data-nav="'+k+'">'+svg(k,20)+'<span>'+t+'</span></button>').join('');
  $$('[data-ico]').forEach(b=>b.innerHTML=svg(b.dataset.ico,21));reflectAudio();
@@ -380,8 +413,9 @@ async function init(){
  state=readState();
  $('#search').onclick=search;$('#help').onclick=help;$('#home').onclick=()=>page('map');
  $('#tune .tuneIcon').innerHTML=svg('signal',18);
- $('#tune').onclick=()=>{KReader.live();detail(ids['wp-6825']?'wp-6825':Studio.latest()?.id)};
+ if(Studio.enabled)$('#tune').onclick=()=>{KReader.live();detail(ids['wp-6825']?'wp-6825':Studio.latest()?.id)};
  RiniFeed.seed(RiniLibrary);
+ prepareReading();
  daily();orbit.mode(false);
  RiniFeed.start(items,mergeLive).catch(()=>Studio.update('更新待ち · 収録版'));
  ready=true;render()

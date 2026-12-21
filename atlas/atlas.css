@@ -165,3 +165,52 @@ main{flex-direction:column}
 #newNode .line label{flex:1;min-width:0}
 #newNode .line label+label{flex:1.65}
 @media(max-width:740px){.node.small.company .ball b{font-size:11px}.node.small .label{font-size:12px}}
+
+/* One editorial rail beside the existing map. */
+@media(min-width:960px) and (min-height:531px){#detail{width:clamp(358px,30vw,452px)}}
+#coverage{margin-top:1.3rem}
+.cov-tabs{display:flex;align-items:center;gap:1.4rem;border-bottom:1px solid #8e9bb535}
+.cov-tabs button{padding:.55rem 0 .65rem;gap:.4rem;color:#aeb6cc;font-size:.9375rem;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.cov-tabs button[aria-pressed=true]{color:#ded8ff;border-color:var(--lav);font-weight:600}
+.cov-tabs button:hover{color:white}
+.cov-tabs button span{font-size:.8125rem;padding:0 .37rem;line-height:1.5;color:#cdc4ff;background:#ada0fd21;border-radius:6px;font-variant-numeric:tabular-nums}
+.cov-reason,.cov-caption{display:flex;align-items:center;gap:.45rem;line-height:1.55;color:#b0bcd5;font-size:.8125rem;margin-top:.85rem;overflow-wrap:anywhere}
+.cov-reason svg{color:#b9a9ff;flex:none}
+.cov-row{display:flex;gap:.8rem;width:100%;align-items:center;justify-content:space-between;text-align:left;font-size:1rem;line-height:1.5;padding:1rem 0;border-bottom:1px solid var(--line);color:#f0f2ff;white-space:normal}
+.cov-copy{display:block;flex:1;min-width:0}
+.cov-row strong{font-size:.975rem;font-weight:550;letter-spacing:.007em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.cov-row:hover,.cov-row:focus-visible{color:#cfc1ff}
+.cov-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .6rem;color:#a9b3cb;font-variant-numeric:tabular-nums;font-size:.8125rem;margin-bottom:.38rem}
+.cov-meta b{font-weight:500;color:#aea8fd}
+.cov-clip{display:inline-flex;align-items:center;gap:.18rem;color:#83d9dc}
+.cov-thumb{width:27%;max-width:106px;aspect-ratio:1.3;object-fit:cover;border-radius:.5rem;background:#1e2341}
+.cov-play{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid #b29eff5e;background:#9885ff19;color:#cfc6ff}
+.cov-film:hover .cov-play{color:#141332;background:#cbbfff}
+.cov-film{gap:.9rem}
+.cov-film .cov-meta{justify-content:space-between}
+.cov-search,.cov-more{font-size:.875rem;color:#c5baff;min-height:44px}
+.cov-more{display:flex;justify-content:center;width:100%;margin-top:.2rem}
+.cov-more:hover{text-decoration:underline}
+.cov-search{padding:.6rem 0;justify-content:space-between;border:0;color:#bdc7db}
+.cov-wait{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;border-block:1px solid var(--line);color:#bfc9e2;font-size:.875rem;line-height:1.7}
+.cov-wait .secondary{min-height:40px}
+#atlas-tip{position:fixed;z-index:8;width:clamp(316px,28vw,385px);max-height:calc(100dvh - 24px);overflow:hidden;background:#12182bf7;border:1px solid #b5a8ff5c;border-radius:16px;box-shadow:0 14px 42px #01030ab0;pointer-events:none;padding:1.25rem}
+#atlas-tip h3,.cov-preview h3{font-size:1.13rem;line-height:1.55;margin:.6rem 0;overflow-wrap:anywhere;color:#f4f4ff}
+#atlas-tip p,.cov-preview p{font-size:1rem;overflow-wrap:anywhere;color:#c3cbdf}
+#atlas-tip p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cov-cover{display:block;width:100%;aspect-ratio:16/9;max-height:27dvh;object-fit:cover;border-radius:.7rem;background:#1e2341;margin:.5rem 0 1rem}
+.cov-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.25rem}
+.cov-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;flex:1 1 auto;font-size:.9375rem;min-height:46px}
+.cov-actions a svg{flex:none}
+@media(max-width:740px) and (min-height:531px){
+ #detail{height:clamp(205px,36dvh,320px)}
+ #detail.big{height:82%}
+ #detail .panelhead{padding:.12rem 0}
+ .cov-row{padding:.8rem 0}
+ #coverage{margin-top:.7rem}
+ .cov-actions a{flex-basis:100%}
+ .cov-thumb{max-width:100px}
+}
+@media(max-width:959px),(hover:none){#atlas-tip{display:none}}
+
+.cov-copy .cov-reason{margin:0 0 .5rem;color:#d2ccf7}

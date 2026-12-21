@@ -16,10 +16,93 @@ const topics={hbm:'HBM',gpu:'GPU・AIチップ',memory:'メモリ',fab:'半導�
 let ready=false;
 const orbit=(()=>{
 const sky=$('#sky'),can=$('#cosmos'),ctx=can.getContext('2d'),layer=$('#planets');
-const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const motion=matchMedia('(prefers-reduced-motion:reduce)');
+let reduced=motion.matches;
 let W=0,H=0,dpr=1,points=[],stars=[],lines=[],zoom=1,yaw=0,pitch=0,panX=0,panY=0,flat=false,hover='',pointers=new Map(),drag=false,started=0,anim=0,timer=0,origin=null,block=0,midY=0,sX,sY,mob=false,cam=0;
 let seed=312;function rnd(){return (seed=(1664525*seed+1013904223)>>>0)/4294967296}
-const planetImgs=Array.from({length:9},(_,i)=>{let im=new Image();im.onload=()=>paint();im.src='img/'+i+'.webp';return im});
+// Axial spin in 3D only. The sunward light, atmosphere and rings stay
+// in screen space. Only the longitude of the surface texture advances.
+const spinSeconds=[0,76,92,83,98,71,88,79,96];
+const lightAngle=[0,-.1,.78,2.95,2.37,1.48,-.77,-2.06,-1.58];
+// The atmospheric tints match tones[] in the offline texture renderer.
+const rimColor=[0,0x5bb5ff,0xa075f3,0x26d7c5,0xfb8c41,0xf2679e,0xffbf75,0x5980ed,0x72cfb3];
+const globes=new Map(),still=[];
+let inView=true,spinTime=0,lastSpin=null;
+function stillImage(n){
+ if(!still[n]){
+  const img=still[n]=new Image();
+  img.onload=paint;
+  img.src='img/'+n+'.webp'
+ }
+ return still[n].naturalWidth?still[n]:null
+}
+// Cache projection and light once per sphere. The extra texel at each
+// row's end makes the bilinear horizontal sample continuous across 0°.
+function makeGlobe(n,img,side){
+ const w=img.naturalWidth,h=img.naturalHeight;
+ const canvas=document.createElement('canvas');
+ canvas.width=w+1;canvas.height=h;
+ const c=canvas.getContext('2d',{willReadFrequently:true});
+ c.drawImage(img,0,0);c.drawImage(img,0,0,1,h,w,0,1,h);
+ const tex=c.getImageData(0,0,w+1,h).data;
+ canvas.width=canvas.height=side;
+ const frame=c.createImageData(side,side),out=frame.data;
+ const count=side*side,lon=new Float32Array(count),row=new Uint32Array(count);
+ const gain=new Float32Array(count),bias=new Uint8ClampedArray(count*4);
+ const tint=rimColor[n];
+ const tilt=.32*Math.sin(n*3.8)+.1,ct=Math.cos(tilt),st=Math.sin(tilt);
+ const lx=Math.cos(lightAngle[n]),ly=Math.sin(lightAngle[n]);
+ for(let j=0;j<side;j++)for(let i=0;i<side;i++){
+  const x=(2*i+1)/side-1,y=(2*j+1)/side-1,r2=x*x+y*y;
+  if(r2>=1)continue;
+  const z=Math.sqrt(1-r2),k=j*side+i,a=k*4;
+  lon[k]=(Math.atan2(x*ct-y*st,z)/TAU+.5)*w-.5;
+  row[k]=Math.floor((Math.asin(y*ct+x*st)/Math.PI+.5)*h)*(w+1)*4;
+  const light=clamp((x*lx+y*ly+.22*z+.24)*.851,0,1)**.86;
+  const halo=.19*(1-z)**1.5+.44*(1-z)**2.8*light;
+  const rim=255*.79*(1-z)**5.1*light;
+  gain[k]=.069+light*1.14;
+  bias[a]=2+rim+halo*(tint>>16);
+  bias[a+1]=3+rim+halo*(tint>>8&255);
+  bias[a+2]=8+rim+halo*(tint&255);
+  out[a+3]=255*clamp((1-Math.sqrt(r2))*side/2,0,1)
+ }
+ let last=-1;
+ function render(time){
+  if(last===time)return canvas;
+  last=time;
+  const turn=w*((time/(spinSeconds[n]*1000))%1);
+  for(let k=0,a=0;k<count;k++,a+=4){
+   const light=gain[k];if(!light)continue;
+   let u=lon[k]-turn;if(u<0)u+=w;
+   const left=u|0,src=row[k]+4*left;
+   const b=(u-left)*light,f=light-b;
+   out[a]=tex[src]*f+tex[src+4]*b+bias[a];
+   out[a+1]=tex[src+1]*f+tex[src+5]*b+bias[a+1];
+   out[a+2]=tex[src+2]*f+tex[src+6]*b+bias[a+2]
+  }
+  c.putImageData(frame,0,0);
+  return canvas
+ }
+ return {canvas,render}
+}
+function globeImage(p){
+ const n=p.image;
+ if(!n||flat||reduced)return stillImage(n)||globes.get(n)?.canvas;
+ if(!globes.has(n)){
+  const img=new Image(),side=clamp(Math.ceil(p.size*dpr*1.25/32)*32,128,256);
+  globes.set(n,{});
+  const fallback=()=>{globes.set(n,null);stillImage(n);paint()};
+  img.onerror=fallback;
+  img.onload=()=>{
+   try{globes.set(n,makeGlobe(n,img,side));paint()}catch{fallback()}
+  };
+  img.src='img/surface-'+n+'.webp'
+ }
+ const globe=globes.get(n);
+ if(globe===null)return stillImage(n);
+ return globe.render?globe.render(spinTime):still[n]
+}
 function resize(){
  if(!ready||$('#universe').hidden||sky.clientWidth<1||sky.clientHeight<1)return;
  const w=sky.clientWidth,h=sky.clientHeight;
@@ -112,11 +195,15 @@ function drawStar(x,y,r,a){
  ctx.globalAlpha=a;ctx.fillStyle='#f7fbff';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();if(r>1.28){ctx.strokeStyle='#bbd7ff';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(x-4*r,y);ctx.lineTo(x+4*r,y);ctx.moveTo(x,y-4*r);ctx.lineTo(x,y+4*r);ctx.stroke();glow(x,y,9*r,'#68a3ff','85')}ctx.globalAlpha=1
 }
 function draw(t){
- anim=0;if(!ready||!W||$('#universe').hidden||document.hidden)return;
+ anim=0;
+ if(!ready||!W||$('#universe').hidden||document.hidden||!inView){lastSpin=null;return}
+ const moving=!flat&&!reduced&&!$('#modal').open;
+ if(moving&&lastSpin!==null)spinTime+=clamp(t-lastSpin,0,200);
+ lastSpin=moving?t:null;
  const ratio=started?clamp((t-started)/550,0,1):1,r=1-(1-ratio)**3;
  if(ratio===1)started=0;
  ctx.clearRect(0,0,W,H);
- const drift=reduced?0:t*.00075;
+ const drift=reduced?0:spinTime*.00075;
  for(const [x,y,s,a,w] of stars)drawStar((x+Math.sin(yaw)*s*25+W)%W,(y+Math.sin(pitch)*s*20+H)%H,s,a*(.79+.21*Math.sin(w+drift)));
  for(let [index,line] of lines.entries()){
  const selected=hover===points[index+1].id;
@@ -164,15 +251,15 @@ function draw(t){
  glow(x,y,radius*1.84,p.color,on?'9a':'58');
  if(p.image===6)ring(p,false);
  }
- const im=planetImgs[p.image];ctx.save();ctx.shadowColor=sun?'#ff993e':p.color+'a1';ctx.shadowBlur=radius*(sun?.47:.16);
- if(im.complete&&im.naturalWidth)ctx.drawImage(im,x-radius,y-radius,radius*2,radius*2);
+ const im=globeImage(p);ctx.save();ctx.shadowColor=sun?'#ff993e':p.color+'a1';ctx.shadowBlur=radius*(sun?.47:.16);
+ if(im?.width)ctx.drawImage(im,x-radius,y-radius,radius*2,radius*2);
  else{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(x,y,radius,0,TAU);ctx.fill()}
  ctx.restore();
  if(p.image===6)ring(p,true);
  if(sun){glow(x,y,radius*1.13,'#fff3a3','75');ctx.strokeStyle='#ffdf8e';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,radius*.993,0,TAU);ctx.stroke()}
  if(on){ctx.strokeStyle=p.color+'cf';ctx.lineWidth=1.2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(x,y,radius+7,0,TAU);ctx.stroke();ctx.setLineDash([])}
  }
- if(started||drag)paint();else if(!reduced&&!flat&&!$('#modal').open)timer=setTimeout(paint,95)
+ if(started||drag)paint();else if(moving)timer=setTimeout(paint,70)
 }
 function paint(){clearTimeout(timer);if(!anim)anim=requestAnimationFrame(draw)}
 function home(){zoom=1;panX=panY=yaw=pitch=0;paint()}
@@ -181,7 +268,7 @@ function scale(q,x=W/2,y=midY){
  panX=(panX+W/2-x)*next/zoom+x-W/2;panY=(panY+midY-y)*next/zoom+y-midY;zoom=next;paint()
 }
 function mode(f){
- flat=f;home();$('#d2').ariaPressed=String(f);$('#d3').ariaPressed=String(!f);
+ lastSpin=null;flat=f;home();$('#d2').ariaPressed=String(f);$('#d3').ariaPressed=String(!f);
  $('#hint').innerHTML=svg('mouse',17)+(flat?'ドラッグで移動':'ドラッグで回転')+'<em></em>スクロールで拡大・縮小'
 }
 function distance(){const [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -212,6 +299,14 @@ $('#plus').onclick=()=>scale(1.2);$('#minus').onclick=()=>scale(1/1.2);$('#reset
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notify('全画面表示はこの環境では利用できません')}};
 if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#d2').onclick=()=>mode(true);$('#d3').onclick=()=>mode(false);
-new ResizeObserver(resize).observe(sky);document.addEventListener('visibilitychange',paint);
+new ResizeObserver(resize).observe(sky);
+document.addEventListener('visibilitychange',()=>{lastSpin=null;paint()});
+motion.addEventListener?.('change',()=>{reduced=motion.matches;lastSpin=null;paint()});
+if('IntersectionObserver' in window){
+ new IntersectionObserver(entries=>{
+  inView=entries[entries.length-1].isIntersecting;
+  lastSpin=null;if(inView)paint();else clearTimeout(timer)
+ }).observe(sky)
+}
 return {resize,paint,home,mode,build}
 })();

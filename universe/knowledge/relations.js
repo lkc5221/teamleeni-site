@@ -1,6 +1,6 @@
 /* Deterministic, evidence-based links. Index metadata only, no raw post markup or API keys. */
 window.KLinks=(()=>{
- const X=KExtract,stored=new Map(),details=new Map(),base=new Map(),cacheKey='sectoron.links.1',seen=new Map();
+ const X=KExtract,stored=new Map(),details=new Map(),base=new Map(),cacheKey='sectoron.links.1';
  const clean=(ar=[])=>Array.isArray(ar)?ar.filter(a=>typeof a==='string'&&a.length<170).map(t=>t.toLowerCase()):[];
  const shared=(a,b)=>clean(a).filter(t=>clean(b).includes(t));
  const labels={'reports':'レポート','sectoron-report':'SECTORON レポート','us-market-briefing':'朝のブリーフィング','macro-economy':'経済指標','market-analysis':'市場分析','sector-analysis':'セクター分析','blog':'ブログ','podcast':'ポッドキャスト','ai-infrastructure-education':'AIインフラ入門','technology-analysis':'技術分析','stock-analysis':'企業分析','investment-basics':'投資の基礎','news-reading':'ニュースの読み方','news':'ニュース','semiconductor':'半導体','ai-infrastructure':'AIインフラ','data-center':'データセンター','earnings':'決算','market':'マーケット','software':'ソフトウェア','space':'宇宙'};
@@ -25,14 +25,17 @@ window.KLinks=(()=>{
  async function backup(v){
    if(!details.has(v.id)||RiniFeed.isGone(v.id))return null;
    try{
-     let d=details.get(v.id);
-     if(!d){
-       const res=await fetch('knowledge/articles/'+v.id+'.json');
-       if(!res.ok)return null;
-       d=await res.json();details.set(v.id,d)
+     let pending=details.get(v.id);
+     if(!pending){
+       pending=fetch('knowledge/articles/'+v.id+'.json').then(r=>{
+         if(!r.ok)throw Error('snapshot');
+         return r.json()
+       });
+       details.set(v.id,pending)
      }
-     return v.modified&&d.modified!==v.modified||RiniFeed.isGone(v.id)?null:d
-   }catch{return null}
+     const d=await pending,revision=v.modified||info(v).modified;
+     return revision&&d.modified!==revision||RiniFeed.isGone(v.id)?null:d
+   }catch{details.set(v.id,null);return null}
  }
  async function load(){
    try{for(const [id,r] of JSON.parse(localStorage.getItem(cacheKey)||'[]'))if(/^wp-\d+$/.test(id)&&r&&['videos','links','refs'].every(k=>Array.isArray(r[k])&&r[k].every(v=>typeof v==='string')))stored.set(id,r)}catch{}
@@ -43,7 +46,7 @@ window.KLinks=(()=>{
      return data.extra||[]
    }catch{return []}
  }
- function rank(v){
+ function local(v){
    const m=info(v),pool=new Map(),byPath=new Map(),byClip=new Map();
    for(const x of items){
      if(x.type!=='video'&&x.type!=='podcast'&&X.path(x.url))byPath.set(X.path(x.url),x);
@@ -94,28 +97,7 @@ window.KLinks=(()=>{
    }
    return [...head,...rows.filter(r=>!head.includes(r))];
  }
- async function expand(v,post,update){
-   if(!post||!post.id||!v.id.startsWith('wp-'))return;
-   const key=v.id+post.modified;
-   if(Date.now()-(seen.get(key)||0)<300000)return;
-   seen.set(key,Date.now());
-   const m=info(v),slug=X.path(v.url).slice(1);
-   const unknown=[...new Set([...(m.links||[]),...(m.refs||[])].filter(s=>!items.some(x=>X.path(x.url)===X.path(s))).map(s=>X.path(s).slice(1)).filter(s=>/^[a-z0-9_-]+$/i.test(s)))].slice(0,10);
-   const tasks=[];
-   if(unknown.length)tasks.push(RiniFeed.related({slug:unknown.join(','),per_page:unknown.length}));
-   const termIds=a=>(Array.isArray(a)?a:[]).filter(Number.isSafeInteger).slice(0,5).join(',');
-   const tags=termIds(post.tags),categories=termIds(post.categories);
-   if(tags||categories)tasks.push(RiniFeed.related({...(tags?{tags}:{categories}),exclude:post.id,per_page:12}));
-   // Verify reverse links in content: a search result alone is never a relation.
-   if(/^[a-z\d-]{6,140}$/i.test(slug)&&!navigator.connection?.saveData){
-     tasks.push(RiniFeed.related({search:slug,per_page:6,exclude:post.id},true).then(rows=>rows.filter(p=>{
-       const r=X.extract(p);
-       if(!r||![...r.links,...r.refs].some(a=>X.path(a)===X.path(v.url)))return false;
-       remember('wp-'+p.id,r);return true;
-     })))
-   }
-   const found=(await Promise.allSettled(tasks)).flatMap(r=>r.status==='fulfilled'?r.value:[]);
-   if(found.length){RiniFeed.include(found);update()}
- }
- return {load,rank,info,backup,expand,remember,category,kind}
+ // Editorial media remain local. Only confirmed articles enter a recommendation.
+ function rank(v){return KCore.combine(v,local(v))}
+ return {load,rank,local,info,backup,remember,category,kind}
 })();

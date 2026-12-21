@@ -43,10 +43,10 @@ window.KReader=(()=>{
     '<div class="km-actions">'+saveBtn(v)+btn('copy','share','リンクをコピー')+btn('close','dismiss','閉じる')+'</div></div>'+
     '<div id="km-stage">'+KGraph.html()+sep('本文の幅')+
     '<section id="km-reader" aria-label="コンテンツ本文" tabindex="0"><div class="km-inner">'+
-    '<div id="saveText" role="status"></div><div class="km-byline">'+badge(v)+'<time>'+displayDate(v.date)+'</time><span id="km-min"></span></div>'+
+    atlasOrigin+'<div id="saveText" role="status"></div><div class="km-byline">'+badge(v)+'<time>'+displayDate(v.date)+'</time><span id="km-min"></span></div>'+
     '<h2 class="km-title">'+safe(v.title)+'</h2><div id="km-tags">'+tags(m)+'</div>'+
-    (studio?'<details id="km-live" '+(live?'open':'')+'><summary><span class="km-avatar"><img alt="" src="live/host.svg"></span><b>リニの音声解説</b><span class="km-mini">'+svg('signal',18)+'<span>要約・全文</span></span>'+svg('down',18)+'</summary>'+studio+'</details>':'')+
-    (studio?'<div class="km-feature" '+(!image?'hidden':'')+'><img alt="" '+(image?'src="'+safe(image)+'"':'')+'></div><div id="km-prose"><p>'+safe(v.desc)+'</p><small>本文を確認しています…</small></div>':'')+
+    (studio?'<details id="km-live" '+(live?'open':'')+'><summary><span class="km-avatar"><img alt="" src="live/rini-anchor.webp"></span><b>Leenieの音声解説</b><span class="km-mini">'+svg('signal',18)+'<span>要約・全文</span></span>'+svg('down',18)+'</summary>'+studio+'</details>':'')+
+    (Studio.isPost(v)?'<div class="km-feature" '+(!image?'hidden':'')+'><img alt="" '+(image?'src="'+safe(image)+'"':'')+'></div><div id="km-prose"><p>'+safe(v.desc)+'</p><small>本文を確認しています…</small></div>':'')+
     foot+'</div></section></div>'
  }
  function tags(m){
@@ -117,10 +117,11 @@ window.KReader=(()=>{
      else window.open(x.url,'_blank','noopener,noreferrer');
      return
    }
+   if(/^wp-/.test(x.id)&&!KCore.adopt(x.id)){notify("記事の公開状態を確認しています。");KCore.retry();return}
    if(ids[x.id])detail(x.id)
  }
  function leave(clear=false){
-   rev++;
+   KCore.stop();rev++;
    if(current&&$('#km-reader')){
      stopMedia();
      const pane=$('#km-reader'),body=$('#km-prose');
@@ -146,42 +147,76 @@ window.KReader=(()=>{
      article.scrollTop=n?article.scrollTop+n.getBoundingClientRect().top-article.getBoundingClientRect().top-record.offset:anchor;
    }
    const d=$('#km-live');
-   if(d){
-     d.ontoggle=()=>{if(own===rev&&!d.open&&Studio.busy)Studio.pauseMedia()};
-     $('.km-feature img').onerror=e=>{e.target.closest('.km-feature').hidden=true};
-   }
+   if(d)d.ontoggle=()=>{if(own===rev&&!d.open&&Studio.busy)Studio.pauseMedia()};
+   const hero=$('.km-feature img');
+   if(hero)hero.onerror=e=>{e.target.closest('.km-feature').hidden=true};
    const destroy=sizing($('.knowledge .km-rail'),stage,'readWidth',true);
    function resize(){modeSet(layout)}
    window.addEventListener('resize',resize);
    override=()=>{destroy();window.removeEventListener('resize',resize)};
    modeSet(small()?'read':layout==='map'?'split':layout);
    graph=KGraph.attach(v,open);
+   KCore.watch(v,hard=>{if(own===rev)refresh(hard)});
    article.scrollTop=anchor;
-   if(!d)return;
-   const pending=RiniFeed.read(v);pending.catch(()=>{});
-   const before=await KLinks.backup(v);
-   if(own!==rev)return;
-   if(before){showBody(v,before,false,null,anchor);restore()}
-   function refresh(){if(own===rev)graph?.refresh()}
+   if(!$('#km-prose'))return;
+   // Render the first usable copy. A slow snapshot must never block or overwrite a live article.
+   const pending=RiniFeed.read(v);
+   let before=null,settled=false;
+   const saved=KLinks.backup(v).then(data=>{
+     if(!data||own!==rev||settled||RiniFeed.isGone(v.id))return;
+     before=data;showBody(v,data,false,null,anchor);restore()
+   }).catch(()=>{});
+   function refresh(hard=false){
+     if(own!==rev)return;
+     const rows=graph?.refresh(hard)||[];
+     recommendations(v,rows);
+     Studio.related(v)
+   }
    try{
      const value=await pending;
      if(own!==rev)return;
+     if(!value.post)await saved;
+     if(own!==rev)return;
+     settled=true;
+     if(RiniFeed.isGone(v.id)){invalidate();return}
      const data=value.post?X.extract(value.post):before;
      if(data&&value.post)KLinks.remember(v.id,data);
      if(!before||data?.modified!==before.modified||value.offline||data?.blocks?.length!==before?.blocks.length)
        {showBody(v,data,value.offline,value.paragraphs,anchor);restore()}
-     refresh();KLinks.expand(v,value.post,refresh).catch(()=>{});
+     refresh();
    }catch(err){
      if(own!==rev)return;
-     if(err.code==='gone'||RiniFeed.isGone(v.id))invalidate();
-     else {showBody(v,before,true,null,anchor);restore()}
+     if(err.code==='gone'||RiniFeed.isGone(v.id)){settled=true;invalidate();return}
+     await saved;
+     if(own!==rev)return;
+     if(RiniFeed.isGone(v.id)){invalidate();return}
+     showBody(v,before,true,null,anchor);restore()
    }
  }
  function invalidate(){
    if(!current||!$('#km-prose'))return;
-   rev++;stopMedia();graph?.dismiss();
+   rev++;KCore.stop();stopMedia();graph?.dismiss();
+   $('#km-recommendations')?.replaceChildren();
    $('#km-prose').textContent='公開状態または内容が変わりました。一覧から開き直してください。';
    $('.km-feature').hidden=true;$('#km-map').hidden=true;modeSet('read')
+ }
+ function recommendations(v,rows){
+   const box=$('#km-recommendations');if(!box)return;
+   const status=KCore.status(v);
+   const links=rows.filter(r=>!r.v.external&&!r.v.embedded).slice(0,5);
+   const notice=status==='loading'?'関連記事を確認中…':status==='waiting'?'本記事の更新を確認中です。':status==='paused'?'関連記事の表示を一時停止しています。':'';
+   const markup=(links.length||notice?'<h3>関連コンテンツ</h3>':'')+
+    (notice?'<div class="km-state" role="status">'+notice+(status==='loading'?'':'<button class="tag" data-recheck>再確認</button>')+'</div>':'')+
+    links.map(r=>'<button class="km-suggestion" data-suggestion="'+safe(r.v.id)+'"><span>'+svg(ico(r.v),16)+
+     safe(r.reasons[0])+'</span><b>'+safe(r.v.title)+'</b></button>').join('');
+   if(box._markup===markup)return;
+   box._markup=markup;box.innerHTML=markup;
+   box.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-recheck')){KCore.retry();return}
+    const item=links.find(r=>r.v.id===b.dataset.suggestion);
+    if(item)open(item.v)
+   }
  }
  function setup(){
    init();
@@ -204,5 +239,5 @@ window.KReader=(()=>{
      }
    });
  }
- return {wrap,mount,setup,leave,player,stopMedia,live(){focusLive=true},sync(){if(current){if(!ids[current.id]||current.modified&&ids[current.id].modified&&current.modified!==ids[current.id].modified)invalidate();else graph?.refresh()}}}
+ return {wrap,mount,setup,leave,player,stopMedia,live(){focusLive=true},sync(){if(current){if(!ids[current.id]||current.modified&&ids[current.id].modified&&current.modified!==ids[current.id].modified)invalidate();else {const rows=graph?.refresh()||[];recommendations(current,rows);Studio.related(current)}}}}
 })();

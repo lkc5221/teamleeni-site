@@ -7,7 +7,7 @@ window.KGraph=(()=>{
  const short=(s,n)=>{s=s.replace(/^(?:【[^】]{1,12}】|3Dで見る技術の進化\s*[#0-9]+|\d{4}年\d+月\d+日)\s*/,'').split('｜3Dで見る')[0];return s.length>n?s.slice(0,n-1)+'…':s};
  const iconbutton=(name,title,act)=>'<button type="button" class="km-ico" aria-label="'+title+'" title="'+title+'" data-cam="'+act+'">'+svg(name,17)+'</button>';
  function html(){
-  return '<section id="km-map" aria-label="関連マップ"><div class="km-filters"></div>'+
+  return '<section id="km-map" aria-label="関連マップ"><div class="km-filters"></div><div id="km-signal" role="status" hidden></div>'+
    '<div id="km-field"><div class="km-orbits"></div><svg id="km-lines" width="100%" height="100%" aria-hidden="true"></svg><div id="km-orbs"></div></div>'+
    '<div id="km-pop" hidden></div><div class="km-foot"><div class="km-camera"><button aria-pressed="true" data-cam="flat" title="立体と平面の切り替え">3D</button>'+iconbutton('minus','マップを縮小','minus')+iconbutton('plus','マップを拡大','plus')+iconbutton('target','視点をリセット','reset')+'</div><span class="km-tip">ポイントに重ねてプレビュー</span><div class="km-pages"></div></div></section>'
  }
@@ -38,14 +38,14 @@ window.KGraph=(()=>{
      orbs.querySelector('[data-idx="'+i+'"]')?.classList.add('picked');
      const youtube=X.yt(u),movie=X.video(u),thumb=youtube||(x.links||[]).map(a=>X.yt(a.url)).find(Boolean);
      const img=X.picture(d.image)||(thumb?'https://i.ytimg.com/vi/'+thumb+'/hqdefault.jpg':'');
-     const summary=KLinks.info(x).lead||x.desc||'';
+     const summary=d.verified?x.desc:KLinks.info(x).lead||x.desc||'';
      const core=x.external?'元の記事へ':d.kind==='video'?'動画を開く':d.kind==='audio'?'音声を開く':'記事を開く';
      pop.style.setProperty('--c',color(d));
      pop.innerHTML='<div class="km-meta">'+svg(icons[d.kind],16)+types[x.type]+(x.date?'　'+displayDate(x.date):'')+(x.duration?' ・ '+safe(x.duration):'')+'<button aria-label="プレビューを閉じる" data-kp="close">'+svg('close',18)+'</button></div>'+
        (movie&&!youtube?'<video muted playsinline preload="none" controls aria-label="動画プレビュー" src="'+safe(movie)+'" '+(img?'poster="'+safe(img)+'"':'')+'></video>':img?'<img alt="" src="'+safe(img)+'">':'')+
        '<h3>'+safe(x.title)+'</h3>'+(summary?'<p>'+safe(short(summary,135))+'</p>':'')+
        '<div class="km-why"><b>この記事とのつながり</b>'+d.reasons.slice(0,3).map(t=>'<span>'+safe(t)+'</span>').join('')+'</div>'+
-       '<div class="km-go">'+(x.external?ext(x.url,core,'primary'):'<button class="primary" data-kp="open">'+core+svg('next',16)+'</button>')+(ids[x.id]&&x.id.startsWith('wp-')?'<button class="icon" data-kp="listen" aria-label="リニの音声解説を開く" title="リニの音声解説を開く">'+svg('signal')+'</button>':'')+(ids[x.id]?saveBtn(x):'')+'</div>';
+       '<div class="km-go">'+(x.external?ext(x.url,core,'primary'):'<button class="primary" data-kp="open">'+core+svg('next',16)+'</button>')+(Studio.enabled&&(d.verified||ids[x.id])&&x.id.startsWith('wp-')?'<button class="icon" data-kp="listen" aria-label="Leenieの音声解説を開く" title="Leenieの音声解説を開く">'+svg('signal')+'</button>':'')+(d.verified||ids[x.id]?saveBtn(x):'')+'</div>';
      const im=pop.querySelector('img');if(im){im.onerror=()=>im.remove();im.onload=()=>{if(i===hover)place(i)}}
      const player=pop.querySelector('video');if(player){player.muted=true;player.onplay=()=>{sticky=true;Studio.pauseMedia();music.pause();reflectAudio()}}
      pop.hidden=false;pop.scrollTop=0;place(i);if(focus)pop.querySelector('button').focus({preventScroll:true});
@@ -69,7 +69,9 @@ window.KGraph=(()=>{
      };
      if(!orbs.children.length)return;
      place(orbs.firstElementChild,cx,cy,Math.pow(zoom,.62),size,clamp(w*.295,98,197));
-     const rx=Math.min(w*.371,h*.83),ry=Math.min(Math.max(75,(h*.5-63)/(n%4===0?.94:1)),w*.79),angle=n%4===0?Math.PI/n:0;
+     // Reserve space for both lines of the lowermost label above the control bar.
+     const inset=innerHeight<=620?52:66+r*.35;
+     const rx=Math.min(w*.371,h*.83),ry=Math.min(Math.max(44,(h*.5-inset)/(n%4===0?.986:1.06)),w*.79),angle=n%4===0?Math.PI/n:0;
      for(let i=0;i<n;i++){
        const theta=rot+angle+TAU*i/n-Math.PI/2;
        const depth=flat?0:Math.sin(theta)*Math.sin(tilt)+.12*Math.cos(theta*3);
@@ -88,7 +90,7 @@ window.KGraph=(()=>{
      if(!pane.isConnected||!field.clientWidth)return;
      if(hover!==null){queue=true;project();return}
      const w=field.clientWidth,h=field.clientHeight;
-     const max=h<295?4:w<500||h<490?6:8;
+     const max=h<365?4:w<500||h<490?6:8;
      limit=max;const rows=all.filter(a=>filter==='all'||a.kind===filter);
      page=Math.min(Math.max(page,0),Math.max(0,Math.ceil(rows.length/limit)-1));
      display=rows.slice(page*limit,(page+1)*limit);
@@ -103,7 +105,7 @@ window.KGraph=(()=>{
      orbs.innerHTML='<button class="km-star" title="本文を表示" aria-label="本文を表示"><span class="km-globe" style="--c:'+main.color+'"><img alt="" src="img/'+main.image+'.webp"></span><span class="km-label"><small>選択中</small><b>'+safe(short(v.title,w<500?14:23))+'</b></span></button>'+
      display.map((d,i)=>{
        const label=short(d.v.title,w<460?17:w<610?20:25);
-       return '<button class="km-point" data-idx="'+i+'" style="--c:'+color(d)+'" aria-label="'+safe(types[d.v.type]+'　'+d.v.title)+'" aria-haspopup="true"><span class="km-gem">'+svg(icons[d.kind],20)+'</span><span class="km-label"><small>'+safe(d.flag==='reverse'?'引用した記事':d.flag==='direct'&&d.kind!=='video'?'記事内リンク':d.flag==='tag'?'共通タグ':types[d.v.type])+(d.v.duration?' · '+safe(d.v.duration):'')+'</small><b>'+safe(label)+'</b></span></button>'
+       return '<button class="km-point" data-idx="'+i+'" style="--c:'+color(d)+'" aria-label="'+safe(types[d.v.type]+'　'+d.v.title)+'" aria-haspopup="true"><span class="km-gem">'+svg(icons[d.kind],20)+'</span><span class="km-label"><small>'+safe(d.flag==='reverse'?'引用した記事':d.flag==='direct'&&d.kind!=='video'?'記事内リンク':d.flag==='tag'?'共通タグ':d.verified&&d.flag==='cat'?'同じ分野':types[d.v.type])+(d.v.duration?' · '+safe(d.v.duration):'')+'</small><b>'+safe(label)+'</b></span></button>'
      }).join('');
      lines.innerHTML=display.map(d=>'<g stroke="'+color(d)+'" fill="none"><path/><path/></g>').join('');
      const total=Math.ceil(rows.length/limit);
@@ -150,7 +152,42 @@ window.KGraph=(()=>{
    field.onpointerup=field.onpointercancel=()=>{if(drag?.moving)until=performance.now()+240;drag=null};
    field.onwheel=e=>{e.preventDefault();dismiss();changeZoom(Math.exp(-clamp(e.deltaY,-120,120)*.0015))};
    const observer=new ResizeObserver(()=>paint());observer.observe(field);
-   function refresh(){all=KLinks.rank(v);if(!all.some(r=>r.kind===filter))filter='all';paint()}
+   const signal=$('#km-signal');
+   signal.onclick=e=>{if(e.target.closest('[data-recheck]'))KCore.retry()};
+   function refresh(hard=false){
+     const state=KCore.status(v);
+     if(signal.dataset.state!==state){
+       signal.dataset.state=state;
+       const text=state==='loading'?'関連記事を確認中…':state==='paused'?'関連記事を一時停止中':state==='waiting'?'記事の更新を確認中':'';
+       signal.hidden=!text;
+       signal.innerHTML=text+(text&&state!=='loading'?'<button data-recheck>再確認</button>':'')
+     }
+     const rows=KLinks.rank(v);
+     const picked=display[hover];
+     const invalidated=all.some(r=>r.verified&&!rows.some(t=>t.verified&&t.v.id===r.v.id&&t.v.modified===r.v.modified));
+     let pin=null;
+     if(hover!==null&&(hard||invalidated)){
+       // A playing video preview must not hold withdrawn article labels on the map.
+       if(picked&&!picked.verified&&field.clientWidth&&rows.some(r=>r.v.id===picked.v.id)){
+         pin=picked.v.id;
+         hover=null;queue=false;
+         const filtered=rows.filter(t=>filter==='all'||t.kind===filter);
+         const index=filtered.findIndex(t=>t.v.id===pin);
+         if(index>=0)page=Math.floor(index/Math.max(1,limit));
+       }else dismiss()
+     }
+     if(hard||invalidated){
+       clearTimeout(onTimer);
+       if(!field.clientWidth){orbs.replaceChildren();lines.replaceChildren();filters.replaceChildren();pages.replaceChildren();last='';display=[]}
+     }
+     all=rows;if(!all.some(r=>r.kind===filter))filter='all';paint(hard||invalidated);
+     if(pin){
+       const index=display.findIndex(r=>r.v.id===pin);
+       if(index<0)dismiss();
+       else{hover=index;orbs.querySelector('[data-idx="'+index+'"]')?.classList.add('picked');placePreview()}
+     }
+     return all
+   }
    refresh();
    return {refresh,dispose(){observer.disconnect();clearTimeout(onTimer);clearTimeout(offTimer);pop.replaceChildren()},escape(){if(hover===null)return false;dismiss();return true},dismiss}
  }
