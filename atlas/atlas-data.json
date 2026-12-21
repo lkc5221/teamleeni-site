@@ -1,0 +1,1258 @@
+{
+  "nodes": [
+    {
+      "id": "chip",
+      "group": "chip",
+      "kind": "sector",
+      "name": "半導体",
+      "desc": "AIの計算を担うGPUやCPU、専用チップ。製造工程やメモリの性能も計算速度を左右します。",
+      "listed": false
+    },
+    {
+      "id": "fab",
+      "group": "chip",
+      "kind": "sector",
+      "name": "半導体製造",
+      "desc": "設計データをもとにチップを製造し、複数のチップを一つのパッケージにまとめます。",
+      "listed": false
+    },
+    {
+      "id": "hbm",
+      "group": "chip",
+      "kind": "tech",
+      "name": "HBM",
+      "desc": "DRAMを積み重ね、GPUのすぐ隣で大量のデータをやり取りする高速メモリです。",
+      "listed": false
+    },
+    {
+      "id": "cxl",
+      "group": "chip",
+      "kind": "tech",
+      "name": "CXL",
+      "desc": "CPUとメモリなどを結ぶ規格。サーバーの外付けメモリ拡張にも使えます。",
+      "listed": false
+    },
+    {
+      "id": "pci",
+      "group": "chip",
+      "kind": "tech",
+      "name": "PCIe",
+      "desc": "サーバー内のCPU、GPU、SSDなどを高速につなぐ共通規格です。",
+      "listed": false
+    },
+    {
+      "id": "dc",
+      "group": "infra",
+      "kind": "sector",
+      "name": "AIデータセンター",
+      "desc": "大量のAIサーバーを動かす施設。計算能力を増やすには、通信・電力・冷却も一緒に整える必要があります。",
+      "listed": false
+    },
+    {
+      "id": "server",
+      "group": "infra",
+      "kind": "sector",
+      "name": "AIサーバー",
+      "desc": "GPU、CPU、メモリ、通信機器を組み合わせ、AIの学習や推論を処理するコンピューターです。",
+      "listed": false
+    },
+    {
+      "id": "net",
+      "group": "infra",
+      "kind": "sector",
+      "name": "ネットワーク",
+      "desc": "複数のサーバーに処理を分けるとき、データの受け渡しを担います。",
+      "listed": false
+    },
+    {
+      "id": "optics",
+      "group": "infra",
+      "kind": "tech",
+      "name": "光通信",
+      "desc": "電気信号を光に変えて伝送します。ラックや施設をまたぐ高速通信に使われます。",
+      "listed": false
+    },
+    {
+      "id": "storage",
+      "group": "infra",
+      "kind": "sector",
+      "name": "ストレージ",
+      "desc": "学習データやモデル、処理結果を長期保存し、必要なときに読み出します。",
+      "listed": false
+    },
+    {
+      "id": "cloud",
+      "group": "infra",
+      "kind": "sector",
+      "name": "クラウド",
+      "desc": "データセンターの計算能力やストレージを、利用者がネット経由で必要な分だけ使えるサービスです。",
+      "listed": false
+    },
+    {
+      "id": "power",
+      "group": "energy",
+      "kind": "sector",
+      "name": "電力インフラ",
+      "desc": "発電から送電、施設内の配電までをつなぎます。設備がそろっても通電までサーバーは動かせません。",
+      "listed": false
+    },
+    {
+      "id": "cooling",
+      "group": "energy",
+      "kind": "sector",
+      "name": "冷却設備",
+      "desc": "サーバーの熱を空気や液体で施設の外へ逃がし、機器を安定して動かします。",
+      "listed": false
+    },
+    {
+      "id": "software",
+      "group": "software",
+      "kind": "sector",
+      "name": "AIソフトウェア",
+      "desc": "モデルの開発、推論、業務への組み込みを支えるソフトウェアです。",
+      "listed": false
+    },
+    {
+      "id": "security",
+      "group": "software",
+      "kind": "sector",
+      "name": "サイバーセキュリティ",
+      "desc": "利用者や機器のアクセスを管理し、端末・通信・クラウドへの攻撃を検知します。",
+      "listed": false
+    },
+    {
+      "id": "voice",
+      "group": "software",
+      "kind": "tech",
+      "name": "音声AI",
+      "desc": "話し声を認識し、問いに答えたり、機器を操作したりする技術です。",
+      "listed": false
+    },
+    {
+      "id": "auto",
+      "group": "future",
+      "kind": "sector",
+      "name": "自動運転",
+      "desc": "車載カメラなどの情報から周囲を認識し、走行の判断や運転操作を支えます。",
+      "listed": false
+    },
+    {
+      "id": "drive",
+      "group": "future",
+      "kind": "tech",
+      "name": "NVIDIA DRIVE",
+      "desc": "車内でセンサー情報やAIを処理するNVIDIAの車載プラットフォームです。",
+      "listed": false
+    },
+    {
+      "id": "quantum",
+      "group": "future",
+      "kind": "sector",
+      "name": "量子コンピューティング",
+      "desc": "量子ビットを使う計算方式。従来の計算機と組み合わせて使うための開発も進んでいます。",
+      "listed": false
+    },
+    {
+      "id": "NVDA",
+      "group": "chip",
+      "kind": "company",
+      "name": "NVIDIA",
+      "desc": "AIの学習・推論に使うGPUを設計。開発環境のCUDAや、複数のGPUを結ぶ通信技術も手がけます。",
+      "listed": true
+    },
+    {
+      "id": "AMD",
+      "group": "chip",
+      "kind": "company",
+      "name": "AMD",
+      "desc": "EPYCでサーバーの汎用計算を、InstinctでAIの並列計算を担います。",
+      "listed": true
+    },
+    {
+      "id": "AVGO",
+      "group": "chip",
+      "kind": "company",
+      "name": "Broadcom",
+      "desc": "顧客仕様のAIチップを設計し、サーバー間の通信をさばくスイッチ向け半導体も開発します。",
+      "listed": true
+    },
+    {
+      "id": "MU",
+      "group": "chip",
+      "kind": "company",
+      "name": "Micron",
+      "desc": "AI向けHBMからサーバー用メモリ、データ保存用のSSDまで手がけます。",
+      "listed": true
+    },
+    {
+      "id": "ALAB",
+      "group": "chip",
+      "kind": "company",
+      "name": "Astera Labs",
+      "desc": "AIサーバー内で信号を整える半導体や、メモリの容量を増やすための接続部品を開発します。",
+      "listed": true
+    },
+    {
+      "id": "MRVL",
+      "group": "chip",
+      "kind": "company",
+      "name": "Marvell",
+      "desc": "顧客向けにAIチップを設計。光通信の信号処理にも半導体を供給します。",
+      "listed": true
+    },
+    {
+      "id": "ARM",
+      "group": "chip",
+      "kind": "company",
+      "name": "Arm",
+      "desc": "CPUの設計を他社にライセンスし、さまざまな機器向けのチップ開発を支えます。",
+      "listed": true
+    },
+    {
+      "id": "INTC",
+      "group": "chip",
+      "kind": "company",
+      "name": "Intel",
+      "desc": "サーバー用CPUのXeonを開発し、他社のチップ製造も請け負います。",
+      "listed": true
+    },
+    {
+      "id": "TSM",
+      "group": "chip",
+      "kind": "company",
+      "name": "TSMC",
+      "desc": "顧客が設計したチップを工場で製造。演算チップとメモリを近くに並べる実装技術も提供します。",
+      "listed": true
+    },
+    {
+      "id": "ASML",
+      "group": "chip",
+      "kind": "company",
+      "name": "ASML",
+      "desc": "ウエハーに回路パターンを転写する露光装置を開発。先端工程向けにEUVを提供します。",
+      "listed": true
+    },
+    {
+      "id": "AMAT",
+      "group": "chip",
+      "kind": "company",
+      "name": "Applied Materials",
+      "desc": "ウエハーに薄膜を作ったり、不要な部分を削ったりする装置を製造します。",
+      "listed": true
+    },
+    {
+      "id": "LRCX",
+      "group": "chip",
+      "kind": "company",
+      "name": "Lam Research",
+      "desc": "チップの微細な溝や穴を形成する加工装置を手がけ、メモリの製造も支えます。",
+      "listed": true
+    },
+    {
+      "id": "KLAC",
+      "group": "chip",
+      "kind": "company",
+      "name": "KLA",
+      "desc": "微細な欠陥を検出する検査・計測装置を供給し、工場での不良低減を支えます。",
+      "listed": true
+    },
+    {
+      "id": "SNPS",
+      "group": "chip",
+      "kind": "company",
+      "name": "Synopsys",
+      "desc": "設計段階で回路に問題がないかを調べるツールや、再利用できる回路設計を提供します。",
+      "listed": true
+    },
+    {
+      "id": "CRWV",
+      "group": "infra",
+      "kind": "company",
+      "name": "CoreWeave",
+      "desc": "AI開発者にGPUの計算時間を販売。多数のGPUをまとめて使えるクラウドを運営します。",
+      "listed": true
+    },
+    {
+      "id": "SMCI",
+      "group": "infra",
+      "kind": "company",
+      "name": "Super Micro Computer",
+      "desc": "GPUを組み込んだサーバーから、液冷設備を備えたラックまで設計・販売します。",
+      "listed": true
+    },
+    {
+      "id": "DELL",
+      "group": "infra",
+      "kind": "company",
+      "name": "Dell Technologies",
+      "desc": "AIサーバー、保存装置、ネットワークを組み合わせ、企業の計算環境を構築します。",
+      "listed": true
+    },
+    {
+      "id": "HPE",
+      "group": "infra",
+      "kind": "company",
+      "name": "Hewlett Packard Enterprise",
+      "desc": "企業や研究機関向けにサーバーとスーパーコンピューター、ストレージを提供します。",
+      "listed": true
+    },
+    {
+      "id": "IREN",
+      "group": "infra",
+      "kind": "company",
+      "name": "IREN",
+      "desc": "電力を確保した施設にGPUを導入し、クラウド経由で計算能力を提供します。",
+      "listed": true
+    },
+    {
+      "id": "EQIX",
+      "group": "infra",
+      "kind": "company",
+      "name": "Equinix",
+      "desc": "顧客の機器を預かるデータセンターを運営し、通信網やクラウドへの接続を提供します。",
+      "listed": true
+    },
+    {
+      "id": "ANET",
+      "group": "infra",
+      "kind": "company",
+      "name": "Arista Networks",
+      "desc": "多数のサーバーを束ねる高速スイッチと、通信網を制御するソフトを開発します。",
+      "listed": true
+    },
+    {
+      "id": "CRDO",
+      "group": "infra",
+      "kind": "company",
+      "name": "Credo Technology",
+      "desc": "高速通信で弱まった信号を整える半導体や、信号処理回路を組み込んだケーブルを開発します。",
+      "listed": true
+    },
+    {
+      "id": "COHR",
+      "group": "infra",
+      "kind": "company",
+      "name": "Coherent",
+      "desc": "光信号を送受信する装置や、その光源となるレーザーを製造します。",
+      "listed": true
+    },
+    {
+      "id": "LITE",
+      "group": "infra",
+      "kind": "company",
+      "name": "Lumentum",
+      "desc": "高速光通信の光源や、電気信号を光に変換して送り出すモジュールを供給します。",
+      "listed": true
+    },
+    {
+      "id": "GLW",
+      "group": "infra",
+      "kind": "company",
+      "name": "Corning",
+      "desc": "データセンター内外の情報を光で運ぶファイバーやケーブルを製造します。",
+      "listed": true
+    },
+    {
+      "id": "SNDK",
+      "group": "infra",
+      "kind": "company",
+      "name": "Sandisk",
+      "desc": "NANDフラッシュを使って、電源を落としてもデータを保持するSSDを開発します。",
+      "listed": true
+    },
+    {
+      "id": "WDC",
+      "group": "infra",
+      "kind": "company",
+      "name": "Western Digital",
+      "desc": "膨大なデータの長期保管に使う大容量ハードディスクを製造します。",
+      "listed": true
+    },
+    {
+      "id": "NTAP",
+      "group": "infra",
+      "kind": "company",
+      "name": "NetApp",
+      "desc": "企業が複数の環境でデータを保存・管理し、AIから参照できるようにします。",
+      "listed": true
+    },
+    {
+      "id": "BE",
+      "group": "energy",
+      "kind": "company",
+      "name": "Bloom Energy",
+      "desc": "燃料電池を使い、データセンターの敷地内で電気を作る設備を提供します。",
+      "listed": true
+    },
+    {
+      "id": "VRT",
+      "group": "energy",
+      "kind": "company",
+      "name": "Vertiv",
+      "desc": "電源をバックアップする装置や冷却機器を組み合わせ、サーバーの安定稼働を支えます。",
+      "listed": true
+    },
+    {
+      "id": "CEG",
+      "group": "energy",
+      "kind": "company",
+      "name": "Constellation Energy",
+      "desc": "原子力を中心とする発電設備を運営し、企業と長期の電力供給契約を結びます。",
+      "listed": true
+    },
+    {
+      "id": "VST",
+      "group": "energy",
+      "kind": "company",
+      "name": "Vistra",
+      "desc": "天然ガスや原子力などの発電所を運営し、電力の小売事業も手がけます。",
+      "listed": true
+    },
+    {
+      "id": "GEV",
+      "group": "energy",
+      "kind": "company",
+      "name": "GE Vernova",
+      "desc": "ガスタービンで電気を作る設備から、電気を送る送配電機器まで手がけます。",
+      "listed": true
+    },
+    {
+      "id": "ETN",
+      "group": "energy",
+      "kind": "company",
+      "name": "Eaton",
+      "desc": "施設内で電力を振り分ける機器や、停電時にも電力を供給する無停電電源装置を製造します。",
+      "listed": true
+    },
+    {
+      "id": "PWR",
+      "group": "energy",
+      "kind": "company",
+      "name": "Quanta Services",
+      "desc": "発電所と需要地をつなぐ送電線や変電所の建設・保守を担います。",
+      "listed": true
+    },
+    {
+      "id": "MOD",
+      "group": "energy",
+      "kind": "company",
+      "name": "Modine",
+      "desc": "データセンターから熱を逃がす冷却システムや熱交換器を製造します。",
+      "listed": true
+    },
+    {
+      "id": "CARR",
+      "group": "energy",
+      "kind": "company",
+      "name": "Carrier Global",
+      "desc": "空調機器や冷却システムで建物や設備の温度を管理します。",
+      "listed": true
+    },
+    {
+      "id": "MSFT",
+      "group": "software",
+      "kind": "company",
+      "name": "Microsoft",
+      "desc": "Azureを通じてAIの計算環境を提供し、業務ソフトにも生成AIを組み込みます。",
+      "listed": true
+    },
+    {
+      "id": "AMZN",
+      "group": "software",
+      "kind": "company",
+      "name": "Amazon",
+      "desc": "AWSで計算資源を貸し出し、用途に合わせた独自のAIチップも開発します。",
+      "listed": true
+    },
+    {
+      "id": "GOOGL",
+      "group": "software",
+      "kind": "company",
+      "name": "Alphabet",
+      "desc": "Google Cloudで計算基盤を提供。独自チップのTPUやAIサービスも開発します。",
+      "listed": true
+    },
+    {
+      "id": "META",
+      "group": "software",
+      "kind": "company",
+      "name": "Meta",
+      "desc": "SNSや広告にAIを活用し、自社モデルと計算設備の両方を整備します。",
+      "listed": true
+    },
+    {
+      "id": "ORCL",
+      "group": "software",
+      "kind": "company",
+      "name": "Oracle",
+      "desc": "企業向けデータベースを開発し、OCIでGPUを使うクラウド環境を提供します。",
+      "listed": true
+    },
+    {
+      "id": "NET",
+      "group": "software",
+      "kind": "company",
+      "name": "Cloudflare",
+      "desc": "通信を利用者の近くで処理し、ウェブサービスの応答を速めながら攻撃を防ぎます。",
+      "listed": true
+    },
+    {
+      "id": "CRWD",
+      "group": "software",
+      "kind": "company",
+      "name": "CrowdStrike",
+      "desc": "端末の動作やクラウド上の活動から攻撃の兆候を捉え、対応を支援します。",
+      "listed": true
+    },
+    {
+      "id": "PANW",
+      "group": "software",
+      "kind": "company",
+      "name": "Palo Alto Networks",
+      "desc": "ネットワークの防御とクラウドの保護、攻撃の監視をまとめて提供します。",
+      "listed": true
+    },
+    {
+      "id": "OKTA",
+      "group": "software",
+      "kind": "company",
+      "name": "Okta",
+      "desc": "従業員や顧客の本人確認と、どのサービスにアクセスできるかの管理を担います。",
+      "listed": true
+    },
+    {
+      "id": "PLTR",
+      "group": "software",
+      "kind": "company",
+      "name": "Palantir Technologies",
+      "desc": "企業内に分散したデータをつなぎ、現場の意思決定にAIを組み込む基盤を提供します。",
+      "listed": true
+    },
+    {
+      "id": "NOW",
+      "group": "software",
+      "kind": "company",
+      "name": "ServiceNow",
+      "desc": "社内の依頼や問い合わせへの対応をソフトウェアで管理し、AIで作業を自動化します。",
+      "listed": true
+    },
+    {
+      "id": "SOUN",
+      "group": "software",
+      "kind": "company",
+      "name": "SoundHound AI",
+      "desc": "音声で質問や機器操作ができる対話AIを開発。通信がない場所で動く車載AIにも取り組みます。",
+      "listed": false
+    },
+    {
+      "id": "QCOM",
+      "group": "future",
+      "kind": "company",
+      "name": "Qualcomm",
+      "desc": "車載向けの演算基盤や、AIの推論を処理する半導体を開発します。",
+      "listed": true
+    },
+    {
+      "id": "IONQ",
+      "group": "future",
+      "kind": "company",
+      "name": "IonQ",
+      "desc": "電場に閉じ込めたイオンを利用する量子コンピューターを開発。クラウド経由でも利用できます。",
+      "listed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "NVDA",
+      "to": "dc",
+      "label": "演算基盤",
+      "note": "データセンター向けGPUが学習や推論の計算を並列に処理します。",
+      "url": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/"
+    },
+    {
+      "from": "NVDA",
+      "to": "chip",
+      "label": "GPU設計",
+      "note": "GPUに多数の演算回路を載せ、同じ種類の計算をまとめて進めます。",
+      "url": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/"
+    },
+    {
+      "from": "NVDA",
+      "to": "software",
+      "label": "CUDA",
+      "note": "CUDAの開発環境を通じて、アプリからGPUの計算能力を引き出します。",
+      "url": "https://developer.nvidia.com/ja-jp/cuda/toolkit"
+    },
+    {
+      "from": "NVDA",
+      "to": "security",
+      "label": "脅威検知",
+      "note": "Morpheusは大量のセキュリティデータをGPUで処理し、異常を検出するアプリの開発を支えます。",
+      "url": "https://developer.nvidia.com/morpheus-cybersecurity"
+    },
+    {
+      "from": "NVDA",
+      "to": "auto",
+      "label": "車載演算",
+      "note": "DRIVE AGXは自動運転向けの認識や判断を車内で処理するための開発基盤です。",
+      "url": "https://developer.nvidia.com/drive/agx"
+    },
+    {
+      "from": "NVDA",
+      "to": "net",
+      "label": "高速通信",
+      "note": "Spectrum-Xは、大規模なAI計算に合わせたイーサネット接続を提供します。",
+      "url": "https://docs.nvidia.com/networking/network-operator/latest/spectrum-x/spectrum-x"
+    },
+    {
+      "from": "NVDA",
+      "to": "SOUN",
+      "label": "車載AIで協業",
+      "note": "両社は、通信回線に頼らずNVIDIA DRIVE上で動く車載音声AIを発表しました。",
+      "url": "https://investors.soundhound.com/news-releases/news-release-details/soundhound-offer-chip-voice-ai-nvidia-delivers-vehicle"
+    },
+    {
+      "from": "NVDA",
+      "to": "quantum",
+      "label": "量子計算支援",
+      "note": "CUDA-Qは量子プロセッサーとGPUの連携や、GPUによる量子回路のシミュレーションを支えます。",
+      "url": "https://developer.nvidia.com/cuda-q"
+    },
+    {
+      "from": "dc",
+      "to": "ALAB",
+      "label": "サーバー内接続",
+      "note": "チップが増えると内部の高速接続が課題になります。Astera Labsは信号を整える部品を開発しています。",
+      "url": "https://www.asteralabs.com/wp-content/uploads/2024/03/2402_Astera_Labs-Aries_Smart_DSP_Retimer_Family-Product_Brief.pdf#page=1"
+    },
+    {
+      "from": "dc",
+      "to": "CRWV",
+      "label": "計算資源",
+      "note": "CoreWeaveは多数のGPUをデータセンターで動かし、計算能力をクラウドで提供します。",
+      "url": "https://coreweave.com/platform"
+    },
+    {
+      "from": "dc",
+      "to": "VRT",
+      "label": "設備管理",
+      "note": "ラックの消費電力に合わせ、電力供給と排熱の設備を整えます。"
+    },
+    {
+      "from": "dc",
+      "to": "BE",
+      "label": "構内発電",
+      "note": "データセンターの敷地で燃料電池を使って発電する方式を提供します。",
+      "url": "https://www.bloomenergy.com/industries/data-center-power/"
+    },
+    {
+      "from": "dc",
+      "to": "EQIX",
+      "label": "施設運営",
+      "note": "顧客のサーバーを預かり、施設内でほかの企業や通信事業者と接続します。"
+    },
+    {
+      "from": "dc",
+      "to": "IREN",
+      "label": "電力と計算",
+      "note": "利用できる電力に応じてデータセンターに演算機器を設置し、計算能力を販売します。"
+    },
+    {
+      "from": "dc",
+      "to": "server",
+      "label": "設備の中核",
+      "note": "施設内に複数のAIサーバーを設置し、大きな処理を分担させます。"
+    },
+    {
+      "from": "dc",
+      "to": "net",
+      "label": "施設内通信",
+      "note": "サーバーやラックの間でデータをやり取りするために通信網を設けます。"
+    },
+    {
+      "from": "dc",
+      "to": "power",
+      "label": "電力確保",
+      "note": "計算設備と冷却設備の双方に電力が必要です。受電できる容量が稼働規模を制約します。"
+    },
+    {
+      "from": "dc",
+      "to": "cooling",
+      "label": "排熱",
+      "note": "GPUが高密度に並ぶほど、ラックから逃がすべき熱が集中します。"
+    },
+    {
+      "from": "dc",
+      "to": "cloud",
+      "label": "サービス基盤",
+      "note": "クラウドが貸し出す計算能力は、データセンターで動く実機に支えられています。"
+    },
+    {
+      "from": "dc",
+      "to": "META",
+      "label": "自社運営",
+      "note": "Metaは自社のAIモデルやサービスを支える計算設備を整備しています。"
+    },
+    {
+      "from": "ALAB",
+      "to": "cxl",
+      "label": "メモリ拡張",
+      "note": "LeoはCXLを通じてサーバーにメモリを追加するためのコントローラーです。",
+      "url": "https://www.asteralabs.com/products/leo--smart-memory-controllers/"
+    },
+    {
+      "from": "ALAB",
+      "to": "pci",
+      "label": "信号の補正",
+      "note": "Ariesは基板やケーブルを通る間に弱まったPCIe信号を整えます。",
+      "url": "https://www.asteralabs.com/wp-content/uploads/2024/03/2402_Astera_Labs-Aries_Smart_DSP_Retimer_Family-Product_Brief.pdf#page=1"
+    },
+    {
+      "from": "ALAB",
+      "to": "MU",
+      "label": "相互接続検証",
+      "note": "Astera LabsのLeoとMicronのDDR5メモリを組み合わせた動作検証が公表されています。",
+      "url": "https://www.micron.com/partners/partner-networks/chipset-partners/astera"
+    },
+    {
+      "from": "ALAB",
+      "to": "server",
+      "label": "接続スイッチ",
+      "note": "Astera LabsはNVIDIA MGXを使い、Scorpioスイッチを組み込んだ推論システムを実演しました。",
+      "url": "https://www.asteralabs.com/videos/optimizing-nvidia-mgx-platforms-with-scorpio/"
+    },
+    {
+      "from": "cxl",
+      "to": "MU",
+      "label": "メモリ製品",
+      "note": "MicronはCXLで容量を増やせるメモリモジュールCZ120の評価結果を公開しました。",
+      "url": "https://sg.micron.com/content/dam/micron/global/public/products/white-paper/cxl-memory-expansion-a-close-look-on-actual-platform.pdf#page=4"
+    },
+    {
+      "from": "cxl",
+      "to": "server",
+      "label": "容量拡張",
+      "note": "CPUのメモリ端子に直接挿す方式に加えて、CXL接続で利用できる容量を増やします。",
+      "url": "https://www.asteralabs.com/products/leo--smart-memory-controllers/"
+    },
+    {
+      "from": "pci",
+      "to": "server",
+      "label": "内部通信",
+      "note": "サーバー内のGPUやSSDなどとCPUの間でデータを運びます。",
+      "url": "https://www.asteralabs.com/wp-content/uploads/2024/03/2402_Astera_Labs-Aries_Smart_DSP_Retimer_Family-Product_Brief.pdf#page=1"
+    },
+    {
+      "from": "MU",
+      "to": "hbm",
+      "label": "積層メモリ",
+      "note": "MicronはNVIDIA H200向けにHBM3Eの量産開始を発表しました。",
+      "url": "https://investors.micron.com/news/press-release/2024/Micron-Commences-Volume-Production-of-Industry-Leading-HBM3E-Solution-to-Accelerate-the-Growth-of-AI-02-26-2024/default.aspx"
+    },
+    {
+      "from": "MU",
+      "to": "storage",
+      "label": "SSD",
+      "note": "一時的な作業用メモリに加え、データを保存するSSDも製造します。"
+    },
+    {
+      "from": "chip",
+      "to": "hbm",
+      "label": "広帯域接続",
+      "note": "演算チップの近くにメモリを配置し、短時間に大量のデータを送ります。",
+      "url": "https://www.tsmc.com/english/dedicatedFoundry/technology/cowos"
+    },
+    {
+      "from": "TSM",
+      "to": "hbm",
+      "label": "先端実装",
+      "note": "CoWoSは演算チップと複数のHBMを一つのパッケージにまとめます。",
+      "url": "https://www.tsmc.com/english/dedicatedFoundry/technology/cowos"
+    },
+    {
+      "from": "chip",
+      "to": "fab",
+      "label": "製造工程",
+      "note": "設計された回路をウエハー上に形成し、検査を経てパッケージに仕上げます。"
+    },
+    {
+      "from": "chip",
+      "to": "AMD",
+      "label": "演算チップ",
+      "note": "EPYCはサーバーの汎用計算、InstinctはAIなどの並列計算を担います。"
+    },
+    {
+      "from": "chip",
+      "to": "ARM",
+      "label": "CPU設計",
+      "note": "企業はArmの設計や命令体系を利用して独自のチップを開発できます。"
+    },
+    {
+      "from": "chip",
+      "to": "AVGO",
+      "label": "専用チップ",
+      "note": "顧客の特定の処理に合わせて回路を設計するカスタムASICを開発します。"
+    },
+    {
+      "from": "chip",
+      "to": "MRVL",
+      "label": "専用チップ",
+      "note": "データセンターの計算処理に向けたカスタム半導体を開発します。"
+    },
+    {
+      "from": "chip",
+      "to": "INTC",
+      "label": "CPU",
+      "note": "Xeonはサーバー上のOSやアプリケーションを実行するプロセッサーです。"
+    },
+    {
+      "from": "chip",
+      "to": "SNPS",
+      "label": "設計・検証",
+      "note": "製造する前にソフトウェア上で設計を検証し、不具合を探します。"
+    },
+    {
+      "from": "chip",
+      "to": "AMZN",
+      "label": "自社開発",
+      "note": "AWSで実行するAI処理に合わせ、独自の半導体を開発しています。"
+    },
+    {
+      "from": "chip",
+      "to": "GOOGL",
+      "label": "TPU",
+      "note": "GoogleのTPUはAIに必要な計算に特化したプロセッサーです。"
+    },
+    {
+      "from": "fab",
+      "to": "TSM",
+      "label": "製造受託",
+      "note": "設計を専門とする企業などから、チップの製造と実装を受託します。"
+    },
+    {
+      "from": "fab",
+      "to": "ASML",
+      "label": "露光",
+      "note": "ウエハーに感光材料を塗り、装置で回路のパターンを転写します。"
+    },
+    {
+      "from": "fab",
+      "to": "AMAT",
+      "label": "成膜",
+      "note": "チップ内部の層を作るために、薄い膜を形成する装置を製造します。"
+    },
+    {
+      "from": "fab",
+      "to": "LRCX",
+      "label": "エッチング",
+      "note": "化学反応などを使って薄膜の一部を取り除き、細かな構造を作ります。"
+    },
+    {
+      "from": "fab",
+      "to": "KLAC",
+      "label": "欠陥検査",
+      "note": "工程中の異常を特定し、良品の割合を高めるために検査機器を使います。"
+    },
+    {
+      "from": "fab",
+      "to": "INTC",
+      "label": "製造受託",
+      "note": "自社の製品に加え、ほかの企業が設計したチップの製造にも取り組みます。"
+    },
+    {
+      "from": "server",
+      "to": "SMCI",
+      "label": "ラック構築",
+      "note": "GPUを搭載したサーバーを、電源や冷却設備とともにラックに組み込みます。"
+    },
+    {
+      "from": "server",
+      "to": "DELL",
+      "label": "システム構築",
+      "note": "顧客が使う演算機器とネットワーク、保存装置をまとめて構築します。"
+    },
+    {
+      "from": "server",
+      "to": "HPE",
+      "label": "高性能計算",
+      "note": "企業や研究機関に向けて計算サーバーやスーパーコンピューターを提供します。"
+    },
+    {
+      "from": "server",
+      "to": "AMD",
+      "label": "CPU・GPU",
+      "note": "サーバー向けにCPUとAI計算用のアクセラレーターを供給します。"
+    },
+    {
+      "from": "server",
+      "to": "storage",
+      "label": "読み書き",
+      "note": "学習用データを読み込み、計算で得られたモデルや途中経過を保存します。"
+    },
+    {
+      "from": "server",
+      "to": "cooling",
+      "label": "放熱",
+      "note": "動作中のチップに熱がこもらないよう、空気や液体で熱を運びます。"
+    },
+    {
+      "from": "storage",
+      "to": "DELL",
+      "label": "保存装置",
+      "note": "企業がAI処理に使うデータを蓄積する装置も提供します。"
+    },
+    {
+      "from": "storage",
+      "to": "NTAP",
+      "label": "データ管理",
+      "note": "複数の環境に置かれたデータを一元管理し、必要な情報を取り出しやすくします。"
+    },
+    {
+      "from": "storage",
+      "to": "SNDK",
+      "label": "フラッシュ",
+      "note": "NANDフラッシュを組み込んだSSDで、電源を切ってもデータを保ちます。"
+    },
+    {
+      "from": "storage",
+      "to": "WDC",
+      "label": "大容量HDD",
+      "note": "大量のデータを長期に保管するために、磁気ディスクを使った装置を製造します。"
+    },
+    {
+      "from": "net",
+      "to": "ANET",
+      "label": "スイッチ",
+      "note": "多数の通信を適切なサーバーへ振り分ける装置と制御ソフトを作ります。"
+    },
+    {
+      "from": "net",
+      "to": "AVGO",
+      "label": "スイッチ半導体",
+      "note": "ネットワーク機器の内部でデータの行き先を選び、高速に転送するチップを開発します。"
+    },
+    {
+      "from": "net",
+      "to": "CRDO",
+      "label": "銅線接続",
+      "note": "通信回路を組み込んだ銅線ケーブルで、近い距離の機器同士を高速につなぎます。"
+    },
+    {
+      "from": "net",
+      "to": "optics",
+      "label": "光伝送",
+      "note": "データを光信号に変えて、ラック間や施設間に設置したファイバーへ送ります。"
+    },
+    {
+      "from": "net",
+      "to": "NET",
+      "label": "分散処理",
+      "note": "通信を利用者に近い場所で処理し、応答にかかる時間を短くします。"
+    },
+    {
+      "from": "net",
+      "to": "EQIX",
+      "label": "相互接続",
+      "note": "施設内で通信事業者や企業のネットワーク同士を結びます。"
+    },
+    {
+      "from": "optics",
+      "to": "COHR",
+      "label": "光トランシーバー",
+      "note": "光と電気の信号を相互に変換する送受信モジュールを製造します。",
+      "url": "https://www.coherent.com/datacenter-and-communications/optical-transceivers/datacom-optical-transceivers.html"
+    },
+    {
+      "from": "optics",
+      "to": "LITE",
+      "label": "光源",
+      "note": "光通信モジュールの光源となるレーザーや送受信用の部品を供給します。"
+    },
+    {
+      "from": "optics",
+      "to": "MRVL",
+      "label": "信号処理",
+      "note": "光通信の送受信で信号の乱れを補正するデジタル処理用の半導体を開発します。"
+    },
+    {
+      "from": "optics",
+      "to": "GLW",
+      "label": "光ファイバー",
+      "note": "細いガラスの中を光が伝わる仕組みで、離れた機器をつなぎます。"
+    },
+    {
+      "from": "optics",
+      "to": "CRDO",
+      "label": "光通信向けDSP",
+      "note": "光通信モジュールの中で信号を処理する半導体も手がけます。"
+    },
+    {
+      "from": "power",
+      "to": "BE",
+      "label": "燃料電池",
+      "note": "燃料と空気の電気化学反応を利用し、電気を使う場所で発電します。",
+      "url": "https://www.bloomenergy.com/industries/data-center-power/"
+    },
+    {
+      "from": "power",
+      "to": "CEG",
+      "label": "原子力発電",
+      "note": "原子力を中心とする発電設備から、企業などに電力を供給します。"
+    },
+    {
+      "from": "power",
+      "to": "VST",
+      "label": "発電・小売",
+      "note": "天然ガスや原子力など複数の電源を運営し、電力を販売します。"
+    },
+    {
+      "from": "power",
+      "to": "GEV",
+      "label": "発電機器",
+      "note": "ガスタービンや送配電機器を供給し、電力を作って届ける設備を支えます。"
+    },
+    {
+      "from": "power",
+      "to": "ETN",
+      "label": "受配電",
+      "note": "施設が受け取った電気を各設備に配り、停電時には予備の電力で支えます。"
+    },
+    {
+      "from": "power",
+      "to": "PWR",
+      "label": "送電網",
+      "note": "送電線や変電所を整備し、大量の電力を必要とする施設に電気を届けます。"
+    },
+    {
+      "from": "power",
+      "to": "VRT",
+      "label": "無停電電源",
+      "note": "電力供給が不安定なときにも、サーバーを止めないための電源設備を提供します。"
+    },
+    {
+      "from": "cooling",
+      "to": "VRT",
+      "label": "液冷・空冷",
+      "note": "サーバーの熱を空気や液体に移し、施設の外へ運ぶ仕組みを作ります。"
+    },
+    {
+      "from": "cooling",
+      "to": "MOD",
+      "label": "熱交換器",
+      "note": "熱交換器で機器から受け取った熱を別の流体に移して排出します。"
+    },
+    {
+      "from": "cooling",
+      "to": "CARR",
+      "label": "温度管理",
+      "note": "空調設備や冷却機器で室温や冷却水の温度を調整します。"
+    },
+    {
+      "from": "cooling",
+      "to": "SMCI",
+      "label": "液冷サーバー",
+      "note": "消費電力の大きい演算機器に合わせ、液体で高温部分を冷やすサーバーを提供します。"
+    },
+    {
+      "from": "BE",
+      "to": "ORCL",
+      "label": "電源で協業",
+      "note": "Bloom EnergyとOracleは、AI基盤に必要な電力を現地発電で確保する提携の拡大を発表しました。",
+      "url": "https://www.bloomenergy.com/news/bloom-energy-and-oracle-expand-strategic-partnership-to-deploy-up-to-2-8-gw-to-accelerate-ai-infrastructure-build-out/"
+    },
+    {
+      "from": "CEG",
+      "to": "MSFT",
+      "label": "電力購入契約",
+      "note": "Constellationは原子力発電所の再稼働計画を支えるMicrosoftとの長期契約を発表しました。",
+      "url": "https://investors.constellationenergy.com/news-releases/news-release-details/constellation-launch-crane-clean-energy-center-restoring-jobs"
+    },
+    {
+      "from": "VST",
+      "to": "META",
+      "label": "電力購入契約",
+      "note": "VistraとMetaは、原子力発電所の運転継続や出力増強を支える長期契約を発表しました。",
+      "url": "https://investor.vistracorp.com/news-events/news-releases/detail/103/vistra-and-meta-announce-agreements-to-support-nuclear-plants-in-pjm-and-add-new-nuclear-generation-to-the-grid"
+    },
+    {
+      "from": "VRT",
+      "to": "DELL",
+      "label": "設備の連携",
+      "note": "Dellの演算機器とVertivの電源・冷却技術を組み合わせ、稼働を検証した基盤を提供します。",
+      "url": "https://www.vertiv.com/en-emea/about/news-and-events/events/2026/vertiv-at-the-dell-technologies-forum-emea-2026/"
+    },
+    {
+      "from": "cloud",
+      "to": "CRWV",
+      "label": "GPUクラウド",
+      "note": "利用企業は自社でサーバーをそろえずに、多数のGPUを借りてAIを学習させられます。",
+      "url": "https://coreweave.com/platform"
+    },
+    {
+      "from": "cloud",
+      "to": "IREN",
+      "label": "AIクラウド",
+      "note": "データセンターのGPUを、外部の顧客が利用できる計算サービスにしています。"
+    },
+    {
+      "from": "cloud",
+      "to": "MSFT",
+      "label": "Azure",
+      "note": "Azureで企業のデータ処理やAIモデルの実行に使う計算基盤を提供します。"
+    },
+    {
+      "from": "cloud",
+      "to": "AMZN",
+      "label": "AWS",
+      "note": "AWSはネット経由で計算機や保存領域を必要な分だけ提供します。"
+    },
+    {
+      "from": "cloud",
+      "to": "GOOGL",
+      "label": "Google",
+      "note": "Google CloudではAI開発向けの計算資源やデータ分析機能を利用できます。"
+    },
+    {
+      "from": "cloud",
+      "to": "ORCL",
+      "label": "OCI",
+      "note": "Oracle Cloud Infrastructureで、GPUを組み合わせた計算環境を提供します。"
+    },
+    {
+      "from": "cloud",
+      "to": "security",
+      "label": "環境の保護",
+      "note": "遠隔で利用するデータと計算資源を守るには、接続元の確認と権限の管理が必要です。"
+    },
+    {
+      "from": "cloud",
+      "to": "software",
+      "label": "開発・実行",
+      "note": "AIサービスの開発者はクラウド上でモデルの学習や推論を実行できます。"
+    },
+    {
+      "from": "cloud",
+      "to": "quantum",
+      "label": "遠隔利用",
+      "note": "量子計算機を自社に設置せず、クラウドを通じて処理を依頼できます。",
+      "url": "https://aws.amazon.com/braket/quantum-computers/ionq/"
+    },
+    {
+      "from": "quantum",
+      "to": "IONQ",
+      "label": "イオン方式",
+      "note": "IonQは電場で閉じ込めたイオンを量子ビットとして利用します。",
+      "url": "https://aws.amazon.com/braket/quantum-computers/ionq/"
+    },
+    {
+      "from": "AMZN",
+      "to": "IONQ",
+      "label": "クラウド経由",
+      "note": "AWSのAmazon BraketからIonQの量子計算機を利用できます。",
+      "url": "https://aws.amazon.com/braket/quantum-computers/ionq/"
+    },
+    {
+      "from": "software",
+      "to": "MSFT",
+      "label": "業務への導入",
+      "note": "AI機能を業務用ソフトに組み込み、文書作成などの日常業務を支援します。"
+    },
+    {
+      "from": "software",
+      "to": "GOOGL",
+      "label": "AIサービス",
+      "note": "GoogleはAIを自社サービスに組み込み、開発者向けにも提供します。"
+    },
+    {
+      "from": "software",
+      "to": "META",
+      "label": "モデル開発",
+      "note": "Metaは自社のAIモデルを開発し、SNSや広告に活用しています。"
+    },
+    {
+      "from": "software",
+      "to": "PLTR",
+      "label": "業務データ",
+      "note": "企業のデータを現場の作業と結び付け、業務判断にAIを使えるよう支援します。"
+    },
+    {
+      "from": "software",
+      "to": "NOW",
+      "label": "業務自動化",
+      "note": "社内の問い合わせ対応など、手順が決まった業務にAIを組み込みます。"
+    },
+    {
+      "from": "PLTR",
+      "to": "MSFT",
+      "label": "Azure連携",
+      "note": "両社はPalantirの基盤をAzure上で展開するために協力しています。",
+      "url": "https://www.palantir.com/partnerships/microsoft"
+    },
+    {
+      "from": "software",
+      "to": "voice",
+      "label": "音声対話",
+      "note": "発話の認識と回答の生成を組み合わせ、声で操作できる仕組みを作ります。",
+      "url": "https://investors.soundhound.com/news-releases/news-release-details/soundhound-offer-chip-voice-ai-nvidia-delivers-vehicle"
+    },
+    {
+      "from": "voice",
+      "to": "SOUN",
+      "label": "音声認識",
+      "note": "SoundHoundの対話AIは音声での質問を処理し、利用者に回答を返します。",
+      "url": "https://investors.soundhound.com/news-releases/news-release-details/soundhound-offer-chip-voice-ai-nvidia-delivers-vehicle"
+    },
+    {
+      "from": "voice",
+      "to": "drive",
+      "label": "車内対話",
+      "note": "車内の演算基盤で音声を処理すると、通信回線がなくても回答できる機能を実装できます。",
+      "url": "https://investors.soundhound.com/news-releases/news-release-details/soundhound-offer-chip-voice-ai-nvidia-delivers-vehicle"
+    },
+    {
+      "from": "drive",
+      "to": "SOUN",
+      "label": "車載基盤の利用",
+      "note": "SoundHoundはNVIDIA DRIVE上で動く車載音声アシスタントを発表しました。",
+      "url": "https://investors.soundhound.com/news-releases/news-release-details/soundhound-offer-chip-voice-ai-nvidia-delivers-vehicle"
+    },
+    {
+      "from": "auto",
+      "to": "drive",
+      "label": "自動運転の開発",
+      "note": "DRIVE AGXは車両の周囲を認識する機能などを開発するための基盤です。",
+      "url": "https://developer.nvidia.com/drive/agx"
+    },
+    {
+      "from": "auto",
+      "to": "QCOM",
+      "label": "運転支援",
+      "note": "Snapdragon Rideは車載センサーの情報を使う運転支援機能の開発を支えます。",
+      "url": "https://www.qualcomm.com/automotive/solutions/snapdragon-digital-chassis"
+    },
+    {
+      "from": "security",
+      "to": "NET",
+      "label": "通信の保護",
+      "note": "ウェブサイトに届く通信を調べ、攻撃を受けた際の負荷を抑えます。"
+    },
+    {
+      "from": "security",
+      "to": "CRWD",
+      "label": "端末防御",
+      "note": "端末やクラウドでの不審な挙動を監視し、攻撃の早期発見につなげます。"
+    },
+    {
+      "from": "security",
+      "to": "PANW",
+      "label": "統合防御",
+      "note": "社内ネットワークとクラウドのセキュリティ運用を一体化します。"
+    },
+    {
+      "from": "security",
+      "to": "OKTA",
+      "label": "アクセス管理",
+      "note": "サービスに接続する人の身元を確かめ、認められた機能だけを使えるようにします。"
+    }
+  ]
+}
