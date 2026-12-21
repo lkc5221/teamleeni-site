@@ -79,7 +79,7 @@ window.Studio=(()=>{
    by('mic').lastElementChild.textContent=hands?'マイクをオフ':'マイクをオン';
    by('mic').ariaPressed=String(hands);
    by('info').textContent=stale?'更新が必要です':hearing?(lang==='ko-KR'?'듣고 있어요':'聞き取り中…'):extras?'リニがお話し中':phase==='loading'?'音声を準備中…':phase==='playing'?nice(mode)+'を読み上げ中':phase==='paused'?'一時停止中':phase==='ended'?'読み上げ終了':!script?'原文を確認中…':!script.paragraphs.length?'見出しと紹介文のみ':(mode==='full'?'全文':src?.file?'要約':'要約（本文抜粋）')+'を聞く';
-   by('studio').querySelectorAll('.rn-center button,#rn-position,.rn-scriptBtn').forEach(el=>el.disabled=stale||!script&&phase!=='loading'&&el.className!=='rn-play');
+   by('studio').querySelectorAll('.rn-center button,#rn-position,.rn-scriptBtn').forEach(el=>el.disabled=stale||!script&&el.className!=='rn-play');
    audioState()
  }
  function face(x){
@@ -129,7 +129,7 @@ window.Studio=(()=>{
    if(err==='voice'){micOff();by('text').hidden=false;by('studio').querySelector('[data-rn=script]').ariaExpanded='true'}
  }
  function finish(){
-   phase='ended';tick(src.duration,0);offer=!!(next||clip);showChoices();paint();
+   phase='ended';oldSec=-1;tick(src.duration,0);offer=!!(next||clip);showChoices();paint();
    if(!offer)return;
    const question=next?'次は、'+next.title+'。お読みしましょうか。'+(clip?'動画なら、'+clip.title.split('｜')[0]+'もあります。':''):'関連動画、'+clip.title+'を見ますか。';
    const demo=story.id==='wp-6825'&&next?.id==='wp-5566'&&clip?.id==='media-2';
@@ -288,7 +288,10 @@ window.Studio=(()=>{
      scrub=scrub||phase==='playing'||phase==='loading';jumpTo(+e.target.value)
    };
    function jumpTo(t){pause();phase='paused';offer=false;showChoices();prevCaption=-1;tick(t,0);paint()}
-   by('position').onchange=()=>{if(scrub){scrub=false;start(pos)}};
+   by('position').onchange=()=>{if(scrub&&src){
+       scrub=false;
+       if(pos>=src.duration-.12)finish();else start(pos)
+     }};
    by('ask').onsubmit=e=>{e.preventDefault();const input=e.currentTarget.querySelector('input');if(input.value.trim()){let q=input.value.trim();input.value='';endListen();command(q)}};
    by('studio').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rn)act(b.dataset.rn);if(b.dataset.line!==undefined)start(src.times[+b.dataset.line])};
    RiniFeed.read(v).then(data=>{
