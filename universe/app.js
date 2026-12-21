@@ -1,5 +1,6 @@
 'use strict';
 const paths={
+split:'M3 4h18v16H3ZM12 4v16',nodes:'M6 6h.1M18 6h.1M12 18h.1M8 6h8M7 8l4 8M17 8l-4 8M8.5 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M20.5 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M14.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
 signal:'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
 mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0Zm-4 6v1a7 7 0 0 0 14 0v-1m-7 8v3M8 22h8',
 rewind:'M8 1 5 5l4 2M5 5A9.5 9.5 0 1 1 2.7 14',advance:'m16 1 3 4-4 2m4-2a9.5 9.5 0 1 0 2.3 9',
@@ -202,13 +203,16 @@ function mySpace(){
  (a.length?'<div class="grid">'+a.map(k=>card(ids[k])).join('')+'</div>':empty(personal==='saved'?'気になる記事や動画に、しおりを付けてみましょう。':'記録はまだありません。'))+'</section>'
 }
 function toggleSave(k){
+ if(!ids[k])return;
  let on=user.saved.includes(k);user.saved=on?user.saved.filter(x=>x!==k):[k,...user.saved];save();
  $$('[data-save="'+k+'"]').forEach(b=>b.outerHTML=saveBtn(ids[k]));
  if(state.page==='space')mySpace();
  if(dialog.open){const x=$('#saveText');if(x)x.textContent=on?'保存を解除しました':'マイスペースに保存しました'}else notify(on?'保存を解除しました':'マイスペースに保存しました')
 }
 function bar(title,extra=''){return '<div class="bar">'+(modalStack.length?btn('prev','previous','詳細に戻る'):'')+'<h3>'+title+'</h3>'+extra+btn('close','dismiss','閉じる')+'</div>'}
-function show(html){
+function show(html,reading=false){
+ KReader.leave();
+ dialog.classList.toggle('knowledge',reading);
  Studio.reset();
  const oldPlayer=sheet.querySelector('audio,video');
  if(oldPlayer){oldPlayer.onpause=oldPlayer.onerror=null;oldPlayer.pause()}
@@ -243,8 +247,8 @@ function detail(k,back=false){
  const heading=v.type==='lesson'?'レッスンを読む':v.type==='video'?'YouTubeで見る':'記事を読む';
  let mainLink=raw?links.find(x=>x.name==='SECTORON')?.url:v.url;
  const studio=Studio.html(v);
- show(bar(badge(v)+(studio?'<time class="rn-date">'+displayDate(v.date)+'</time>':''),saveBtn(v)+btn('copy','share','リンクをコピー'))+
- studio+'<div class="pad"><small id="saveText" aria-live="polite"></small>'+(studio?'':'<p class="eyedate">'+displayDate(v.date)+'</p><h2>'+safe(v.title)+'</h2><p>'+safe(v.desc)+'</p>')+
+ const foot='<div class="pad">'+(studio?'':'<p>'+safe(v.desc)+'</p>')+
+ (KExtract.yt(v.url)?KReader.player(v.url,v.title):'')+
  mediaBlock(raw?v.url:v.clip||v.audio,k)+
  '<div class="tags mainLinks">'+(mainLink?ext(mainLink,heading,'primary'):'')+'<button class="tag '+(done?'done':'')+'" id="done" data-action="done">'+svg('check',17)+(done?'完了済み':'完了にする')+'</button></div>'+
  (next?'<button class="nextLesson" data-item="'+next+'">次のレッスン　'+safe(ids[next].title.split('｜')[0])+svg('next',16)+'</button>':'')+
@@ -252,9 +256,10 @@ function detail(k,back=false){
  '<div id="quiz">'+quiz(v)+'</div>'+
  '<h3>このテーマを探る</h3><div class="tags">'+v.topics.map(t=>'<button class="tag" data-explore="'+t+'">'+svg('map',16)+topics[t]+'</button>').join('')+
  '<button class="tag" data-time="'+key+'">'+svg('timeline',16)+'時系列</button>'+ext(atlasURL(key),'ATLASで企業を探す')+'</div>'+
- (related.length?'<h3>関連コンテンツ</h3><div class="list">'+related.map(x=>card(ids[x],true)).join('')+'</div>':'')+'</div>');
- Studio.open(v);
- let media=sheet.querySelector('audio,video');
+ (related.length?'<h3>関連コンテンツ</h3><div class="list">'+related.map(x=>card(ids[x],true)).join('')+'</div>':'')+'</div>';
+ show(KReader.wrap(v,studio,foot),true);
+ Studio.open(v);KReader.mount(v,back);
+ let media=sheet.querySelector('.player audio,.player video');
  if(media){
  media.onplay=()=>{Studio.pauseMedia();music.pause();sheet.querySelector('.startVideo')?.remove();reflectAudio()};
  media.onpause=audioState;media.onended=audioState;media.onerror=()=>{$('.error').hidden=false;$('.startVideo')?.remove();audioState()}
@@ -270,7 +275,7 @@ function search(){
  q.oninput();q.focus()
 }
 function help(){
- show(bar('UNIVERSE の歩き方')+'<div class="pad"><h2>気になる惑星から始めよう</h2><p>惑星を選ぶと、テーマと関連コンテンツが開きます。中央の太陽は全件のライブラリです。ドラッグで回転、ピンチまたはホイールでズーム。2Dではドラッグで移動できます。</p><h3>初めての方へ</h3><p>「半導体」から「HBM」を選び、動画や図解を開いてみましょう。しおりと完了の記録はこのブラウザに残ります。</p><div class="tags"><button class="primary" data-explore="hbm">HBMを探す</button><button class="tag" data-nav="academy">アカデミー</button></div><h3>リニと聞く</h3><p>上部の LIVE から収録版へ。記事を開いたら「要約」か「全文」を選んで再生します。標準の長さはマイスペースから変更できます。音声操作を使うと、再生前と読み終えた時に声で答えられます。質問は記事中の言葉で探せます。</p><h3>SECTORON 公式チャンネル</h3><div class="tags">'+social.map(x=>ext(x.url,x.name)).join('')+'</div><div class="tags">'+ext('https://sectoron.net/','SECTORON')+ext('https://teamleeni.com/atlas/','ATLAS')+ext('https://pocket.sectoron.net/','Pocket')+'</div><hr><p class="foot">公開記事を起動時と表示中約5分ごとに確認します。教育コースは編集部が選定します。掲載日は記事・メディアの公開日を基準とし、SNSの投稿日と異なる場合があります。動画・音声は再生時に読み込みます。<br>音楽　Orbit in Amber · SECTORON UNIVERSE</p></div>')
+ show(bar('UNIVERSE の歩き方')+'<div class="pad"><h2>気になる惑星から始めよう</h2><p>記事を開くと関連マップに切り替わります。点にカーソルを重ねるかタップして、関係と内容を確認できます。左右の境界線をドラッグして幅を変更、ダブルクリックで元に戻せます。スマートフォンは「関連マップ」と「本文」を切り替えます。</p><p>惑星を選ぶと、テーマと関連コンテンツが開きます。中央の太陽は全件のライブラリです。ドラッグで回転、ピンチまたはホイールでズーム。2Dではドラッグで移動できます。</p><h3>初めての方へ</h3><p>「半導体」から「HBM」を選び、動画や図解を開いてみましょう。しおりと完了の記録はこのブラウザに残ります。</p><div class="tags"><button class="primary" data-explore="hbm">HBMを探す</button><button class="tag" data-nav="academy">アカデミー</button></div><h3>リニと聞く</h3><p>上部の LIVE から収録版へ。記事を開いたら「要約」か「全文」を選んで再生します。標準の長さはマイスペースから変更できます。音声操作を使うと、再生前と読み終えた時に声で答えられます。質問は記事中の言葉で探せます。</p><h3>SECTORON 公式チャンネル</h3><div class="tags">'+social.map(x=>ext(x.url,x.name)).join('')+'</div><div class="tags">'+ext('https://sectoron.net/','SECTORON')+ext('https://teamleeni.com/atlas/','ATLAS')+ext('https://pocket.sectoron.net/','Pocket')+'</div><hr><p class="foot">公開記事を起動時と表示中約5分ごとに確認します。教育コースは編集部が選定します。掲載日は記事・メディアの公開日を基準とし、SNSの投稿日と異なる場合があります。動画・音声は再生時に読み込みます。<br>音楽　Orbit in Amber · SECTORON UNIVERSE</p></div>')
 }
 function reflectAudio(){
  const b=$('#sound');let on=!music.paused;
@@ -278,8 +283,8 @@ function reflectAudio(){
 }
 music.volume=.34;
 function audioState(){
- const playing=sheet.querySelector('audio,video');
- if(Studio.busy||!user.music||document.hidden||playing&&!playing.paused||navigator.connection?.saveData&&!unlocked)music.pause();
+ const playing=$$('#sheet audio,#sheet video').find(m=>!m.paused);
+ if(Studio.busy||sheet.querySelector('.km-movie iframe')||!user.music||document.hidden||playing&&!playing.paused||navigator.connection?.saveData&&!unlocked)music.pause();
  else if(unlocked||music.readyState)music.play().then(reflectAudio).catch(reflectAudio);
  reflectAudio()
 }
@@ -296,7 +301,7 @@ $('#sound').onclick=()=>{
  if(user.music&&playing&&!playing.paused)playing.pause();
  save();audioState()
 };
-dialog.addEventListener('close',()=>{if(dialog.open)return;Studio.reset();if(activeDetail&&state.page==='space'){let y=pages.scrollTop;mySpace();pages.scrollTop=y}activeDetail='';modalStack=[];sheet.replaceChildren();if(state.id){state.id='';history.replaceState(null,'',linkState(state))}audioState();orbit.paint()});
+dialog.addEventListener('close',()=>{if(dialog.open)return;KReader.leave(true);Studio.reset();if(activeDetail&&state.page==='space'){let y=pages.scrollTop;mySpace();pages.scrollTop=y}activeDetail='';modalStack=[];sheet.replaceChildren();if(state.id){state.id='';history.replaceState(null,'',linkState(state))}audioState();orbit.paint()});
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 function refreshProgress(){
  if(state.page==='space')mySpace();
@@ -312,7 +317,7 @@ const actions={
  clear:()=>go({...initial,page:state.page}),sort:()=>{reverse=!reverse;library()},
  more:()=>{libraryPage+=24;listPosts()},previous:()=>detail(modalStack.pop(),true),
  showResults:()=>go({...initial,page:'library',q:$('#q').value}),
- start:()=>sheet.querySelector('video').play().catch(()=>{$('.error').hidden=false;$('.startVideo')?.remove()}),
+ start:()=>sheet.querySelector('.player video').play().catch(()=>{$('.error').hidden=false;$('.startVideo')?.remove()}),
  done:()=>{
  const id=activeDetail,was=user.done.includes(id);
  user.done=was?user.done.filter(x=>x!==id):[id,...user.done];save();
@@ -350,7 +355,7 @@ function mergeLive(feed,label){
  items=feed;ids=Object.fromEntries(items.map(v=>[v.id,v]));
  courses.forEach((c,i)=>c.ids=originalCourses[i].filter(id=>ids[id]));
  modalStack=modalStack.filter(id=>ids[id]);
- Studio.update(label);
+ Studio.update(label);KReader.sync();
  if(!ready||!changed)return;
  if(state.page==='map'){
    if(!state.sector){const caption=$('#mapTitle .caption');if(caption)caption.innerHTML='8 分野 <em></em> '+items.length+' コンテンツ'}
@@ -368,11 +373,14 @@ function mergeLive(feed,label){
 async function init(){
  $('nav').innerHTML=Object.entries(nav).map(([k,t])=>'<button data-nav="'+k+'">'+svg(k,20)+'<span>'+t+'</span></button>').join('');
  $$('[data-ico]').forEach(b=>b.innerHTML=svg(b.dataset.ico,21));reflectAudio();
- let r=await fetch('library.json');if(!r.ok)throw Error('library');({items,social}=await r.json());ids=Object.fromEntries(items.map(v=>[v.id,v]));
+ KReader.setup();
+ const [r,extra]=await Promise.all([fetch('library.json'),KLinks.load()]);if(!r.ok)throw Error('library');({items,social}=await r.json());
+ items=items.concat(extra.filter(Boolean)).sort((a,b)=>b.date.localeCompare(a.date));
+ ids=Object.fromEntries(items.map(v=>[v.id,v]));
  state=readState();
  $('#search').onclick=search;$('#help').onclick=help;$('#home').onclick=()=>page('map');
  $('#tune .tuneIcon').innerHTML=svg('signal',18);
- $('#tune').onclick=()=>detail(ids['wp-6825']?'wp-6825':Studio.latest()?.id);
+ $('#tune').onclick=()=>{KReader.live();detail(ids['wp-6825']?'wp-6825':Studio.latest()?.id)};
  RiniFeed.seed(RiniLibrary);
  daily();orbit.mode(false);
  RiniFeed.start(items,mergeLive).catch(()=>Studio.update('更新待ち · 収録版'));

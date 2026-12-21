@@ -2,8 +2,8 @@
 (function (w) {
 'use strict';
 const baseURL = 'https://sectoron.net/wp-json/wp/v2/posts';
-const cacheKey = 'sectoron.rini.catalogue.2';
-const fields = 'id,status,link,title,excerpt,date,modified,class_list';
+const cacheKey = 'sectoron.rini.catalogue.3';
+const fields = 'id,status,link,title,excerpt,date,modified,class_list,tags,categories,yoast_head_json.og_image';
 const known = new Map(), withdrawn = new Set(), supplied = new Map(), texts = new Map(), inflight = new Map();
 let catalogue = [], fn = null, nextTimer, syncing, synced = 0, running = false;
 const clean = s=>String(s||'').replace(/[\u200b\uFEFF]/g,'').replace(/\s+/g,' ').trim();
@@ -123,7 +123,7 @@ function classify(s){
   for(const [re,t] of [
     [/教育|EDUCATION|LESSON|投資の基礎|図解AI|学び直し/,'lesson'],
     [/BRIEFING|ブリーフィング|朝の米国株/,'brief'],
-    [/企業分析|COMPANY-ANALYSIS|CORPORATE-ANALYSIS/,'company'],
+    [/企業分析|COMPANY-ANALYSIS|CORPORATE-ANALYSIS|STOCK-ANALYSIS/,'company'],
     [/レポート|SECTORON-REPORT|CATEGORY-REPORT/,'report'],
     [/コラム|COLUMN/,'column'],
     [/経済指標|ECONOMIC|CATEGORY-ECONOMY/,'economy'],
@@ -144,7 +144,7 @@ function article(p){
   const type=classify((tags+' '+title).normalize('NFKC').toUpperCase());
   const topics=matchers.filter(([,regex])=>regex.test(text)).map(([key])=>key).slice(0,4);
   if(!topics.length)topics.push(/半導体|SEMICONDUCTOR/.test(text)?'fab':type==='earnings'||type==='company'?'invest':'markets');
-  return {id:'wp-'+p.id,title,url:p.link,desc,date:p.date.slice(0,10),published:p.date,modified:version(p.modified),type,topics};
+  return {id:'wp-'+p.id,title,url:p.link,desc,date:p.date.slice(0,10),published:p.date,modified:version(p.modified),type,topics,...(w.KExtract?{taxonomy:KExtract.meta(p)}:{})};
 }
 const interval=5*60*1000, day=86400000;
 let audited=0, freshest=[];
@@ -283,7 +283,7 @@ function seed(rows){
   }
 }
 async function fetchText(v){
-  const id=v.id.slice(3), params={_fields:'id,status,title,link,date,modified,content,excerpt,class_list'};
+  const id=v.id.slice(3), params={_fields:fields+',content'};
   const slug=permitted(v.url)?new URL(v.url).pathname.split('/').filter(Boolean).pop():'';
   let post;
   try{
@@ -299,7 +299,12 @@ async function fetchText(v){
     if(!publicPost(post))throw error('gone');
     if(withdrawn.has(v.id))throw error('gone');
     const saved=supplied.get(v.id);
-    const value=saved&&saved.modified===version(post.modified)?saved:extract(post);
+    let script=saved&&saved.modified===version(post.modified)?saved:null;
+    if(!script)try{script=extract(post)}catch(e){
+      if(e.code!=='empty')throw e;
+      script={paragraphs:[],summary:[strip(post.title),strip(post.excerpt)].filter(Boolean),modified:version(post.modified)}
+    }
+    const value={...script,post};
     texts.set(v.id,{time:Date.now(),value});
     if(texts.size>10)texts.delete(texts.keys().next().value);
     const previous=known.get(v.id),wasGone=withdrawn.has(v.id);
@@ -331,5 +336,19 @@ async function resolve(id){
  if('wp-'+post?.id!==id||apply(post)!==id)return false;
  persist();emit(!!synced);return true
 }
-w.RiniFeed={start,refresh,read,extract,seed,resolve};
+// Search public posts only. Hydrate extra cards in batches without duplicating catalogue entries.
+async function related(params,content=false){
+  const found=await request('',{per_page:8,...params,status:'publish',_fields:fields+(content?',content':'')});
+  return Array.isArray(found)?found.filter(publicPost):[]
+}
+function include(rows){
+  let changed=false;
+  for(const p of rows){
+    const key='wp-'+p.id,old=known.get(key);
+    if(old&&old.modified>=version(p.modified))continue;
+    if(apply(p))changed=true;
+  }
+  if(changed){persist();emit(!!synced)}
+}
+w.RiniFeed={start,refresh,read,extract,seed,resolve,related,include,article,isGone:id=>withdrawn.has(id)};
 })(window);

@@ -139,7 +139,7 @@ window.Studio=(()=>{
  }
  function start(t=pos){
    if(stale)return;
-   const player=sheet.querySelector('video,audio');if(player&&!player.paused)player.pause();
+   window.KReader?.stopMedia();const player=sheet.querySelector('video,audio');if(player&&!player.paused)player.pause();
    stopSpeaking();endListen();note('');
    if(!src){phase='loading';defer=()=>start(t);paint();return}
    if(t>=src.duration-.12)t=0;
@@ -177,7 +177,7 @@ window.Studio=(()=>{
    if(resetClock)listenUntil=Date.now()+21000;
    if(Date.now()>listenUntil){micOff('応答がないためマイクをオフにしました。');return}
    try{
-     const player=sheet.querySelector('video,audio');if(player&&!player.paused)player.pause();
+     window.KReader?.stopMedia();const player=sheet.querySelector('video,audio');if(player&&!player.paused)player.pause();
      const rec=mic=new Recognition();rec.lang=lang;rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=1;
      rec.onstart=()=>{if(rec===mic){hearing=true;paint()}};
      rec.onresult=e=>{
