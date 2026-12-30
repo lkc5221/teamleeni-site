@@ -3,24 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Team LeeNi Lab · App Gallery</title>
-<meta name="description" content="Explore interactive worlds, games and tools by Team LeeNi. Draw a fish and watch it swim, or compose a song on an island railway.">
+<title>Team LeeNi Lab · SECTORON App Gallery</title>
+<meta name="description" content="Explore SECTORON UNIVERSE, ATLAS and LAB: interactive knowledge, industry and engineering tools by Team LeeNi.">
 <meta name="theme-color" content="#fafbfe">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Team LeeNi Lab">
-<meta property="og:title" content="Team LeeNi Lab · App Gallery">
-<meta property="og:description" content="Explore interactive worlds, games and tools by Team LeeNi. Draw a fish and watch it swim, or compose a song on an island railway.">
+<meta property="og:title" content="Team LeeNi Lab · SECTORON App Gallery">
+<meta property="og:description" content="Explore SECTORON UNIVERSE, ATLAS and LAB: interactive knowledge, industry and engineering tools by Team LeeNi.">
 <meta property="og:url" content="https://teamleeni.com/">
-<meta property="og:image" content="https://teamleeni.com/media/share.png">
-<meta property="og:image:alt" content="Team LeeNi Lab · Riverfold &amp; RoomFlow Home">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://teamleeni.com/universe/cover.webp">
+<meta property="og:image:alt" content="SECTORON UNIVERSE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://teamleeni.com/">
 <link rel="icon" type="image/svg+xml" href="media/mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="fonts/latin.woff2" crossorigin>
 <link rel="stylesheet" href="gallery.css?v=14">
-<script defer src="gallery.js?v=23"></script>
+<style>
+.collection{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.3vw,34px)}
+.collection article{grid-column:auto;display:flex;flex-direction:column;min-width:0}
+.collection .cover{aspect-ratio:1.65;border-radius:18px}
+.collection .info{display:flex;position:static;flex-direction:column;flex:1;align-items:flex-start;padding:20px 2px 0;gap:15px}
+.collection .info h2,html:not([lang=en]) .collection .info h2{max-width:none;font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.3}
+.collection .info p{font-size:1rem;margin-top:8px;line-height:1.6}
+.collection .info .launch{position:static;align-self:flex-start;margin-top:auto;min-height:43px;padding-inline:18px}
+@media(max-width:740px){.collection{grid-template-columns:minmax(0,1fr);gap:34px}.collection .info{padding-top:15px;gap:12px}.collection .info h2{font-size:1.48rem}}
+</style>
 </head>
 <body id="top">
 <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -46,229 +53,140 @@
 <main class="wrap">
  <section id="work" aria-labelledby="heading">
   <div class="hero">
-   <div><h1 id="heading">App Gallery<span>.</span></h1>
-   <p data-t="lede">Where Imagination Becomes Reality.</p></div>
+   <div><h1 id="heading"><span data-t="heading" style="color:inherit">App Gallery</span><span>.</span></h1>
+   <p data-t="lede">Discover SECTORON through three interactive experiences.</p></div>
    <img class="scene" src="media/morning.svg" width="540" height="184" alt="">
   </div>
   <div class="collection">
-   <article id="riverfold" aria-labelledby="riverName">
-    <button class="cover river" data-preview="riverfold" aria-haspopup="dialog" type="button">
-     <img src="media/river-3.webp" width="1240" height="1000" fetchpriority="high" alt="Three bridges over the river in Riverfold" data-alt="cityAlt">
-     <span class="tag"><b>001</b><span data-t="cityType">Traffic simulation</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="riverName">Riverfold</h2><p data-t="cityQuestion">How much time can a new bridge save?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://riverfold.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="roomflow" aria-labelledby="homeName">
-    <button class="cover home" data-preview="roomflow" aria-haspopup="dialog" type="button">
-     <img src="media/home-0.svg" width="862" height="604" fetchpriority="high" alt="Two morning routes around a dining table" data-alt="homeAlt">
-     <span class="tag"><b>002</b><span data-t="homeType">Space planning</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="homeName">RoomFlow Home <small>v0.1</small></h2><p data-t="homeQuestion">What changes when you move a table 30 cm?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://roomflow-home.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="waferworks" aria-labelledby="fabName">
-    <button class="cover factory" data-preview="waferworks" aria-haspopup="dialog" type="button">
-     <img src="media/fab-0.webp" width="950" height="590" fetchpriority="high" alt="Wafer line and robotic arms" data-alt="fabAlt">
-     <span class="tag"><b>003</b><span data-t="fabType">Smart factory</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="fabName">WaferWorks</h2><p data-t="fabQuestion">Can moving machines increase output?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://waferworks.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="starwhale" aria-labelledby="postName">
-    <button class="cover post" data-preview="starwhale" aria-haspopup="dialog" type="button">
-     <img src="media/post-0.webp" width="360" height="224" alt="Sori, the fox courier, looking up at a starwhale outside the post office" data-alt="postAlt">
-     <span class="tag"><b>004</b><span data-t="postType">Pixel adventure</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="postName" data-t="postName">Starwhale Post</h2><p data-t="postQuestion">Can you deliver a baby whale’s letter to her mother?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://starwhale-post.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="postPlay">Play</span></a>
-    </div>
-   </article>
-   <article id="undergrid" aria-labelledby="underName">
-    <button class="cover under" data-preview="undergrid" aria-haspopup="dialog" type="button">
-     <img src="media/under-0.webp" width="960" height="600" alt="City cutaway showing pipes and a subway" data-alt="underAlt">
-     <span class="tag"><b>005</b><span data-t="underType">3D exploration</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="underName" data-t="underName">Undergrid</h2><p data-t="underQuestion">What lies underneath the streets we walk on?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://undergrid.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="sharefit" aria-labelledby="fitName">
-    <button class="cover fit" data-preview="sharefit" aria-haspopup="dialog" type="button">
-     <img src="media/fit-0.webp" width="960" height="600" alt="ShareFit · $120 × 5 · ¥166 / USD" data-alt="fitAlt">
-     <span class="tag"><b>006</b><span data-t="fitType">Calculator</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="fitName">ShareFit</h2><p data-t="fitQuestion">How many US shares can you buy with yen?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="shares/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="melorail" aria-labelledby="railName">
-    <button class="cover rail" data-preview="melorail" aria-haspopup="dialog" type="button">
-     <img src="media/rail-0.webp" width="960" height="600" alt="A miniature train by the sea beneath a snowy peak" data-alt="railAlt">
-     <span class="tag"><b>007</b><span data-t="railType">Music studio</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="railName" data-t="railName">MeloRail</h2><p data-t="railQuestion">What if a train could play your tune?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://melorail.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="doodlereef" aria-labelledby="reefName">
-    <button class="cover reef" data-preview="doodlereef" aria-haspopup="dialog" type="button">
-     <img src="media/reef-0.webp" width="896" height="504" alt="Colorful little fish swimming above a coral reef" data-alt="reefAlt">
-     <span class="tag"><b>008</b><span data-t="reefType">Drawing</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="reefName" data-t="reefName">Doodle Reef</h2><p data-t="reefQuestion">What if your drawing could swim?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://doodle-reef.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="aura" aria-labelledby="auraName">
-    <button class="cover aura" data-preview="aura" aria-haspopup="dialog" type="button">
-     <img src="media/aura-0.webp" width="960" height="600" alt="A glowing blue umbrella on a rainy street" data-alt="auraAlt">
-     <span class="tag"><b>009</b><span data-t="auraType">3D design</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="auraName" data-t="auraName">AURA</h2><p data-t="auraQuestion">What if your umbrella lit up the rain?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://aura-umbrella-studio.lee-kyuchang.chatgpt.site/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="oneul" aria-labelledby="oneulName">
-    <button class="cover oneul" data-preview="oneul" aria-haspopup="dialog" type="button">
-     <img src="media/oneul-0.webp" width="960" height="600" alt="A wooden boat on a quiet lake below Mount Fuji at dawn" data-alt="oneulAlt">
-     <span class="tag"><b>010</b><span data-t="oneulType">Focus</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="oneulName" data-t="oneulName">Just One</h2><p data-t="oneulQuestion">What’s one thing you have the energy for?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://oneul-hana-gyuchang.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="sori" aria-labelledby="soriName">
-    <button class="cover sori" data-preview="sori" aria-haspopup="dialog" type="button">
-     <img src="media/sori-0.webp" width="960" height="600" alt="Luminous water lilies on a moonlit pond" data-alt="soriAlt">
-     <span class="tag"><b>011</b><span data-t="soriType">Music</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="soriName" data-t="soriName">SORI</h2><p data-t="soriQuestion">What does a garden sound like?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://sori-garden.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="pawdash" aria-labelledby="pawdashName">
-    <button class="cover pawdash" data-preview="pawdash" aria-haspopup="dialog" type="button">
-     <img src="media/pawdash-0.webp" width="960" height="600" alt="Cheetah, bunny, husky and red panda on the track" data-alt="pawdashAlt">
-     <span class="tag"><b>012</b><span data-t="pawdashType">Animal racing</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="pawdashName" data-t="pawdashName">Paw Dash</h2><p data-t="pawdashQuestion">Can a cheetah win a distance race?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://paw-dash.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="postPlay">Open app</span></a>
-    </div>
-   </article>
-   <article id="skyfall" aria-labelledby="skyfallName">
-    <button class="cover skyfall" data-preview="skyfall" aria-haspopup="dialog" type="button">
-     <img src="media/skyfall-0.webp" width="960" height="600" alt="Mount Fuji and Lake Yamanaka from the aircraft door" data-alt="skyfallAlt">
-     <span class="tag"><b>013</b><span data-t="skyfallType">360° skydive</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="skyfallName" data-t="skyfallName">SKYFALL</h2><p data-t="skyfallQuestion">Would you jump from 4,000 m above Lake Yamanaka?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://beyond-fuji.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="nightshift" aria-labelledby="nightshiftName">
-    <button class="cover nightshift" data-preview="nightshift" aria-haspopup="dialog" type="button">
-     <img src="media/nightshift-0.svg" width="960" height="600" alt="Tokyo expressway at night" data-alt="nightshiftAlt">
-     <span class="tag"><b>014</b><span data-t="nightshiftType">Night drive</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="nightshiftName" data-t="nightshiftName">NIGHTSHIFT</h2><p data-t="nightshiftQuestion">Ready to take the wheel in Tokyo after dark?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://beyond-tokyo.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="deepblue" aria-labelledby="deepblueName">
-    <button class="cover deepblue" data-preview="deepblue" aria-haspopup="dialog" type="button">
-     <img src="media/deepblue-0.svg" width="960" height="600" alt="A sea turtle over a Maldivian reef" data-alt="deepblueAlt">
-     <span class="tag"><b>015</b><span data-t="deepblueType">Ocean dive</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="deepblueName" data-t="deepblueName">DEEP BLUE</h2><p data-t="deepblueQuestion">What swims just below the surface of the Maldives?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://beyond-blue.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
-    </div>
-   </article>
-   <article id="futsal" aria-labelledby="futsalName">
-    <button class="cover futsal" data-preview="futsal" aria-haspopup="dialog" type="button">
-     <img src="media/futsal-0.webp" width="960" height="560" alt="Ten players from Volt and Nova lined up for kickoff" data-alt="futsalAlt">
-     <span class="tag"><b>016</b><span data-t="futsalType">Futsal manager</span></span>
-     <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="preview">Preview</span></span>
-    </button>
-    <div class="info">
-     <div><h2 id="futsalName" data-t="futsalName">FUTSAL AI</h2><p data-t="futsalQuestion">Can one tactical change turn a match around?</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="https://asl-futsal.lee-kyuchang.chatgpt.site/?lang=en"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="postPlay">Play</span></a>
+   <article id="universe" aria-labelledby="universeName">
+    <a class="cover" href="https://universe.sectoron.net/" aria-label="SECTORON UNIVERSE · Open app" target="_blank" rel="noopener">
+     <img src="universe/cover.webp" width="960" height="560" alt="SECTORON UNIVERSE 3D knowledge map">
+     <span class="tag"><b>001</b><span data-t="universeType">3D knowledge map</span></span>
+    </a>
+    <div class="info"><div><h2 id="universeName">SECTORON UNIVERSE</h2><p data-t="universeQuestion">Explore the connections between articles, videos and ideas in a 3D knowledge universe.</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="https://universe.sectoron.net/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
     </div>
    </article>
    <article id="atlas" aria-labelledby="atlasName">
-    <a class="cover" href="atlas/" aria-label="SECTORON ATLAS · Open app" target="_blank" rel="noopener" style="display:block;text-decoration:none">
-     <img src="atlas/cover.svg" width="960" height="560" alt="NVIDIA and the AI infrastructure network">
-     <span class="tag"><b>017</b><span data-t="atlasType">3D industry map</span></span>
+    <a class="cover" href="https://atlas.sectoron.net/" aria-label="SECTORON ATLAS · Open app" target="_blank" rel="noopener">
+     <img src="atlas/cover.svg" width="960" height="560" alt="SECTORON ATLAS AI infrastructure network" loading="lazy">
+     <span class="tag"><b>002</b><span data-t="atlasType">3D industry map</span></span>
     </a>
-    <div class="info">
-     <div><h2 id="atlasName">SECTORON ATLAS</h2><p data-t="atlasQuestion">How are AI companies connected? · Japanese</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="atlas/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
+    <div class="info"><div><h2 id="atlasName">SECTORON ATLAS</h2><p data-t="atlasQuestion">Explore the relationships between AI infrastructure technologies, sectors and companies.</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="https://atlas.sectoron.net/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
     </div>
    </article>
-   <article id="universe" aria-labelledby="universeName">
-    <a class="cover" href="universe/" target="_blank" rel="noopener" aria-label="SECTORON UNIVERSE · Open app" style="display:block;text-decoration:none">
-     <img src="universe/cover.webp" width="960" height="560" alt="SECTORON UNIVERSE" loading="lazy">
-     <span class="tag"><b>018</b><span data-t="universeType">3D knowledge map</span></span>
+   <article id="lab" aria-labelledby="labName">
+    <a class="cover" href="https://lab.sectoron.net/" aria-label="SECTORON LAB · Open app" target="_blank" rel="noopener">
+     <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22960%22%20height%3D%22560%22%20viewBox%3D%220%200%20960%20560%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%230b1830%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23173b54%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22metal%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d8e8f4%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23819eb5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2336526c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22g%22%20width%3D%2238%22%20height%3D%2238%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M38%200H0V38%22%20fill%3D%22none%22%20stroke%3D%22%2386b9db%22%20stroke-opacity%3D%22.12%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22960%22%20height%3D%22560%22%20fill%3D%22url(%23bg)%22%2F%3E%3Crect%20width%3D%22960%22%20height%3D%22560%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2371c7e0%22%20stroke-opacity%3D%22.32%22%3E%3Ccircle%20cx%3D%22465%22%20cy%3D%22274%22%20r%3D%22194%22%20stroke-dasharray%3D%228%2010%22%2F%3E%3Cellipse%20cx%3D%22470%22%20cy%3D%22416%22%20rx%3D%22298%22%20ry%3D%2262%22%2F%3E%3Cpath%20d%3D%22M140%20416H800M465%2070v410%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(0%200)%22%3E%3Cpath%20d%3D%22M215%20346l265-105%20243%20108-263%20106z%22%20fill%3D%22%232e526d%22%20stroke%3D%22%2390c9e7%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M215%20346v40l245%20109v-40z%22%20fill%3D%22%23173951%22%20stroke%3D%22%2378b1d0%22%2F%3E%3Cpath%20d%3D%22M460%20455l263-106v40L460%20495z%22%20fill%3D%22%2325445c%22%20stroke%3D%22%2378b1d0%22%2F%3E%3Cellipse%20cx%3D%22470%22%20cy%3D%22338%22%20rx%3D%22123%22%20ry%3D%2252%22%20fill%3D%22%230d263b%22%20stroke%3D%22%2394c9e0%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M346%20210v125c0%2029%2055%2052%20124%2052s124-23%20124-52V210%22%20fill%3D%22url(%23metal)%22%20stroke%3D%22%23c1d9e9%22%20stroke-width%3D%222%22%2F%3E%3Cellipse%20cx%3D%22470%22%20cy%3D%22210%22%20rx%3D%22124%22%20ry%3D%2252%22%20fill%3D%22%23a8c4d5%22%20stroke%3D%22%23dcebf5%22%20stroke-width%3D%223%22%2F%3E%3Cellipse%20cx%3D%22470%22%20cy%3D%22210%22%20rx%3D%2267%22%20ry%3D%2228%22%20fill%3D%22%23193b55%22%20stroke%3D%22%234ce0cc%22%20stroke-width%3D%227%22%2F%3E%3Cellipse%20cx%3D%22470%22%20cy%3D%22144%22%20rx%3D%2292%22%20ry%3D%2239%22%20fill%3D%22%232d516a%22%20stroke%3D%22%2366ead6%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M378%20144v-17m184%2017v-17M470%20183v-24%22%20fill%3D%22none%22%20stroke%3D%22%2366ead6%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%205%22%2F%3E%3Cellipse%20cx%3D%22470%22%20cy%3D%22126%22%20rx%3D%2292%22%20ry%3D%2239%22%20fill%3D%22%231b3d54%22%20stroke%3D%22%2378e9d6%22%20stroke-width%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238be4d6%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M75%20210h230m-230%20-13v26m230-26v26M655%20127v208m-13-208h26m-26%20208h26M700%20310l77-42h95%22%2F%3E%3Cpath%20d%3D%22M717%20391l33-23%2032%2010%2035-44%2038-15%22%20stroke-width%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23d5e7ef%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20letter-spacing%3D%222%22%3E%3Ctext%20x%3D%2274%22%20y%3D%22191%22%3ESECTION%3C%2Ftext%3E%3Ctext%20x%3D%22678%22%20y%3D%22118%22%3E%CE%94%3C%2Ftext%3E%3Ctext%20x%3D%22739%22%20y%3D%22255%22%3EANALYSIS%3C%2Ftext%3E%3C%2Fg%3E%3Ctext%20x%3D%22480%22%20y%3D%22537%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20letter-spacing%3D%227%22%20fill%3D%22%23c6e3ec%22%3ESECTORON%20LAB%3C%2Ftext%3E%3C%2Fsvg%3E" width="960" height="560" alt="Illustration of a schematic engineering assembly and analysis tools" loading="lazy">
+     <span class="tag"><b>003</b><span data-t="labType">Engineering tools</span></span>
     </a>
-    <div class="info">
-     <div><h2 id="universeName">SECTORON UNIVERSE</h2><p data-t="universeQuestion">Explore articles and videos by topic on a 3D map. · Japanese</p></div>
-     <a class="launch" target="_blank" rel="noopener" href="universe/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
+    <div class="info"><div><h2 id="labName">SECTORON LAB</h2><p data-t="labQuestion">Explore six interactive engineering calculators and schematic 3D models.</p></div>
+     <a class="launch" target="_blank" rel="noopener" href="https://lab.sectoron.net/"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a>
     </div>
    </article>
   </div>
  </section>
  <section id="about" aria-labelledby="who">
   <div class="who"><img width="29" height="29" src="media/mark.svg" alt=""><h2 id="who">Team LeeNi</h2></div>
-  <p data-t="team">Team LeeNi is a creative team of humans and AI. We turn everyday questions into apps you can try for yourself.</p>
+  <p data-t="team">Team LeeNi brings people and AI together to build SECTORON, connecting technology, investing and learning.</p>
   <button type="button" class="outline" id="galleryLink"><svg aria-hidden="true"><use href="#copy"/></svg><span data-t="share">Copy gallery link</span></button>
  </section>
 </main>
 <footer class="wrap"><span>© 2026 Team LeeNi</span><span>Imagine. Create. Make it real.</span><div class="phoneQR"><img src="media/teamleeni-qr.png" width="99" height="99" alt="Team LeeNi QR"><span data-t="phoneScan">Scan to open</span></div></footer>
-<dialog aria-labelledby="appName" aria-describedby="detail">
- <div class="dialogHead"><h2 id="appName"></h2><button id="closePreview" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
- <p id="detail"></p>
- <div class="switch" role="group" aria-label="Compare"><button type="button" aria-pressed="true"></button><button type="button" aria-pressed="false"></button></div>
- <div id="visual"><img alt=""><img alt="" hidden></div>
- <div class="numbers" aria-live="polite" aria-atomic="true"><div><span></span><strong></strong></div><div><span></span><strong></strong></div><div><span></span><strong></strong></div></div>
- <p id="insight"></p>
- <div class="darkline">
-  <p data-t="note">Simulated results · Korean interface · Best on desktop</p>
-  <div class="acts"><button class="outline" id="appLink"><svg aria-hidden="true"><use href="#copy"/></svg><span data-t="copy">Copy app link</span></button><a class="launch" id="openApp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="play">Open app</span></a></div>
- </div>
- <div class="message" role="status" hidden></div>
-</dialog>
 <div class="message" role="status" hidden></div>
+<script>const strings={"en":{"title":"Team LeeNi Lab · SECTORON App Gallery","gallery":"App Gallery","about":"About","heading":"App Gallery","lede":"Discover SECTORON through three interactive experiences.","universeType":"3D knowledge map","universeQuestion":"Explore the connections between articles, videos and ideas in a 3D knowledge universe.","atlasType":"3D industry map","atlasQuestion":"Explore the relationships between AI infrastructure technologies, sectors and companies.","labType":"Engineering tools","labQuestion":"Explore six interactive engineering calculators and schematic 3D models.","play":"Open app","team":"Team LeeNi brings people and AI together to build SECTORON, connecting technology, investing and learning.","share":"Copy gallery link","phoneScan":"Scan to open","copied":"Link copied.","manual":"Select the link to copy it.","openNote":"Open button clicks in this gallery, including repeat visits.","music":["Play nature sounds and music","Mute audio","Nature sounds only","Audio unavailable.","Morning Light"]},"ja":{"title":"Team LeeNi Lab · SECTORON アプリギャラリー","gallery":"アプリ一覧","about":"チーム紹介","heading":"アプリギャラリー","lede":"3つの体験を通して、セクターオンの世界へ。","universeType":"3D知識マップ","universeQuestion":"記事・動画・テーマのつながりを3Dの知識マップで探索。","atlasType":"3D産業マップ","atlasQuestion":"AIインフラの技術・産業・企業のつながりを探索。","labType":"エンジニアリングツール","labQuestion":"6つの工学計算ツールと模式的な3Dモデルで仕組みを学ぶ。","play":"開く","team":"Team LeeNiは人とAIが協働し、技術・投資・学びをつなぐSECTORONを開発しています。","share":"展示リンクをコピー","phoneScan":"スマホで開く","copied":"リンクをコピーしました。","manual":"リンクを選択してコピーしてください。","openNote":"展示室でアプリを開くボタンが押された回数です。再訪を含みます。","music":["自然音と音楽を再生","音を止める","自然音のみ再生中","音声を再生できません。","水色の朝"]},"ko":{"title":"Team LeeNi Lab · SECTORON 앱 전시관","gallery":"앱 전시관","about":"팀 소개","heading":"앱 전시관","lede":"세 가지 인터랙티브 경험으로 섹터온의 세계를 탐험하세요.","universeType":"3D 지식 지도","universeQuestion":"기사와 영상, 주제 사이의 연결을 3D 지식 지도에서 탐색하세요.","atlasType":"3D 산업 지도","atlasQuestion":"AI 인프라 기술과 산업, 기업 사이의 관계를 탐색하세요.","labType":"공학 도구","labQuestion":"6개의 공학 계산기와 개념적 3D 모델로 기술의 원리를 살펴보세요.","play":"앱 열기","team":"Team LeeNi는 사람과 AI가 함께 기술·투자·학습을 연결하는 SECTORON을 만들어갑니다.","share":"전시관 링크 복사","phoneScan":"스마트폰에서 열기","copied":"링크를 복사했어요.","manual":"링크를 선택해 복사하세요.","openNote":"전시관에서 앱 열기 버튼이 눌린 횟수이며 재방문도 포함합니다.","music":["자연음과 음악 재생","음소거","자연음만 재생 중","오디오 재생 불가","Morning Light"]}};
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const lang=$('#lang'), pref=new URL(location.href).searchParams.get('lang')||'en';
+lang.value=Object.hasOwn(strings,pref)?pref:'en';
+const copy=()=>strings[lang.value];
+function translate(){
+ const text=copy();document.documentElement.lang=lang.value;document.title=text.title;
+ all('[data-t]').forEach(el=>{if(Object.hasOwn(text,el.dataset.t))el.textContent=text[el.dataset.t]});
+ all('article').forEach(el=>{const name=el.querySelector('h2').textContent; for(const a of el.querySelectorAll('a'))a.setAttribute('aria-label',name+' · '+text.play)});
+ soundLabel();
+}
+lang.addEventListener('change',()=>{const url=new URL(location.href);url.searchParams.set('lang',lang.value);history.replaceState(null,'',url);translate()});
+function flag(){const about=location.hash==='#about';all('nav a').forEach((a,i)=>i===Number(about)?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
+window.addEventListener('hashchange',flag);flag();
+let hide;
+function message(txt,url){const el=$('body>.message');el.textContent=txt;el.hidden=false;if(url){const input=document.createElement('input');input.value=url;input.readOnly=true;input.setAttribute('aria-label',txt);el.append(input);input.select()}clearTimeout(hide);hide=setTimeout(()=>el.hidden=true,url?12500:2400)}
+async function share(url){try{await navigator.clipboard.writeText(url);message(copy().copied)}catch{message(copy().manual,url)}}
+$('#galleryLink').onclick=()=>share('https://teamleeni.com/?lang='+lang.value);
+const music=$('#music'),audioEl=new Audio()
+audioEl.preload='none'
+audioEl.src='media/morning.mp3'
+audioEl.loop=true;audioEl.volume=0
+let ac,bus,requested=false
+function landscape(){
+ ac=new AudioContext();bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination)
+ const sr=ac.sampleRate,buf=ac.createBuffer(2,12*sr,sr)
+ for(let ch=0;ch<2;ch++){
+   const arr=buf.getChannelData(ch)
+   for(let i=0;i<arr.length;i++)arr[i]=Math.random()*2-1
+ }
+ for(const [hz,level,period] of [[420,.26,6],[1450,.068,4],[3400,.03,3]]){
+   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain()
+   s.buffer=buf;s.loop=true;f.type='lowpass';f.frequency.value=hz;f.Q.value=.18;g.gain.value=level
+   s.connect(f);f.connect(g);g.connect(bus);s.start(0,period)
+   const wave=ac.createOscillator(),amount=ac.createGain()
+   wave.frequency.value=1/period;amount.gain.value=level*.24
+   wave.connect(amount);amount.connect(g.gain);wave.start()
+ }
+ function bird(){
+   if(requested&&ac.state==='running'){
+    const base=1900+Math.random()*950
+    for(let i=0;i<2+Math.random();i++){
+     const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+.22*i
+     o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*1.27,t+.06);o.frequency.exponentialRampToValueAtTime(base*.97,t+.155)
+     v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.007,t+.038);v.gain.exponentialRampToValueAtTime(.00001,t+.16)
+     o.connect(v);v.connect(bus);o.start(t);o.stop(t+.18)
+    }
+   }
+   setTimeout(bird,6200+Math.random()*7200)
+ }
+ setTimeout(bird,1200)
+}
+let fade,unavailable=false,session=0
+function soundLabel(){
+ const t=copy().music
+ music.setAttribute('aria-pressed',String(requested))
+ music.title=requested&&unavailable?t[2]:t[requested?1:0]+' · '+t[4]
+ music.setAttribute('aria-label',t[requested?1:0])
+ $('#audioText').textContent=requested?'Sound on':'Sound off'
+}
+function stop(){
+ requested=false;++session;clearInterval(fade)
+ audioEl.pause();audioEl.volume=0
+ if(bus){bus.gain.cancelScheduledValues(ac.currentTime);bus.gain.value=0}
+ if(ac&&ac.state==='running')ac.suspend().catch(()=>{})
+ soundLabel()
+}
+music.onclick=async()=>{
+ if(requested){stop();return}
+ const token=++session
+ requested=true;unavailable=false;soundLabel()
+ try{
+  if(!ac)landscape()
+  ac.resume().catch(()=>{})
+  bus.gain.cancelScheduledValues(ac.currentTime);bus.gain.setValueAtTime(0,ac.currentTime);bus.gain.linearRampToValueAtTime(.78,ac.currentTime+1.4)
+ }catch{}
+ try{
+  await audioEl.play()
+  if(requested&&token===session)fade=setInterval(()=>{
+   audioEl.volume=Math.min(.052,audioEl.volume+.002)
+   if(audioEl.volume>=.052)clearInterval(fade)
+  },100)
+ }catch{
+  if(!requested||token!==session)return
+  unavailable=true
+  if(ac&&ac.state==='running'){message(copy().music[2]);soundLabel()}
+  else{stop();message(copy().music[3])}
+ }
+}
+
+for(const a of all('article a'))a.addEventListener('click',()=>{if(requested)stop()});
+window.addEventListener('pagehide',stop);translate();
+</script>
 </body>
 </html>
