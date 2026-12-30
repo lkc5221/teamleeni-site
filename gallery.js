@@ -210,7 +210,7 @@ $('#galleryLink').onclick=()=>share('https://teamleeni.com/?lang='+lang.value)
 $('#appLink').onclick=()=>share($('#openApp').href)
 const music=$('#music'),audioEl=new Audio()
 audioEl.preload='none'
-audioEl.src='https://teamleeni-lab.lee-kyuchang.chatgpt.site/morning.mp3'
+audioEl.src='media/morning.mp3'
 audioEl.loop=true;audioEl.volume=0
 let ac,bus,requested=false
 function landscape(){
