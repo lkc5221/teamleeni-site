@@ -41,7 +41,7 @@
 .support-card p{font-size:.875rem;color:#5c6b7c;line-height:1.65;letter-spacing:-.018em;margin:0 0 13px;word-break:normal}
 .support-action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:11px;background:#19385c;color:white;font-size:.92rem;font-weight:750;text-align:center}
 .support-action:hover,.support-action:focus-visible{background:#245275;color:white}.support-action svg{width:17px;height:17px;stroke:white}
-.support-card{max-height:calc(100dvh - 42px);overflow:auto;scrollbar-width:thin}.support-inline:not(:empty){margin-bottom:10px}.support-inline iframe{max-width:100%}.support-card .support-note{display:block;color:#718093;text-align:center;font-size:.72rem;line-height:1.4;margin-top:8px}
+.support-card .support-note{display:block;color:#718093;text-align:center;font-size:.72rem;line-height:1.4;margin-top:8px}
 @keyframes support-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:740px){.support-dock{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.support-card{width:min(300px,calc(100vw - 24px));padding:18px 16px 14px;border-radius:17px}.support-card h2{font-size:1.04rem}.support-card p{font-size:.84rem;margin-bottom:11px}.support-trigger{padding:8px 13px;font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){.support-card{animation:none}}
@@ -120,7 +120,6 @@
   <button id="support-close" class="support-close" type="button" aria-label="Close support notice"><svg aria-hidden="true"><use href="#close"/></svg></button>
   <h2 id="support-title" data-t="supportTitle">Support our work</h2>
   <p data-t="supportText">Team LeeNi builds these free experiences as part of SECTORON. Help us keep them open and developing.</p>
-  <div class="support-inline" id="support-inline" rrm-inline-cta="d0e28f72-6253-4f9a-92a5-32511e2f92b0"></div>
   <a class="support-action" href="https://sectoron.net/support-2/" target="_blank" rel="noopener"><span data-t="supportButton">Support SECTORON</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
   <small data-t="supportNote" class="support-note">Opens the official contribution page</small>
  </section>
@@ -222,13 +221,7 @@ const supportTrigger=$('#support-trigger'),supportCard=$('#support-card'),suppor
 const supportKey='teamleeni-support-next-v1';
 function supportRemember(ms){try{localStorage.setItem(supportKey,String(Date.now()+ms))}catch{}}
 function supportDue(){try{return Number(localStorage.getItem(supportKey)||0)<=Date.now()}catch{return false}}
-let supportInlineStarted=false;
-function startSupportInline(){
- if(supportInlineStarted)return;supportInlineStarted=true;
- (self.SWG_BASIC=self.SWG_BASIC||[]).push(basicSubscriptions=>basicSubscriptions.init({type:'WebPage',isPartOfType:['Product'],isPartOfProductId:'CAow6MDIDA:openaccess',autoPromptType:'none',clientOptions:{theme:'light',lang:lang.value}}));
- const s=document.createElement('script');s.src='https://news.google.com/swg/js/v1/swg-basic.js';s.async=true;document.head.appendChild(s);
-}
-function supportShow(manual=false){if(!manual&&!supportDue())return;supportCard.hidden=false;supportTrigger.hidden=true;supportTrigger.setAttribute('aria-expanded','true');startSupportInline();if(!manual)supportRemember(24*60*60*1000);if(manual)supportClose.focus({preventScroll:true})}
+function supportShow(manual=false){if(!manual&&!supportDue())return;supportCard.hidden=false;supportTrigger.hidden=true;supportTrigger.setAttribute('aria-expanded','true');if(!manual)supportRemember(24*60*60*1000);if(manual)supportClose.focus({preventScroll:true})}
 function supportHide(focus=false){supportCard.hidden=true;supportTrigger.hidden=false;supportTrigger.setAttribute('aria-expanded','false');supportRemember(7*24*60*60*1000);if(focus)supportTrigger.focus({preventScroll:true})}
 function supportLabels(){supportClose.setAttribute('aria-label',copy().supportDismiss);supportTrigger.setAttribute('aria-label',copy().supportOpen)}
 supportTrigger.addEventListener('click',()=>supportShow(true));
